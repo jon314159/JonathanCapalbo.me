@@ -4,7 +4,9 @@
 
 At Comcast/Xfinity, I found that the monthly totals in my Excel activity tracker skipped some days. I corrected the formulas. For this portfolio, I built a separate workbook with fictional records so readers can check how daily entries add up over a month.
 
-[Read the case study and follow a day through the workbook](https://jonathancapalbo.me/sales-activity-tracker.html).
+[Walk through the five-minute formula demo](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough) · [Download the formula demo (Excel)](../downloads/July_Formula_Demo.xlsx) · [Download the full tracker (Excel)](../downloads/Fictional_Sales_Activity_Tracker.xlsx)
+
+The demo illustrates the skipped-day problem with fictional dates and formulas. A fixed range ends on July 29, leaving out 12 units on July 30 and 8 on July 31. A date-based `SUMIFS` restores July’s total from 304 to 324 and excludes five units from two fictional August entries. A separate check against the four July product totals changes from Review to Match.
 
 I later built two AI-assisted versions for this portfolio, one in Tableau and one in React. Both use the same 465 fictional records as the Excel workbook. My Tableau coursework was a separate project.
 

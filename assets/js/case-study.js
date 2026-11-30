@@ -92,7 +92,7 @@
     choices.className = 'walkthrough-choices';
     choices.setAttribute('role', 'group');
     choices.setAttribute('aria-label', 'Workbook walkthrough steps');
-    const labels = ['Daily entry', 'Monthly rollup', 'Dashboard'];
+    const labels = panels.map(panel => panel.querySelector('h3').textContent.trim());
     let index = 0;
     let timer;
     let playing = false;

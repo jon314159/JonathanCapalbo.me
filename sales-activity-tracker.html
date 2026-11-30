@@ -7,7 +7,7 @@
     <meta name="description" content="See how I corrected monthly totals in an Excel activity tracker and rebuilt the workflow with fictional data. Compare daily and monthly targets in Excel, Tableau or the browser." />
     <meta name="theme-color" content="#0b1f33" />
     <meta property="og:title" content="Activity Reporting: Excel and Tableau | Jonathan Capalbo" />
-    <meta property="og:description" content="Trace a day of activity through a fictional Excel workbook, then compare daily targets and monthly product goals in Tableau." />
+    <meta property="og:description" content="Find two missing days in a fictional Excel report, fix the July total, and check it against product counts." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://jonathancapalbo.me/sales-activity-tracker.html" />
     <meta property="og:image" content="https://jonathancapalbo.me/assets/images/sales-activity-dashboard.png" />
@@ -16,19 +16,19 @@
     <meta property="og:image:alt" content="Fictional Excel dashboard with KPI cards and goal-comparison charts" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Activity Reporting: Excel and Tableau | Jonathan Capalbo" />
-    <meta name="twitter:description" content="Trace a day of activity through a fictional Excel workbook, then compare daily targets and monthly product goals in Tableau." />
+    <meta name="twitter:description" content="Find two missing days in a fictional Excel report, fix the July total, and check it against product counts." />
     <meta name="twitter:image" content="https://jonathancapalbo.me/assets/images/sales-activity-dashboard.png" />
     <meta name="twitter:image:alt" content="Fictional Excel dashboard with KPI cards and goal-comparison charts" />
     <link rel="canonical" href="https://jonathancapalbo.me/sales-activity-tracker.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/style.css?v=68" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=3" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=4" />
     <link rel="stylesheet" href="assets/css/activity-explorer.css?v=2" />
     <link rel="stylesheet" href="assets/css/case-opening.css?v=1" />
     <script src="assets/vendor/react-18.3.1/react.production.min.js" defer></script>
     <script src="assets/vendor/react-18.3.1/react-dom.production.min.js" defer></script>
     <script src="assets/js/activity-explorer.js?v=2" defer></script>
-    <script src="assets/js/case-study.js?v=1" defer></script>
+    <script src="assets/js/case-study.js?v=2" defer></script>
     <script src="/assets/js/analytics.js?v=2" defer></script>
   </head>
   <body class="case-study-page sales-case-page">
@@ -51,10 +51,10 @@
         <div class="case-hero-copy">
           <p class="eyebrow">Rebuilt from a workplace reporting project</p>
           <h1>Activity reporting with Excel and Tableau</h1>
-          <p class="case-lede">At Comcast/Xfinity, I found and corrected Excel formulas that skipped entire days in my monthly report. The workbook here uses fictional sales data to show how I check a month’s total against the daily logs.</p>
+          <p class="case-lede">At Comcast/Xfinity, I found and corrected Excel formulas that skipped entire days in my monthly report. For this portfolio demo, I used fictional records to illustrate the error, a date-based fix and a check against product totals.</p>
           <div class="case-links">
-            <a href="downloads/Fictional_Sales_Activity_Tracker.xlsx" download>Download Excel workbook</a>
-            <a href="#analysis">Review Excel results</a>
+            <a href="#walkthrough">Walk through the formula fix</a>
+            <a href="downloads/Fictional_Sales_Activity_Tracker.xlsx" download>Download the full tracker (Excel)</a>
             <a href="#tableau-review">Review Tableau analysis</a>
           </div>
         </div>
@@ -62,7 +62,7 @@
         <div class="sales-hero-evidence">
           <figure class="sales-hero-preview">
             <a class="sales-hero-crop" href="assets/images/sales-activity-dashboard.png"><img src="assets/images/sales-activity-dashboard.png" width="1107" height="1090" decoding="async" fetchpriority="high" alt="Fictional Excel dashboard showing monthly KPI cards and goal-comparison charts" /></a>
-            <figcaption>July 2026 demo workbook. <a href="assets/images/sales-activity-dashboard.png">View full-size dashboard</a></figcaption>
+            <figcaption>Full tracker dashboard, fictional July 2026 data. <a href="assets/images/sales-activity-dashboard.png">View full-size dashboard</a></figcaption>
           </figure>
         </div>
         <details class="case-project-notes">
@@ -80,8 +80,40 @@
         </div>
         <div class="case-intro-copy">
           <p>I used my Excel tracker to check my progress toward goals. When I reviewed the monthly formulas, I found they skipped some days. I corrected them so those days counted toward the total.</p>
-          <p>In the public workbook, formulas pull each day’s figures into one row of Monthly Summary. You can compare that row with the daily worksheet and check exactly what went into the monthly total.</p>
+          <p>The dates, figures, formulas and reconciliation check in the demo below belong to the fictional example.</p>
         </div>
+      </section>
+
+      <section class="section workbook-walkthrough" id="walkthrough" aria-labelledby="walkthrough-title" data-read-label="Formula demo">
+        <div class="section-heading compact-heading">
+          <p class="eyebrow">Five-minute Excel demo</p>
+          <h2 id="walkthrough-title">Did July miss its goal?</h2>
+          <p>The fictional report shows 304 completed units against a goal of 310. Two days of activity are missing. Open the demo on the <strong>Month close</strong> sheet to find them.</p>
+          <a class="project-link case-inline-link" href="downloads/July_Formula_Demo.xlsx" download>Download the formula demo (Excel)</a>
+        </div>
+        <article class="walkthrough-step">
+          <div>
+            <h3>Find the missing days</h3>
+            <p>Select B8 on Month close. Its formula ends at row 34 on <strong>Activity data</strong>, the entry for July 29. The next two rows hold 12 units for July 30 and 8 for July 31. Both days are already in the log.</p>
+            <pre class="excel-formula"><code>=SUM('Activity data'!B6:B34)</code></pre>
+          </div>
+        </article>
+        <article class="walkthrough-step">
+          <div>
+            <h3>Sum the reporting month</h3>
+            <p>Copy B9 into B8. The replacement formula sums units dated July 1 or later and before August 1. That includes the missing 20 units and leaves the five August units in the next month.</p>
+            <pre class="excel-formula"><code>=SUMIFS(DailyLog[Units], DailyLog[Date], "&gt;="&amp;$B$4,
+        DailyLog[Date], "&lt;"&amp;$D$4)</code></pre>
+            <p>July reaches <strong>324 units, 14 above goal</strong>. Extending the old range to the bottom of the table would give 329.</p>
+          </div>
+        </article>
+        <article class="walkthrough-step">
+          <div>
+            <h3>Check the result by product</h3>
+            <p>On Activity data, the same fictional July records give 85 Core, 80 Add-on, 81 Plus and 78 Premium units. Those four counts add up to 324 independently of the daily formula.</p>
+            <p>On Month close, the gap is now zero and the check reads <strong>Match</strong>. Undo the edit. The reported total drops to 304, the gap returns to −20 and the check reads <strong>Review</strong>.</p>
+          </div>
+        </article>
       </section>
 
       <section class="section sales-analysis-section" id="analysis" data-read-label="Reporting question">
@@ -138,37 +170,8 @@
               <small>Four summary figures and two charts</small>
             </article>
           </div>
-          <p class="sales-architecture-note">To check a figure on the dashboard, find the matching row in Monthly Summary, then open that day’s worksheet tab. The example below follows July 1.</p>
+          <p class="sales-architecture-note">To check a figure on the dashboard, find the matching row in Monthly Summary, then open that day’s worksheet tab. The full tracker includes all 31 daily worksheets.</p>
         </div>
-      </section>
-
-      <section class="section workbook-walkthrough" id="walkthrough" aria-labelledby="walkthrough-title" data-read-label="Walkthrough">
-        <div class="section-heading compact-heading">
-          <p class="eyebrow">Follow one day through the workbook</p>
-          <h2 id="walkthrough-title">July 1, from entry to dashboard</h2>
-          <p>These screenshots come from the downloadable workbook.</p>
-        </div>
-        <article class="walkthrough-step">
-          <div><h3>1. Enter the daily activity</h3><p>On Day 01, each row records a product, outcome, units, and follow-up status. The daily formulas total 17 activities, 11 completed units, and 13 points. The 10:05 AM follow-up remains visible but contributes no completed units.</p></div>
-          <figure class="portal-preview">
-            <img src="assets/images/sales-activity-day01.png" width="1572" height="1090" loading="lazy" decoding="async" alt="Day 01 excerpt: 17 fictional activity records produce 11 completed units and 13 points; follow-up and no-sale rows have zero units." />
-            <figcaption><span>Day 01 · Input table and calculated totals</span><a href="assets/images/sales-activity-day01.png" target="_blank" rel="noopener noreferrer">Open daily view</a></figcaption>
-          </figure>
-        </article>
-        <article class="walkthrough-step">
-          <div><h3>2. Check the monthly summary</h3><p>The first row of Monthly Summary shows the same 17 activities, 11 units, and 13 points. Day 01 met the 11-unit target. Day 03 finished at 8 units, so its status reads Below.</p></div>
-          <figure class="portal-preview">
-            <img src="assets/images/sales-activity-monthly-summary.png" width="1740" height="818" loading="lazy" decoding="async" alt="First twelve days of Monthly Summary, including Day 01 with 17 activities, 11 units, 13 points, and Met status; Day 03 shows 8 units and Below status." />
-            <figcaption><span>Monthly Summary · First twelve days</span><a href="assets/images/sales-activity-monthly-summary.png" target="_blank" rel="noopener noreferrer">Open monthly view</a></figcaption>
-          </figure>
-        </article>
-        <article class="walkthrough-step">
-          <div><h3>3. Review the whole month</h3><p>On the dashboard, find July 1 on the daily chart. Its 11 completed units sit exactly on the target line. The bar chart beside it shows how each product finished for the full month.</p></div>
-          <figure class="portal-preview">
-            <img src="assets/images/sales-activity-dashboard.png" width="1107" height="1090" loading="lazy" decoding="async" alt="Fictional monthly dashboard: 324 completed units against 310 monthly product-goal units; 14 days met the separate daily target and 17 were below." />
-            <figcaption><span>Dashboard · All 31 days of fictional records</span><a href="assets/images/sales-activity-dashboard.png" target="_blank" rel="noopener noreferrer">Open dashboard view</a></figcaption>
-          </figure>
-        </article>
       </section>
 
       <section class="case-image-section sales-dashboard-section" id="dashboard" aria-labelledby="tracker-preview-title" data-read-label="Dashboard analysis">
@@ -180,7 +183,7 @@
             <li><span>02</span><div><strong>Which product beat its goal by the most?</strong><p>All four products beat their goals. Optional Add-on had the largest margin at 6 units above goal, or 108.1% of its target.</p></div></li>
             <li><span>03</span><div><strong>Do the totals reconcile?</strong><p>Product units sum to 324, matching completed units, while product points sum to 402.5.</p></div></li>
           </ol>
-          <a class="project-link case-inline-link" href="downloads/Fictional_Sales_Activity_Tracker.xlsx" download>Download the workbook to inspect formulas <span aria-hidden="true">↓</span></a>
+          <a class="project-link case-inline-link" href="downloads/Fictional_Sales_Activity_Tracker.xlsx" download>Download the full tracker (Excel) <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="portal-preview sales-preview sales-dashboard-figure">
           <a class="sales-dashboard-crop" href="assets/images/sales-activity-dashboard.png" target="_blank" rel="noopener noreferrer"><img src="assets/images/sales-activity-dashboard.png" width="1107" height="1090" loading="lazy" decoding="async" alt="Fictional Excel dashboard showing 465 activities, 324 completed units, 402.5 points, daily results versus goal, and product totals versus monthly goals" /></a>
@@ -279,13 +282,13 @@
       <section class="section case-scope sales-scope-section" id="downloads" data-read-label="Downloads">
         <div class="scope-card">
           <p class="eyebrow">Inspect the work</p>
-          <h2>Excel workbook and build notes</h2>
+          <h2>Excel downloads and build notes</h2>
           <div class="skill-list case-skill-list"><span>Cross-sheet formulas</span><span>SUMIF &amp; COUNTIF</span><span>Excel tables</span><span>Data validation</span><span>Conditional formatting</span><span>Goal analysis</span><span>Dashboard reporting</span><span>Process documentation</span></div>
-          <div class="button-row sales-download-actions"><a class="button button-primary" href="downloads/Fictional_Sales_Activity_Tracker.xlsx" download>Download Excel workbook <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="https://github.com/jon314159/JonathanCapalbo.me/blob/main/case-studies/sales-activity-tracker.md" target="_blank" rel="noopener noreferrer">View build notes <span aria-hidden="true">↗</span></a></div>
+          <div class="button-row sales-download-actions"><a class="button button-primary" href="downloads/July_Formula_Demo.xlsx" download>Download formula demo (Excel)</a><a class="button button-secondary" href="downloads/Fictional_Sales_Activity_Tracker.xlsx" download>Download full tracker (Excel)</a><a class="button button-secondary" href="https://github.com/jon314159/JonathanCapalbo.me/blob/main/case-studies/sales-activity-tracker.md" target="_blank" rel="noopener noreferrer">View build notes <span aria-hidden="true">↗</span></a></div>
         </div>
         <aside class="scope-note">
           <h3>Inspect and change the formulas</h3>
-          <p>The download uses the same fictional data as the screenshots.</p>
+          <p>The formula demo includes the live repair and five-minute presenter notes. The full tracker includes the daily worksheets and the dashboard shown above.</p>
           <p>The worksheets are unprotected, so you can edit a formula and see how it changes the totals.</p>
         </aside>
       </section>

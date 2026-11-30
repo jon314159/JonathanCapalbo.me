@@ -26,7 +26,7 @@ The sample workbook links a month of daily activity logs to a dashboard. With 32
 
 For the portfolio, I also used AI assistance to build Tableau and React views of the same 465 fictional records. In either view you can change the daily target and inspect the records behind a result.
 
-[Read the case study](https://jonathancapalbo.me/sales-activity-tracker.html) · [Download the Excel workbook](https://jonathancapalbo.me/downloads/Fictional_Sales_Activity_Tracker.xlsx)
+[Walk through the five-minute formula fix](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough) · [Download the formula demo](downloads/July_Formula_Demo.xlsx) · [Download the full Excel tracker](downloads/Fictional_Sales_Activity_Tracker.xlsx)
 
 [Tableau workbook](downloads/Activity_Outcomes_Daily_Target_Review.twbx) · [Native Tableau export](assets/images/tableau-activity-review.png) · [Fictional source CSV](downloads/Fictional_Activities.csv) · [Browser explorer](https://jonathancapalbo.me/sales-activity-tracker.html#browser-explorer)
 

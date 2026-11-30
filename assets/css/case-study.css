@@ -24,6 +24,14 @@
 .case-reading-progress span { display: block; height: 100%; background: var(--blue-dark); transform: scaleX(0); transform-origin: left; }
 
 .walkthrough-controls { margin: 24px 0; }
+.excel-formula {
+  margin: 16px 0;
+  padding: 14px 18px;
+  color: var(--ink);
+  background: var(--blue-light);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .sales-analysis-section > * { min-width: 0; }
 .sales-mini-metrics dt, .sales-result-contrast strong { overflow-wrap: anywhere; }
 .walkthrough-choices { display: grid; grid-template-columns: 1fr; gap: 8px; }

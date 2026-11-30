@@ -15,7 +15,7 @@
       "location": "Remote",
       "bullets": {
         "business-analysis": [
-          "Investigated account and system issues with internal teams and recorded decisions and next steps in CSG so colleagues could pick up open cases.",
+          "Checked customer records, reviewed procedures and consulted internal support teams to investigate account and system issues. Recorded decisions and next steps in CSG so colleagues could pick up open cases.",
           "Added a missing email address during account setup so a customer could receive bills and notices. Confirmed on the call that the setup email arrived.",
           "Traced incomplete monthly activity totals to Excel formulas that skipped some days and corrected the calculations."
         ],
@@ -66,7 +66,7 @@
       "name": "NJIT Registrar ServiceNow Portal",
       "url": "https://jonathancapalbo.me/servicenow-njit-registrar.html",
       "scope": "NJIT coursework | ServiceNow lab",
-      "description": "Configured a searchable portal with 42 articles in 12 categories. Rewrote registration instructions to explain common errors and where students could get help."
+      "description": "Configured a searchable registrar portal and organized 42 articles into 12 categories. Rewrote the course registration guide to explain common errors and where students could get help."
     },
     "sql": {
       "name": "Movie Rental Database | Oracle SQL",
@@ -79,7 +79,7 @@
       "url": "https://jonathancapalbo.me/sales-activity-tracker.html",
       "scope": "Portfolio reconstruction | Fictional data",
       "description": {
-        "business-analysis": "Rebuilt a workplace tracker using 465 fictional records and checked the monthly totals against daily entries.",
+        "business-analysis": "Built a separate Excel workbook modeled on my workplace tracker and checked monthly totals against daily entries using 465 fictional records.",
         "reporting-operations": "Rebuilt a workplace tracker using 465 fictional records, added input validation and checked monthly totals against daily entries."
       }
     }

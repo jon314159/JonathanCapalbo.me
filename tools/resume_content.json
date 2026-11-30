@@ -48,7 +48,7 @@
       "name": "Chicago Food Inspections | Tableau",
       "url": "https://jonathancapalbo.me/chicago-food-inspections.html",
       "scope": "Academic team project | Real-world public data",
-      "description": "Built filters to compare outcomes by year, facility type and ZIP code. Among evaluated inspections, the failure rate fell from 24.9% in 2023 to 21.1% in 2025."
+      "description": "Built four Tableau dashboards to compare inspection outcomes by year, facility type and ZIP code. Among evaluated inspections, 24.9% failed in 2023 and 21.1% in 2025."
     },
     "job-search": {
       "name": "Private Job-Search Operations System",

@@ -16,7 +16,7 @@
       "bullets": {
         "business-analysis": [
           "Found and fixed Excel formulas that left some days out of monthly activity totals.",
-          "Checked customer records, reviewed procedures and consulted internal support teams to investigate account and system issues. Recorded decisions and next steps in CSG so colleagues could pick up open cases."
+          "Checked customer records, reviewed procedures and consulted internal support teams to investigate account and system issues. Recorded decisions in CSG."
         ],
         "reporting-operations": [
           "Found that some days were missing from monthly activity totals in Excel. Corrected the formulas and checked that the tracker counted those days.",
@@ -96,7 +96,7 @@
       "layout": "experience-first",
       "headline": "Business Systems Analysis | IT Project Coordination &amp; Application Support",
       "portfolio_fragment": "business-analyst",
-      "summary": "I spent four years in customer operations at Comcast, where I used Power Automate to deliver daily sales and adherence reports to a 10-person team. At NJIT, I built a searchable registrar portal in ServiceNow as part of my business and information systems coursework.",
+      "summary": "At Comcast, I used Power Automate to send daily sales and schedule adherence reports to a team of 10. I’m earning my master’s in Business and Information Systems at NJIT and looking for a full-time role in business analysis or systems support.",
       "skills": [
         "<b>Business analysis projects</b> | Process mapping, requirements, user stories, acceptance criteria and test planning.",
         "<b>Workplace tools</b> | Microsoft 365, SharePoint, OneNote, CSG, Power Automate and Excel.",

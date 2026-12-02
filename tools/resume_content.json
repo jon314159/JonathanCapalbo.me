@@ -20,9 +20,9 @@
           "Checked customer records, reviewed procedures and consulted internal support teams to investigate account and system issues. Recorded decisions in CSG."
         ],
         "reporting-operations": [
-          "Found that some days were missing from monthly activity totals in Excel. Corrected the formulas and checked that the tracker counted those days.",
-          "Built Power Automate flows to email filtered reports or post them in Microsoft Teams. Manually checked the dates and filters on screenshots posted to Teams.",
-          "Reviewed account records during about 25 customer interactions a day and logged decisions, unresolved issues and follow-up in CSG."
+          "Fixed Excel formulas and verified that monthly activity totals included the missing days.",
+          "Handled about 25 customer interactions a day and logged decisions and open issues in CSG.",
+          "Built Power Automate flows to send filtered reports by email or Teams. Checked that the reports posted to Teams showed the correct dates and filters."
         ]
       }
     },
@@ -37,8 +37,8 @@
           "Investigated state unemployment inquiries, prioritized incoming email and documented requests for follow-up."
         ],
         "reporting-operations": [
-          "Researched customers’ questions about state unemployment, documented the details for follow-up and routed email requests.",
-          "Wrote OneNote guides covering task steps, information sources and escalation contacts for teammates."
+          "Wrote OneNote guides so teammates could find instructions and escalation contacts.",
+          "Researched state unemployment questions, routed emails and recorded details for follow-up."
         ]
       }
     }
@@ -48,7 +48,7 @@
       "name": "Chicago Food Inspections | Tableau",
       "url": "https://jonathancapalbo.me/chicago-food-inspections.html",
       "scope": "Academic team project | Real-world public data",
-      "description": "Built four Tableau dashboards to compare inspection outcomes by year, facility type and ZIP code. Among evaluated inspections, 24.9% failed in 2023 and 21.1% in 2025."
+      "description": "Built four Tableau dashboards to compare 123,673 inspections by year, facility type and ZIP code. Among evaluated inspections, 24.9% failed in 2023 and 21.1% in 2025."
     },
     "job-search": {
       "name": "Private Job-Search Operations System",
@@ -72,7 +72,7 @@
       "name": "Movie Rental Database | Oracle SQL",
       "url": "https://jonathancapalbo.me/sql-movie-rental.html",
       "scope": "Academic final project",
-      "description": "Designed six related tables with primary and foreign keys. Joined movie, copy and rental records in a read-only view."
+      "description": "Designed six related tables and wrote an Oracle SQL view to identify unreturned movie rentals."
     },
     "excel": {
       "name": "Excel Activity Reporting",
@@ -80,7 +80,7 @@
       "scope": "Portfolio reconstruction | Fictional data",
       "description": {
         "business-analysis": "Built a separate Excel workbook modeled on my workplace tracker and checked monthly totals against daily entries using 465 fictional records.",
-        "reporting-operations": "Rebuilt a workplace tracker using 465 fictional records, added input validation and checked monthly totals against daily entries."
+        "reporting-operations": "Rebuilt a workplace tracker with 465 fictional records, added input validation and checked monthly totals against daily entries."
       }
     }
   },
@@ -116,7 +116,7 @@
       "layout": "experience-first",
       "headline": "Reporting &amp; Operations Analysis | Excel, Tableau &amp; SQL",
       "portfolio_fragment": "reporting-analyst",
-      "summary": "At Comcast, I automated delivery of daily sales and adherence reports for a team of 10. At NJIT, I built four Tableau dashboards using 123,673 Chicago food inspection records. In a separate Oracle SQL project, I wrote a view to find unreturned rentals.",
+      "summary": "At Comcast, I automated delivery of daily sales and schedule adherence reports for a team of 10. I’m earning my master’s in Business and Information Systems at NJIT and looking for a full-time role in reporting or operations analysis.",
       "skills": [
         "<b>Workplace Excel</b> | Advanced formulas, VBA macros and spreadsheet testing.",
         "<b>Excel projects and coursework</b> | SUMIF/COUNTIF, cross-sheet formulas and input validation in portfolio work. PivotTables in coursework.",

@@ -97,6 +97,11 @@
   line-height: 1.55;
 }
 
+.portrait-introduction p + p { margin-top: .7em; }
+.portrait-introduction a { color: var(--navy-link); text-underline-offset: .18em; }
+.portrait-introduction a:hover { color: white; }
+.portrait-introduction a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
 .portrait-introduction .portrait-specialty {
   margin-bottom: .56em;
   color: var(--paper-bright);

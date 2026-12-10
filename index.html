@@ -22,8 +22,8 @@
     <link rel="canonical" href="https://jonathancapalbo.me/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/style.css?v=69" />
-    <link rel="stylesheet" href="assets/css/portfolio.css?v=2" />
-    <link rel="stylesheet" href="assets/css/work-gallery.css?v=3" />
+    <link rel="stylesheet" href="assets/css/portfolio.css?v=3" />
+    <link rel="stylesheet" href="assets/css/work-gallery.css?v=4" />
     <link rel="stylesheet" href="assets/css/background.css?v=1" />
     <script src="assets/js/portfolio.js?v=5" defer></script>
     <script src="assets/js/work-gallery.js?v=2" defer></script>
@@ -37,7 +37,7 @@
         <a class="portfolio-monogram" href="#top" aria-label="Jonathan Capalbo, home">JC</a>
         <nav aria-label="Main navigation">
           <a href="#projects">Work</a>
-          <a href="#experience">Background</a>
+          <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
           <a class="nav-resume" href="#resumes">Résumés</a>
         </nav>
@@ -50,22 +50,72 @@
           <h1 id="profile-name">Jonathan <span>Capalbo</span></h1>
           <div class="portrait-introduction">
             <p class="portrait-specialty">Business analysis &amp; reporting</p>
-            <p>I got into reporting at Comcast, where I automated the daily reports my teammates had been filtering by hand. I’m now working on my master’s in business and information systems at NJIT.</p>
+            <p>At Comcast, I <a href="report-distribution.html">automated daily reports for a team of 10</a> with Power Automate and fixed an Excel tracker that left sales out of monthly totals.</p>
+            <p>My work samples include <a href="arcade-ticketing-modernization.html">requirements and a test plan for a fictional arcade</a>, an <a href="sql-movie-rental.html">Oracle SQL database</a> and <a href="chicago-food-inspections.html">Tableau dashboards on Chicago food inspections</a>.</p>
+            <p>I’m pursuing my master’s in business and information systems at NJIT and looking for permanent, full-time work in business analysis, reporting or operations.</p>
           </div>
           <figure class="profile-portrait">
             <img src="assets/images/jonathan-capalbo-portrait.webp?v=20261124" width="840" height="840" fetchpriority="high" alt="Jonathan Capalbo" />
-            <figcaption>Based in Point Pleasant, New Jersey. Open to remote and hybrid roles.</figcaption>
+            <figcaption>Point Pleasant, New Jersey. Open to U.S. remote work, hybrid roles and relocation.</figcaption>
           </figure>
         </div>
       </section>
 
       <section class="work-gallery" id="projects" aria-labelledby="work-title">
         <div class="gallery-inner">
+          <h2 id="work-title">Selected work</h2>
+          <div class="gallery-directory">
+            <section class="project-paths" aria-labelledby="role-title">
+              <h3 id="role-title" tabindex="-1">Browse projects by role</h3>
+              <div class="role-links" role="navigation" aria-label="Projects by role">
+                <a href="#reporting-analyst">Reporting analyst</a>
+                <a href="#business-analyst">Business analyst</a>
+                <a href="#systems-operations">Systems &amp; service operations</a>
+                <a href="#project-coordinator">Project coordinator</a>
+              </div>
+              <section class="role-work" id="reporting-analyst" tabindex="-1" aria-labelledby="reporting-role-title">
+                <h4 id="reporting-role-title">Reporting analyst work samples</h4>
+                <ul>
+                  <li><a href="sales-activity-tracker.html#walkthrough">Five-minute Excel demo: find two missing days in a monthly report</a></li>
+                  <li><a href="report-distribution.html#example">Daily report automation at Comcast</a></li>
+                  <li><a href="chicago-food-inspections.html#findings">Chicago Tableau dashboards and findings</a></li>
+                  <li><a href="sql-movie-rental.html#query-result">Oracle SQL query for copies still on loan</a></li>
+                </ul>
+                <a class="role-resume" href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf" download>Download reporting / operations résumé (PDF)</a>
+                <a class="role-return" href="#role-title">Back to role choices</a>
+              </section>
+              <section class="role-work" id="business-analyst" tabindex="-1" aria-labelledby="business-role-title">
+                <h4 id="business-role-title">Business analyst work samples</h4>
+                <ul>
+                  <li><a href="arcade-ticketing-modernization.html">How I designed a ticketing process for a fictional arcade</a></li>
+                  <li><a href="arcade-ticketing-evidence.html#requirements">Requirements register</a></li>
+                  <li><a href="arcade-ticketing-evidence.html#planned-tests">Planned acceptance tests</a></li>
+                  <li><a href="report-distribution.html#contribution">How I automated my team’s daily reports</a></li>
+                </ul>
+                <a class="role-resume" href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf" download>Download business analysis / systems résumé (PDF)</a>
+                <a class="role-return" href="#role-title">Back to role choices</a>
+              </section>
+              <section class="role-work" id="systems-operations" tabindex="-1" aria-labelledby="systems-role-title">
+                <h4 id="systems-role-title">Systems and service operations work samples</h4>
+                <ul>
+                  <li><a href="servicenow-njit-registrar.html#portal-evidence">ServiceNow knowledge portal</a></li>
+                  <li><a href="report-distribution.html#example">Report routing and delivery preview</a></li>
+                </ul>
+                <a class="role-resume" href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf" download>Download business analysis / systems résumé (PDF)</a>
+                <a class="role-return" href="#role-title">Back to role choices</a>
+              </section>
+              <section class="role-work" id="project-coordinator" tabindex="-1" aria-labelledby="coordinator-role-title">
+                <h4 id="coordinator-role-title">Project coordinator work samples</h4>
+                <ul>
+                  <li><a href="arcade-status-update.html">One-page stakeholder status update</a></li>
+                  <li><a href="arcade-ticketing-evidence.html#traceability">Which acceptance tests cover each requirement</a></li>
+                </ul>
+                <a class="role-resume" href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf" download>Download business analysis / systems résumé (PDF)</a>
+                <a class="role-return" href="#role-title">Back to role choices</a>
+              </section>
+            </section>
+          </div>
           <div class="gallery-header">
-            <div class="gallery-heading">
-              <h2 id="work-title">Selected work</h2>
-              <a class="gallery-link" href="#role-title">Browse by role</a>
-            </div>
             <div class="gallery-picker" role="tablist" aria-label="Featured projects" hidden>
               <button type="button" id="pick-workbook" role="tab" aria-controls="gallery-workbook">Excel tracker</button>
               <button type="button" id="pick-routing" role="tab" aria-controls="gallery-routing">Report routing</button>
@@ -81,7 +131,7 @@
               <figcaption>Sample tracker with fictional sales data for July 2026 <a class="dashboard-enlarge" href="assets/images/sales-activity-dashboard.png">Full-size dashboard</a></figcaption>
             </figure>
             <div class="gallery-story">
-              <p class="gallery-origin">Workplace project · Excel</p>
+              <p class="gallery-origin">Workplace Excel tracker · Rebuilt with fictional data</p>
               <h3 id="workbook-title"><a href="sales-activity-tracker.html">Activity Reporting: Excel and Tableau</a></h3>
               <p>At Comcast, I noticed that my monthly Excel report was missing activity I’d already logged. I traced the problem to the formulas and corrected them.</p>
               <p class="gallery-finding">The sample workbook shows 324 units against a monthly goal of 310 (<strong>104.5%</strong>). Daily totals fell short of the 11-unit target on <strong>17 of 31 days</strong>.</p>
@@ -112,7 +162,7 @@
               <figcaption>Sample message for a Microsoft Teams chat</figcaption>
             </figure>
             <div class="gallery-story">
-              <p class="gallery-origin">Comcast / Xfinity · Power Automate</p>
+              <p class="gallery-origin">Comcast automation · Fictional report preview</p>
               <h3 id="report-feature-title"><a href="report-distribution.html">Routing the daily reports</a></h3>
               <p>At Comcast, our team of 10 used the same sales and adherence reports every day. I set up Power Automate to filter the reports and send our numbers by email or Microsoft Teams.</p>
               <p class="gallery-finding">In the demo, choose a team and a date to see which row the report uses and what the team would receive.</p>
@@ -133,56 +183,14 @@
               <p>For a team project at NJIT, I built four Tableau dashboards using 123,673 City of Chicago food inspection records. In Tableau Public, you can select a ZIP code to see how many inspections were evaluated there and what percentage failed.</p>
               <p class="gallery-finding">Among evaluated inspections, <strong>23.9%</strong> failed in ZIP 60614, compared with <strong>19.4%</strong> in ZIP 60640.</p>
               <div class="gallery-links">
+                <a class="gallery-link" href="chicago-food-inspections.html">Read the Chicago case study</a>
                 <a class="gallery-link" href="https://public.tableau.com/app/profile/jonathan.capalbo/viz/Chicago_Food_Inspections_17926114522930/3Geography">Open Tableau Public</a>
                 <a class="gallery-link" href="downloads/Chicago_Food_Inspections.twbx" download>Download workbook</a>
               </div>
             </div>
           </article>
 
-          <div class="gallery-directory">
-            <section class="project-paths" aria-labelledby="role-title">
-              <h3 id="role-title" tabindex="-1">Browse projects by role</h3>
-              <div class="role-links" role="navigation" aria-label="Projects by role">
-                <a href="#reporting-analyst">Reporting analyst</a>
-                <a href="#business-analyst">Business analyst</a>
-                <a href="#systems-operations">Systems &amp; service operations</a>
-                <a href="#project-coordinator">Project coordinator</a>
-              </div>
-              <section class="role-work" id="reporting-analyst" tabindex="-1" aria-labelledby="reporting-role-title">
-                <h4 id="reporting-role-title">Reporting analyst work samples</h4>
-                <ul>
-                  <li><a href="sales-activity-tracker.html#walkthrough">Five-minute Excel demo: find two missing days in a monthly report</a></li>
-                  <li><a href="chicago-food-inspections.html#findings">Chicago Tableau dashboards and findings</a></li>
-                  <li><a href="sql-movie-rental.html#query-result">Oracle SQL query for copies still on loan</a></li>
-                </ul>
-                <a class="role-resume" href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf" download>Download reporting / operations résumé (PDF)</a>
-              </section>
-              <section class="role-work" id="business-analyst" tabindex="-1" aria-labelledby="business-role-title">
-                <h4 id="business-role-title">Business analyst work samples</h4>
-                <ul>
-                  <li><a href="arcade-ticketing-evidence.html#requirements">Arcade requirements register</a></li>
-                  <li><a href="arcade-ticketing-evidence.html#planned-tests">Planned acceptance tests</a></li>
-                  <li><a href="report-distribution.html#contribution">How I automated my team’s daily reports</a></li>
-                </ul>
-                <a class="role-resume" href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf" download>Download business analysis / systems résumé (PDF)</a>
-              </section>
-              <section class="role-work" id="systems-operations" tabindex="-1" aria-labelledby="systems-role-title">
-                <h4 id="systems-role-title">Systems and service operations work samples</h4>
-                <ul>
-                  <li><a href="servicenow-njit-registrar.html#portal-evidence">ServiceNow knowledge portal</a></li>
-                  <li><a href="report-distribution.html#example">Report routing and delivery preview</a></li>
-                </ul>
-                <a class="role-resume" href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf" download>Download business analysis / systems résumé (PDF)</a>
-              </section>
-              <section class="role-work" id="project-coordinator" tabindex="-1" aria-labelledby="coordinator-role-title">
-                <h4 id="coordinator-role-title">Project coordinator work samples</h4>
-                <ul>
-                  <li><a href="arcade-status-update.html">One-page stakeholder status update</a></li>
-                  <li><a href="arcade-ticketing-evidence.html#traceability">Which acceptance tests cover each requirement</a></li>
-                </ul>
-                <a class="role-resume" href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf" download>Download business analysis / systems résumé (PDF)</a>
-              </section>
-            </section>
+          <div class="project-index">
             <section class="gallery-list" aria-labelledby="more-projects-title">
               <h3 id="more-projects-title">More projects</h3>
               <dl>
@@ -191,16 +199,16 @@
                   <dd>In an NJIT lab, I organized 42 articles into 12 categories and revised a registration guide.</dd>
                 </div>
                 <div>
-                  <dt><a href="arcade-ticketing-modernization.html">Arcade Operations Ticketing Modernization</a></dt>
+                  <dt><a href="arcade-ticketing-modernization.html">Arcade ticketing requirements and test plan</a></dt>
                   <dd>I designed a ticketing process for a hypothetical arcade and drafted tests for how staff would handle issues such as machine repairs and refunds.</dd>
                 </div>
                 <div>
-                  <dt><a href="sql-movie-rental.html">Movie Rental Database</a></dt>
+                  <dt><a href="sql-movie-rental.html">Movie rental database in Oracle SQL</a></dt>
                   <dd>I wrote an Oracle SQL query to find movie copies that customers still had out. After the course, I added a rule to prevent the same copy from being checked out twice at once.</dd>
                 </div>
                 <div>
                   <dt><a href="job-search-operations.html">Tracking my job search</a></dt>
-                  <dd>I adapted a job search tool to flag duplicate postings and track which applications I’ve submitted. The walkthrough follows a fictional application.</dd>
+                  <dd>I adapted a Python tool for my job search to flag duplicate postings and track which applications I’ve submitted. The walkthrough follows a fictional application.</dd>
                 </div>
               </dl>
             </section>

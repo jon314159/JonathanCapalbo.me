@@ -88,20 +88,20 @@
         <div class="section-heading compact-heading">
           <p class="eyebrow">Five-minute Excel demo</p>
           <h2 id="walkthrough-title">Did July miss its goal?</h2>
-          <p>The fictional report shows 304 units sold against a goal of 310. The sales log includes July 30 and 31. The monthly total stops two days early.</p>
+          <p>The fictional report shows 304 units sold against a goal of 310. Follow the three steps here, or download the small demo workbook to fix the formula in Excel. The full tracker is a separate file.</p>
           <a class="project-link case-inline-link" href="downloads/July_Formula_Demo.xlsx" download>Download the formula demo (Excel)</a>
         </div>
         <article class="walkthrough-step">
           <div>
             <h3>Find the missing days</h3>
-            <p>The monthly formula stops at July 29. That leaves out 12 units sold on July 30 and another 8 on July 31. To see where the count stops, open <strong>Month close</strong>, select B8, and follow its reference to row 34 on <strong>Activity data</strong>.</p>
+            <p>On <strong>Month close</strong>, select B8. The formula below adds sales through row 34 on <strong>Activity data</strong>. That row is July 29. Look at rows 35 and 36 to find the missing sales, 12 units on July 30 and 8 on July 31.</p>
             <pre class="excel-formula"><code>=SUM('Activity data'!B6:B34)</code></pre>
           </div>
         </article>
         <article class="walkthrough-step">
           <div>
             <h3>Count only July sales</h3>
-            <p>The fix tells Excel to count sales by date. It picks up all 20 missing July units and leaves out the five sold in August. To try it, copy the corrected formula in B9 into B8 on <strong>Month close</strong>.</p>
+            <p>The fix tells Excel to count sales by date. It picks up all 20 missing July units and leaves out the five sold in August. On <strong>Month close</strong>, copy B9 and paste it into B8. The total in B8 should change from 304 to 324.</p>
             <pre class="excel-formula"><code>=SUMIFS(DailyLog[Units], DailyLog[Date], "&gt;="&amp;$B$4,
         DailyLog[Date], "&lt;"&amp;$D$4)</code></pre>
             <p>July reaches <strong>324 units, 14 above goal</strong>. Extending the old range to the bottom of the table would give 329.</p>
@@ -110,8 +110,8 @@
         <article class="walkthrough-step">
           <div>
             <h3>Check the result by product</h3>
-            <p>On <strong>Activity data</strong>, you can check July by adding up sales for each product. Core (85), Add-on (80), Plus (81) and Premium (78) add up to 324. That gives you a total to check against even if the daily formula misses a row.</p>
-            <p>On <strong>Month close</strong>, the two totals now agree and the check reads <strong>Match</strong>. Undo the edit and it switches to <strong>Review</strong> because the report is 20 units short of the product total.</p>
+            <p>On <strong>Activity data</strong>, check the product totals in E6 through E9. Core (85), Add-on (80), Plus (81) and Premium (78) add up to 324. That gives you a total to check against even if the daily formula misses a row.</p>
+            <p>On <strong>Month close</strong>, cell E8 now reads <strong>Match</strong>. Undo the edit and it switches to <strong>Review</strong> because the report is 20 units short of the product total.</p>
           </div>
         </article>
       </section>

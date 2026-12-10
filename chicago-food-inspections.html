@@ -37,7 +37,7 @@
       <div class="case-hero-copy">
         <p class="eyebrow">Academic team project · Tableau</p>
         <h1>Chicago food inspections</h1>
-        <p class="case-lede">I built four Tableau dashboards to see where Chicago food inspections failed and how that changed from 2019 to 2025. Chicago recorded 444 fewer failed inspections in 2025 than in 2023, even as the number of evaluated inspections rose. I showed counts alongside rates so readers could see how many visits each ZIP code comparison covers.</p>
+        <p class="case-lede">I built four Tableau dashboards to compare Chicago food inspection results by year and ZIP code. From 2023 to 2025, the number of inspections with a pass, conditional pass or fail result rose from 15,413 to 16,060. Over the same period, failures fell by 444.</p>
         <div class="case-links">
           <a href="https://public.tableau.com/app/profile/jonathan.capalbo/viz/Chicago_Food_Inspections_17926114522930/3Geography">Open in Tableau Public</a>
           <a href="#findings">Read the findings</a>
@@ -157,7 +157,7 @@
       <p><a href="https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5">City of Chicago Food Inspections</a> is the public source. The October 17, 2026 snapshot contains 317,175 rows. I kept the 123,673 inspections from the seven complete calendar years 2019 through 2025.</p>
       <dl class="chicago-notes">
         <div><dt>Failure-rate calculation</dt><dd>I divided the number of failures by the number of visits with a Pass, Pass w/ Conditions or Fail result. When a filter changes, Tableau repeats that calculation on the selected visits.</dd></div>
-        <div><dt>Excluded outcomes</dt><dd>The workbook keeps 9,392 Out of Business, 7,904 No Entry, 2,735 Not Ready and 28 Business Not Located records. None had an evaluated outcome, so they contribute to neither the numerator nor the denominator.</dd></div>
+        <div><dt>Excluded outcomes</dt><dd>The workbook keeps 9,392 Out of Business, 7,904 No Entry, 2,735 Not Ready and 28 Business Not Located records. I left these visits out of the failure rate because none had a pass, conditional pass or fail result.</dd></div>
         <div><dt>Category preparation</dt><dd>I standardized capitalization and spacing for common facility types, grouped daycare variants together and labeled the remaining types Other / unspecified. I also grouped re-inspection variants. The workbook keeps the original category fields.</dd></div>
         <div><dt>Validation</dt><dd>I matched the CSV’s inspection IDs and retained fields to the source snapshot. Each Inspection ID appeared once during the seven years. I also checked that the yearly, risk and inspection-context totals matched the overall counts.</dd></div>
       </dl>

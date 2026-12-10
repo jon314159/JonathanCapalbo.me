@@ -80,8 +80,8 @@
     <p class="utility"><a href="https://jonathancapalbo.me/arcade-ticketing-modernization.html">Arcade case study</a> · <a href="https://jonathancapalbo.me/#projects">Selected projects</a></p>
     <p class="meta">Jonathan Capalbo · Version 1.0 · September 11, 2026</p>
     <h1>Arcade ticketing requirements and test plan</h1>
-    <p>If a technician marks a machine as fixed but the start button still fails, who owns the ticket? I wrote this plan for one fictional arcade. Under the <a href="#req-06">closure requirement</a>, the shift lead checks the repair. The <a href="#uat-09">failed-verification test</a> spells out what should happen if the machine still fails.</p>
-    <div class="disclosure"><strong>Hypothetical project</strong><p>I mapped the workflow and wrote ten proposed requirements, their acceptance criteria and fourteen planned user acceptance tests. The roles, rules and examples are my assumptions. I did not interview arcade staff, configure software, run tests or measure operational results. ServiceNow appears only as a possible platform.</p></div>
+    <p>A technician marks a machine as fixed, but the start button still fails. Who owns the ticket? My <a href="#req-06">closure requirement</a> puts the shift lead in charge of checking the repair. I wrote a <a href="#uat-09">test for a failed repair</a> to verify that the ticket goes back to the same technician with a reason.</p>
+    <div class="disclosure"><strong>Hypothetical project</strong><p>I mapped how a fictional arcade could handle tickets across shifts. I wrote ten requirements, defined acceptance criteria for each and planned fourteen user acceptance tests. The roles and rules are my proposals and still need staff review. I haven’t configured a system or run these tests. ServiceNow is one possible platform.</p></div>
     <p class="utility"><a href="arcade-ticketing-evidence.html" download="arcade-ticketing-evidence.html">Download the five documents (HTML)</a> to read offline or print from your browser.</p>
     <nav aria-label="Evidence pack contents"><ul>
       <li><a href="#process-comparison">1. Process comparison</a></li>
@@ -112,7 +112,7 @@
     </section>
     <section id="requirements" aria-labelledby="requirements-title">
       <h2 id="requirements-title">2. Requirements register</h2>
-      <p>All ten requirements have the same status, <strong>Proposed / awaiting stakeholder review</strong>. A <strong>Must</strong> supports a control the pilot needs. A <strong>Should</strong> would help the team evaluate the pilot. The last column names the person I would ask to review each requirement.</p>
+      <p>All ten requirements are <strong>proposed and awaiting review</strong>. I marked each one <strong>Must</strong> if the pilot depends on it or <strong>Should</strong> if it would help the team evaluate the pilot. The last column identifies who I’d ask to review it.</p>
       <table class="register"><caption>Proposed pilot requirements</caption><thead><tr><th scope="col">ID / type</th><th scope="col">Requirement</th><th scope="col">Rationale</th><th scope="col">Priority / review role</th></tr></thead><tbody>
         <tr id="req-01"><th scope="row">REQ-01<br>Data</th><td data-label="Requirement">Require one of the five categories, a location, a nonblank description, and urgency on submission. Assign a unique ticket ID, reporter, and created timestamp.</td><td data-label="Rationale">P-01: give each report a usable common record.</td><td data-label="Priority / reviewer">Must · Shift lead</td></tr>
         <tr id="req-02"><th scope="row">REQ-02<br>Safety</th><td data-label="Requirement">Display the emergency-first instruction at intake. For an immediate-hazard report entered when safe, require response notes and shift-lead acknowledgment before resolution.</td><td data-label="Rationale">P-01: keep ticketing subordinate to emergency response.</td><td data-label="Priority / reviewer">Must · Operations manager</td></tr>

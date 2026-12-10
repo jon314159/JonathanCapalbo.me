@@ -51,7 +51,7 @@
         <div class="case-hero-copy">
           <p class="eyebrow">Workplace Excel tracker · Fictional reconstruction</p>
           <h1>Activity reporting with Excel and Tableau</h1>
-          <p class="case-lede">At Comcast, I fixed an Excel tracker that left whole days out of my monthly sales total. In the fictional example below, counting two missed days takes July from six units short of its goal to 14 units above it. I built the Tableau dashboards and browser explorer for this portfolio.</p>
+          <p class="case-lede">At Comcast, I traced missing sales to formulas that skipped entire days in my Excel tracker. I fixed the formulas at work and later rebuilt the tracker with fictional data for this portfolio. In the demo, July goes from six units below goal to 14 above it.</p>
           <div class="case-links">
             <a href="#walkthrough">Walk through the formula fix</a>
             <a href="downloads/Fictional_Sales_Activity_Tracker.xlsx" download>Download the full tracker (Excel)</a>
@@ -67,7 +67,7 @@
         </div>
         <details class="case-project-notes">
           <summary>What I did at work and what I built for the portfolio</summary>
-          <p>I used Excel at Comcast. For this portfolio, I built a tracker with fictional records and goals. I later used AI assistance to build the Tableau and browser versions, tested their controls, and checked their totals against the same records. My Tableau coursework was a separate project.</p>
+          <p>The Excel tracker grew out of my work at Comcast. I added the Tableau dashboards and interactive browser version for this portfolio with help from AI. I tested the filters and checked the totals against the same fictional records in Excel. My Chicago Tableau project was separate coursework.</p>
         </details>
       </div>
     </header>
@@ -80,7 +80,7 @@
         </div>
         <div class="case-intro-copy">
           <p>I used the tracker to follow my own sales goals. I noticed that activity I’d already logged was missing from the monthly report. I traced the problem to the formulas and corrected them.</p>
-          <p>The demo uses fictional sales records and goals. I included a second way to count July’s sales so you can check the formula yourself.</p>
+          <p>In the demo, you can check the monthly result two ways. Add up sales by date, then compare that figure with the total across all four products.</p>
         </div>
       </section>
 
@@ -94,14 +94,14 @@
         <article class="walkthrough-step">
           <div>
             <h3>Find the missing days</h3>
-            <p>On <strong>Month close</strong>, select B8. The formula below adds sales through row 34 on <strong>Activity data</strong>. That row is July 29. Look at rows 35 and 36 to find the missing sales, 12 units on July 30 and 8 on July 31.</p>
+            <p>On <strong>Month close</strong>, select B8. The formula below adds sales through row 34 on <strong>Activity data</strong>. That row is July 29. Rows 35 and 36 show what the formula missed. July 30 accounts for 12 units and July 31 adds another 8.</p>
             <pre class="excel-formula"><code>=SUM('Activity data'!B6:B34)</code></pre>
           </div>
         </article>
         <article class="walkthrough-step">
           <div>
             <h3>Count only July sales</h3>
-            <p>The fix tells Excel to count sales by date. It picks up all 20 missing July units and leaves out the five sold in August. On <strong>Month close</strong>, copy B9 and paste it into B8. The total in B8 should change from 304 to 324.</p>
+            <p>SUMIFS adds the units sold from July 1 up to, but excluding, August 1. It picks up all 20 missing July units and leaves out the five sold in August. On <strong>Month close</strong>, copy B9 and paste it into B8. The total in B8 should change from 304 to 324.</p>
             <pre class="excel-formula"><code>=SUMIFS(DailyLog[Units], DailyLog[Date], "&gt;="&amp;$B$4,
         DailyLog[Date], "&lt;"&amp;$D$4)</code></pre>
             <p>July reaches <strong>324 units, 14 above goal</strong>. Extending the old range to the bottom of the table would give 329.</p>

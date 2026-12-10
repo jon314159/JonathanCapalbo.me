@@ -37,9 +37,9 @@
       </div>
       <div class="case-hero">
         <div class="case-hero-copy">
-          <p class="eyebrow">Independent Python project · Private fork</p>
+          <p class="eyebrow">Independent Python project</p>
           <h1>Tracking my job search</h1>
-          <p class="case-lede">I adapted Mads Lorentzen’s AI Job Search to keep track of which résumé I’d checked, whether an employer received my application and when I last followed up. If a submission times out, I leave it unconfirmed until I can check the employer’s records.</p>
+          <p class="case-lede">I adapted Mads Lorentzen’s AI Job Search to catch mistakes in my application records. My changes flag résumés that need another review, distinguish attempted submissions from confirmed applications and track when I actually sent a follow-up.</p>
           <div class="case-links">
             <a href="#controls">How I check an application</a>
             <a href="https://github.com/MadsLorentzen/ai-job-search" target="_blank" rel="noopener noreferrer">Mads Lorentzen’s original project</a>
@@ -56,7 +56,7 @@
       <section class="section job-contribution" id="contribution" aria-labelledby="contribution-title" data-read-label="My contribution">
         <div class="section-heading compact-heading">
           <h2 id="contribution-title">What I changed</h2>
-          <p>Lorentzen wrote the original framework and commands. I maintain my own version in a private Git fork. It uses Python to work with JSON and CSV records and check résumé PDFs. AI assistants help me coordinate the work.</p>
+          <p>I maintain a private version of Lorentzen’s project in Git. I use Python to check résumé PDFs and update application records stored in JSON and CSV files. AI assistants help me prepare materials, and I review each application before approving it.</p>
         </div>
         <div class="job-change-list">
           <article>
@@ -137,7 +137,7 @@
         <dl class="job-example-record">
           <div><dt>What happened</dt><dd>I checked the résumé and approved submission. The portal timed out before it showed a result.</dd></div>
           <div><dt>What I know</dt><dd>I recorded the job posting, the account I used and the submission attempt. I have no receipt.</dd></div>
-          <div><dt>Tracker status</dt><dd>The materials stay marked prepared and the submission stays uncertain. I check the same opening in the same account before deciding whether to try again.</dd></div>
+          <div><dt>Tracker status</dt><dd>I mark the materials as prepared and the submission as uncertain. Before trying again, I check the status of that opening in the same account.</dd></div>
         </dl>
         <h3>What happens next</h3>
         <div class="job-branches">
@@ -151,11 +151,11 @@
         <div class="section-heading compact-heading">
           <h2 id="validation-title">What the regression tests covered</h2>
         </div>
-        <p>On September 19, 2026, three regression tests passed using temporary sample records. One changed the résumé source, PDF, verification rules and claim text one at a time. Each change invalidated the earlier check. The other two tests verified that resetting an uncertain attempt requires evidence and that recording a confirmed application requires proof of receipt.</p>
+        <p>On September 19, 2026, three regression tests passed using temporary sample records. One test checked what happens when I change the résumé source, the PDF, the review rules or the wording of a claim. Each change correctly triggered a new review. The other two tests verified that resetting an uncertain attempt requires evidence and that recording a confirmed application requires proof of receipt.</p>
         <p>On September 28, 2026, follow-up tests passed on sample messages. Drafts didn’t count as attempts, two records of the same sent message counted once, and editing a tracker entry preserved the original contact date.</p>
-        <p>Both runs tested selected rules locally. A full application through a live portal was outside their scope.</p>
+        <p>I ran both sets of tests locally with sample data. Neither involved submitting an application to an employer.</p>
         <aside class="job-scope-note" id="scope" aria-label="Scope and evidence limits">
-          <p>I maintain the code and its change history privately, along with my credentials and application records. I built these changes for my own search. I haven’t measured time savings or hiring outcomes.</p>
+          <p>I keep my code and application records private. These tests check whether the tracker records my actions accurately. I haven’t measured time savings or hiring outcomes.</p>
         </aside>
       </section>
       <section class="contact-section case-contact">

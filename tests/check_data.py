@@ -41,6 +41,7 @@ def check_activity():
 
 def check_inspections():
     evaluated = failed = 0
+    by_type = Counter()
     visits = Counter()
     failures = Counter()
     locations = {"2023": set(), "2025": set()}
@@ -53,6 +54,7 @@ def check_inspections():
                     continue
                 evaluated += 1
                 failed += row["Results"] == "Fail"
+                by_type[row["Inspection group"], row["Results"] == "Fail"] += 1
                 if (row["Facility group"] == "Restaurant" and row["Risk group"] == "High risk"
                         and row["Inspection group"] == "Routine canvass"):
                     year = row["Inspection Date"][:4]
@@ -63,6 +65,14 @@ def check_inspections():
                         locations[year].add((license_id, address))
                         comparable[year].append(((license_id, address.rstrip()), row["Results"]))
     assert (evaluated, failed) == (103614, 23843)
+    for group, count, failed_count in (
+        ("Complaint", 10817, 4048),
+        ("Short-form complaint", 2503, 358),
+        ("Routine canvass", 51642, 12659),
+        ("Re-inspection", 24188, 2797),
+    ):
+        assert by_type[group, True] == failed_count, group
+        assert by_type[group, True] + by_type[group, False] == count, group
     assert (visits["2023"], failures["2023"]) == (4607, 1293)
     assert (visits["2025"], failures["2025"]) == (5310, 1246)
     assert (len(locations["2023"]), len(locations["2025"])) == (4562, 5027)

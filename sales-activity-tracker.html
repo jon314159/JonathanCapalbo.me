@@ -4,21 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Activity Reporting: Excel and Tableau | Jonathan Capalbo</title>
-    <meta name="description" content="See how I corrected monthly totals in an Excel activity tracker and rebuilt the workflow with fictional data. Compare daily and monthly targets in Excel, Tableau or the browser." />
+    <meta name="description" content="I fixed Excel formulas that skipped days in my monthly sales totals at Comcast. Try the fix with fictional records and compare July’s results in Tableau." />
     <meta name="theme-color" content="#0b1f33" />
     <meta property="og:title" content="Activity Reporting: Excel and Tableau | Jonathan Capalbo" />
-    <meta property="og:description" content="Find two missing days in a fictional Excel report, fix the July total, and check it against product counts." />
+    <meta property="og:description" content="Did July miss its goal? Find the two days an Excel formula skipped in my fictional sales report and check the total against sales by product." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://jonathancapalbo.me/sales-activity-tracker.html" />
     <meta property="og:image" content="https://jonathancapalbo.me/assets/images/sales-activity-dashboard.png" />
     <meta property="og:image:width" content="1107" />
     <meta property="og:image:height" content="1090" />
-    <meta property="og:image:alt" content="Fictional Excel dashboard with KPI cards and goal-comparison charts" />
+    <meta property="og:image:alt" content="Excel dashboard comparing fictional July sales with daily targets and monthly product goals" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Activity Reporting: Excel and Tableau | Jonathan Capalbo" />
-    <meta name="twitter:description" content="Find two missing days in a fictional Excel report, fix the July total, and check it against product counts." />
+    <meta name="twitter:description" content="Did July miss its goal? Find the two days an Excel formula skipped in my fictional sales report and check the total against sales by product." />
     <meta name="twitter:image" content="https://jonathancapalbo.me/assets/images/sales-activity-dashboard.png" />
-    <meta name="twitter:image:alt" content="Fictional Excel dashboard with KPI cards and goal-comparison charts" />
+    <meta name="twitter:image:alt" content="Excel dashboard comparing fictional July sales with daily targets and monthly product goals" />
     <link rel="canonical" href="https://jonathancapalbo.me/sales-activity-tracker.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/style.css?v=70" />
@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="assets/css/case-opening.css?v=2" />
     <script src="assets/vendor/react-18.3.1/react.production.min.js" defer></script>
     <script src="assets/vendor/react-18.3.1/react-dom.production.min.js" defer></script>
-    <script src="assets/js/activity-explorer.js?v=4" defer></script>
+    <script src="assets/js/activity-explorer.js?v=5" defer></script>
     <script src="assets/js/case-study.js?v=3" defer></script>
     <script src="/assets/js/analytics.js?v=3" defer></script>
   </head>
@@ -49,25 +49,25 @@
 
       <div class="case-hero sales-case-hero">
         <div class="case-hero-copy">
-          <p class="eyebrow">Workplace Excel tracker · Fictional reconstruction</p>
-          <h1>Activity reporting with Excel and Tableau</h1>
-          <p class="case-lede">At Comcast, I traced missing sales to formulas that skipped entire days in my Excel tracker. I fixed the formulas at work and later rebuilt the tracker with fictional data for this portfolio. In the demo, July goes from six units below goal to 14 above it.</p>
+          <p class="eyebrow">Workplace Excel tracker · Rebuilt with fictional data</p>
+          <h1>Activity Reporting: Excel and Tableau</h1>
+          <p class="case-lede">At Comcast, I fixed Excel formulas that left entire days out of my monthly sales totals. I rebuilt the tracker with fictional records for this portfolio. In the demo, adding two missing days takes July from six units below goal to 14 above it.</p>
           <div class="case-links">
             <a href="#walkthrough">Walk through the formula fix</a>
             <a href="downloads/Fictional_Sales_Activity_Tracker.xlsx" download>Download the full tracker (Excel)</a>
-            <a href="#tableau-review">Review Tableau analysis</a>
+            <a href="#tableau-review">See the Tableau dashboard</a>
           </div>
         </div>
 
         <div class="sales-hero-evidence">
           <figure class="sales-hero-preview">
-            <a class="sales-hero-crop" href="assets/images/sales-activity-dashboard.png"><img src="assets/images/sales-activity-dashboard.png" width="1107" height="1090" decoding="async" fetchpriority="high" alt="Fictional Excel dashboard showing monthly KPI cards and goal-comparison charts" /></a>
-            <figcaption>Full tracker dashboard, fictional July 2026 data. <a href="assets/images/sales-activity-dashboard.png">View full-size dashboard</a></figcaption>
+            <a class="sales-hero-crop" href="assets/images/sales-activity-dashboard.png"><img src="assets/images/sales-activity-dashboard.png" width="1107" height="1090" decoding="async" fetchpriority="high" alt="Excel dashboard comparing fictional July sales with daily targets and monthly product goals" /></a>
+            <figcaption>July 2026 sample from the full tracker. <a href="assets/images/sales-activity-dashboard.png">View full-size dashboard</a></figcaption>
           </figure>
         </div>
         <details class="case-project-notes">
           <summary>What I did at work and what I built for the portfolio</summary>
-          <p>The Excel tracker grew out of my work at Comcast. I added the Tableau dashboards and interactive browser version for this portfolio with help from AI. I tested the filters and checked the totals against the same fictional records in Excel. My Chicago Tableau project was separate coursework.</p>
+          <p>The original tracker was an Excel workbook I used at Comcast. I later built a Tableau dashboard and a browser version in React with AI assistance. I tested the filters and checked both versions against the same 465 fictional records in Excel. I built the Chicago food inspection dashboards separately for an NJIT course.</p>
         </details>
       </div>
     </header>
@@ -79,8 +79,8 @@
           <h2>Why the monthly total came up short</h2>
         </div>
         <div class="case-intro-copy">
-          <p>I used the tracker to follow my own sales goals. I noticed that activity I’d already logged was missing from the monthly report. I traced the problem to the formulas and corrected them.</p>
-          <p>In the demo, you can check the monthly result two ways. Add up sales by date, then compare that figure with the total across all four products.</p>
+          <p>I kept a daily log to track my own sales goals. Some sales were right there in the log but missing from the monthly report. That’s what led me to check which days the formulas included.</p>
+          <p>For the demo, I set up a second way to check the result. You can add up sales by date and compare that total with sales across all four products.</p>
         </div>
       </section>
 
@@ -88,29 +88,29 @@
         <div class="section-heading compact-heading">
           <p class="eyebrow">Five-minute Excel demo</p>
           <h2 id="walkthrough-title">Did July miss its goal?</h2>
-          <p>The fictional report shows 304 units sold against a goal of 310. Follow the three steps here, or download the small demo workbook to fix the formula in Excel. The full tracker is a separate file.</p>
+          <p>The report shows 304 units sold against a goal of 310. Follow the steps here or download the formula demo to make the change in Excel. The full tracker is a separate file.</p>
           <a class="project-link case-inline-link" href="downloads/July_Formula_Demo.xlsx" download>Download the formula demo (Excel)</a>
         </div>
         <article class="walkthrough-step">
           <div>
             <h3>Find the missing days</h3>
-            <p>On <strong>Month close</strong>, select B8. The formula below adds sales through row 34 on <strong>Activity data</strong>. That row is July 29. Rows 35 and 36 show what the formula missed. July 30 accounts for 12 units and July 31 adds another 8.</p>
+            <p>Select B8 on <strong>Month close</strong>. The formula stops at row 34 on <strong>Activity data</strong>, which is July 29. Look at the next two rows. July 30 accounts for 12 units and July 31 adds another 8.</p>
             <pre class="excel-formula"><code>=SUM('Activity data'!B6:B34)</code></pre>
           </div>
         </article>
         <article class="walkthrough-step">
           <div>
             <h3>Count only July sales</h3>
-            <p>SUMIFS adds the units sold from July 1 up to, but excluding, August 1. It picks up all 20 missing July units and leaves out the five sold in August. On <strong>Month close</strong>, copy B9 and paste it into B8. The total in B8 should change from 304 to 324.</p>
+            <p>Extending the range to the last row would give you 329 units, including five sold in August. Instead, use SUMIFS to count sales on or after July 1 and before August 1.</p>
             <pre class="excel-formula"><code>=SUMIFS(DailyLog[Units], DailyLog[Date], "&gt;="&amp;$B$4,
         DailyLog[Date], "&lt;"&amp;$D$4)</code></pre>
-            <p>July reaches <strong>324 units, 14 above goal</strong>. Extending the old range to the bottom of the table would give 329.</p>
+            <p>On <strong>Month close</strong>, copy B9 and paste it into B8. The 20 missing units bring July’s total from 304 to <strong>324 units, 14 above goal</strong>.</p>
           </div>
         </article>
         <article class="walkthrough-step">
           <div>
             <h3>Check the result by product</h3>
-            <p>On <strong>Activity data</strong>, check the product totals in E6 through E9. Core (85), Add-on (80), Plus (81) and Premium (78) add up to 324. That gives you a total to check against even if the daily formula misses a row.</p>
+            <p>On <strong>Activity data</strong>, check the four product totals in E6 through E9. Core (85), Add-on (80), Plus (81) and Premium (78) also add up to 324.</p>
             <p>On <strong>Month close</strong>, cell E8 now reads <strong>Match</strong>. Undo the edit and it switches to <strong>Review</strong> because the report is 20 units short of the product total.</p>
           </div>
         </article>
@@ -119,16 +119,16 @@
       <section class="section sales-analysis-section" id="analysis" data-read-label="Reporting question">
         <div class="sales-analysis-heading">
           <p class="eyebrow">The reporting question</p>
-          <h2>Which target are we measuring against?</h2>
-          <p>The full tracker answers a different question. July beat the combined monthly sales goal, but how often did sales meet the daily target?</p>
+          <h2>How did July beat its goal with 17 days below target?</h2>
+          <p>In the full tracker, I set a monthly goal for each product and a separate daily target for all products combined.</p>
         </div>
         <div class="sales-result-panel">
           <p><strong>July 2026, fictional sales.</strong> The four product goals add up to 310 units for the month. The daily target is 11 units.</p>
           <div class="sales-result-contrast">
-            <article><span>Monthly product goal reached</span><strong>104.5%</strong><p>324 completed units against a combined goal of 310.</p></article>
-            <article><span>Days meeting the daily target</span><strong>14 / 31</strong><p>Fourteen days reached 11 units. The other 17 fell short.</p></article>
+            <article><span>Share of monthly goal</span><strong>104.5%</strong><p>July sales exceeded the 310-unit goal by 14 units.</p></article>
+            <article><span>Days meeting the daily target</span><strong>14 / 31</strong><p>Sales reached at least 11 units on 14 days.</p></article>
           </div>
-          <p class="sales-finding">At 11 units a day for 31 days, the daily targets add up to 341 units. That’s why 324 units can clear the monthly goal even with 17 days below target.</p>
+          <p class="sales-finding">Selling 11 units every day would give you 341 units in July. The 324 units sold beat the monthly goal of 310 but fell short of that daily pace.</p>
           <dl class="sales-mini-metrics" aria-label="Fictional demonstration totals">
             <div><dt>465</dt><dd>Activities</dd></div>
             <div><dt>324</dt><dd>Completed units</dd></div>
@@ -170,7 +170,7 @@
               <small>Four summary figures and two charts</small>
             </article>
           </div>
-          <p class="sales-architecture-note">To check a figure on the dashboard, find the matching row in Monthly Summary, then open that day’s worksheet tab. The full tracker includes all 31 daily worksheets.</p>
+          <p class="sales-architecture-note">To trace the 12 units sold on July 30, start at <strong>Day 30</strong>, cell E6. You’ll find the same 12 units in D35 on <strong>Monthly Summary</strong> and B58 on the <strong>Dashboard</strong>.</p>
         </div>
       </section>
 
@@ -179,9 +179,9 @@
           <p class="eyebrow">Excel dashboard</p>
           <h2 id="tracker-preview-title">What the July dashboard shows</h2>
           <ol class="sales-question-list">
-            <li><span>01</span><div><strong>How many days missed the daily target?</strong><p>Sales fell below 11 units on 17 of 31 days. The line chart shows when those dips happened.</p></div></li>
-            <li><span>02</span><div><strong>Which product beat its goal by the most?</strong><p>All four products beat their goals. Optional Add-on had the largest margin at 6 units above goal, or 108.1% of its target.</p></div></li>
-            <li><span>03</span><div><strong>Do the totals reconcile?</strong><p>Adding up the four products gives the same 324 units and 402.5 points as the dashboard.</p></div></li>
+            <li><span>01</span><div><strong>What happened at the end of the month?</strong><p>Sales went from 12 units on July 30 to 8 on July 31. The line chart shows where sales crossed the 11-unit target.</p></div></li>
+            <li><span>02</span><div><strong>Which product beat its goal by the most?</strong><p>All four products beat their goals. Optional Add-on sold 80 units against a goal of 74, or 108.1% of its target.</p></div></li>
+            <li><span>03</span><div><strong>Why are there more units than sales?</strong><p>A sale can include more than one unit. In July, 282 completed interactions accounted for 324 units.</p></div></li>
           </ol>
           <a class="project-link case-inline-link" href="downloads/Fictional_Sales_Activity_Tracker.xlsx" download>Download the full tracker (Excel) <span aria-hidden="true">↓</span></a>
         </div>
@@ -191,14 +191,14 @@
         </figure>
       </section>
 
-      <section class="section" id="tableau-review" data-read-label="Tableau extension">
+      <section class="section" id="tableau-review" data-read-label="Tableau dashboard">
         <div class="section-heading compact-heading">
-          <p class="eyebrow">Portfolio extension · Tableau</p>
+          <p class="eyebrow">Tableau workbook</p>
           <h2>Compare outcomes and daily targets in Tableau</h2>
-          <p>I used the same 465 records for the Tableau workbook. Select a product or outcome to inspect the entries behind a count, or change the daily target to see how many days met it.</p>
+          <p>I used the same 465 records in Tableau. Select a product or outcome to see the matching entries. Change the daily target to see how many days would have met it.</p>
         </div>
         <figure class="tableau-static-preview">
-          <a href="assets/images/tableau-activity-review.png"><img src="assets/images/tableau-activity-review.png" width="1440" height="1520" loading="lazy" decoding="async" alt="Static Tableau export of fictional July activity: 465 activities, 324 units, 14 Met days at 11 units per day, outcome count table, daily charts, and record review" /></a>
+          <a href="assets/images/tableau-activity-review.png"><img src="assets/images/tableau-activity-review.png" width="1440" height="1520" loading="lazy" decoding="async" alt="Tableau dashboard for July’s 465 fictional activities. Sales totaled 324 units and reached the 11-unit target on 14 days." /></a>
           <figcaption>Preview from Tableau Desktop. Open the workbook to use its filters, or try the browser version below.</figcaption>
         </figure>
         <div class="button-row">
@@ -209,9 +209,9 @@
 
       <section class="section" id="browser-explorer" data-read-label="Browser explorer">
         <div class="section-heading compact-heading">
-          <p class="eyebrow">Portfolio extension · React</p>
+          <p class="eyebrow">Browser version · React</p>
           <h2>Explore July’s activity records</h2>
-          <p>Raising the daily target from 11 units to 12 reduces the number of days that met it from 14 to 12. The monthly total stays at 324 units.</p>
+          <p>Try raising the daily target from 11 units to 12. The number of days that meet it drops from 14 to 12, but the monthly total stays at 324 units.</p>
         </div>
         <div id="activity-records-title">
           <p id="activity-explorer-status" role="status">If the filters don’t appear, reload the page or use the July totals and CSV below.</p>
@@ -219,13 +219,13 @@
         <button id="activity-explorer-retry" type="button" hidden>Retry browser view</button>
         <div id="activity-explorer-root" hidden></div>
         <div id="activity-explorer-fallback">
-          <p>July 2026 had <strong>465 activities, 282 completed interactions, 324 completed units, and 402.5 points.</strong> Of all interactions, 60.6% were completed. Those averaged 1.15 units each. Fourteen days met the 11-unit target and 17 fell short.</p>
+          <p>Of 465 interactions in July 2026, 282 ended in a sale, a completion rate of 60.6%. Those sales averaged 1.15 units each and totaled <strong>324 completed units and 402.5 points</strong>. Fourteen days met the 11-unit target and 17 fell short.</p>
           <table class="activity-fallback-table">
             <caption>Fictional outcomes by product (interaction counts)</caption>
             <thead><tr><th scope="col">Product</th><th scope="col">Completed</th><th scope="col">Follow-up</th><th scope="col">No sale</th></tr></thead>
             <tbody><tr><th scope="row">Core</th><td>73</td><td>22</td><td>21</td></tr><tr><th scope="row">Plus</th><td>71</td><td>23</td><td>23</td></tr><tr><th scope="row">Premium</th><td>68</td><td>25</td><td>23</td></tr><tr><th scope="row">Add-on</th><td>70</td><td>25</td><td>21</td></tr></tbody>
           </table>
-          <p>The monthly product goals total 310 units. The daily target adds up to 341 over July. A follow-up flag tells you what happened during that interaction. To inspect all the entries, download the CSV.</p>
+          <p>The monthly product goals total 310 units. At 11 units a day, the target for July adds up to 341. The follow-up column shows requests made during each interaction. The log doesn’t say what happened later.</p>
           <noscript><p>Enable JavaScript to use the filters, or download the data below.</p></noscript>
         </div>
         <p><a href="downloads/Fictional_Activities.csv" download>Download all 465 fictional source records (CSV)</a></p>
@@ -235,18 +235,18 @@
         <div class="section-heading compact-heading sales-decisions-heading">
           <p class="eyebrow">Design decisions</p>
           <h2>How I made the workbook easier to check</h2>
-          <p>The daily sheets share the same fields so I can compare one day with another and trace a monthly figure back to its source.</p>
+          <p>If I change an outcome from Completed to No sale and leave one unit in the row, the sheet flags the quantity. I can correct it right beside the entry.</p>
         </div>
         <div class="sales-decision-table-wrap">
           <table class="sales-decision-table">
-            <caption class="visually-hidden">Workbook design decisions, their implementation, and their operational value</caption>
-            <thead><tr><th scope="col">Decision</th><th scope="col">Workbook implementation</th><th scope="col">Why it matters</th></tr></thead>
+            <caption class="visually-hidden">How the Excel tracker handles missing settings and entry errors</caption>
+            <thead><tr><th scope="col">What I checked</th><th scope="col">How it works</th><th scope="col">Why it matters</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Check goals and point values</th><td data-label="Implementation">Settings highlights missing or invalid inputs. Enter a numeric zero if you intend to use zero.</td><td data-label="Why it matters">If you clear the daily goal, the dashboard warns you and the tracker stops judging days against that goal.</td></tr>
-              <tr><th scope="row">Check entries on each tab</th><td data-label="Implementation">Excel checks product, outcome, follow-up and units. Column I flags errors even in pasted records.</td><td data-label="Why it matters">A flagged row with an ID still counts as an activity. It earns no units or points until corrected.</td></tr>
-              <tr><th scope="row">Keep a daily summary</th><td data-label="Implementation">Formulas pull the daily figures into Monthly Summary. The dashboard uses those totals.</td><td data-label="Why it matters">You can check one day’s totals without editing its entries.</td></tr>
-              <tr><th scope="row">Flag days below goal</th><td data-label="Implementation">IF, IFERROR, SUMIF, and COUNTIF calculate totals and goal status. Conditional formatting highlights the results.</td><td data-label="Why it matters">Below-goal days and follow-up activity are easier to find.</td></tr>
-              <tr><th scope="row">Explain how to use the file</th><td data-label="Implementation">The Read Me sheet explains the workflow and which cells to edit.</td><td data-label="Why it matters">Someone opening the file for the first time can find the input cells.</td></tr>
+              <tr><th scope="row">Missing goals or point values</th><td data-label="How it works">The Settings sheet highlights missing or invalid values. The dashboard shows a warning and marks affected results as n.a.</td><td data-label="Why it matters">If I clear the daily target, the tracker leaves the day count unavailable. If I enter 0, all 31 days in July qualify.</td></tr>
+              <tr><th scope="row">Inconsistent entries</th><td data-label="How it works">Column I flags the field to correct, even when you paste values into the input cells.</td><td data-label="Why it matters">A flagged row with an ID still counts as an activity. It earns no units or points until you correct it.</td></tr>
+              <tr><th scope="row">Daily totals</th><td data-label="How it works">SUMIFS counts units from valid completed sales. SUMIF looks up the points per unit for each product.</td><td data-label="Why it matters">A follow-up or a sale that fell through can’t inflate the sales total.</td></tr>
+              <tr><th scope="row">Days below target</th><td data-label="How it works">IF compares each day’s units with the target. COUNTIF totals the days in each group.</td><td data-label="Why it matters">The dashboard gives the count. In Monthly Summary, I can see which dates fell short.</td></tr>
+              <tr><th scope="row">Shorter months</th><td data-label="How it works">EOMONTH gives the last date to include in the report.</td><td data-label="Why it matters">February’s totals and charts stop at 28 days, or 29 in a leap year.</td></tr>
             </tbody>
           </table>
         </div>
@@ -258,17 +258,17 @@
             <p class="eyebrow">Full tracker checks</p>
             <h2>How I checked the dashboard</h2>
             <ol class="sales-check-grid">
-              <li><span>01</span><p><strong>Units sold</strong> The four products add up to the 324 units on the dashboard.</p></li>
-              <li><span>02</span><p><strong>Points earned</strong> Adding the points for each product gives the same 402.5 points as the dashboard.</p></li>
-              <li><span>03</span><p><strong>Days counted</strong> The tracker marks 14 days as meeting the goal and 17 as below it. That accounts for all 31 days in July.</p></li>
-              <li><span>04</span><p><strong>Follow-ups</strong> The records show 95 follow-up outcomes and 95 follow-up flags. The notes I spot-checked also agreed with each row’s outcome and flag.</p></li>
+              <li><span>01</span><p><strong>Units sold</strong> I added the four product totals and got the same 324 units as the dashboard.</p></li>
+              <li><span>02</span><p><strong>Points earned</strong> I multiplied each product’s units by its point value. The four results added up to 402.5 points.</p></li>
+              <li><span>03</span><p><strong>Days counted</strong> I checked that the 14 days at or above target and the 17 below it accounted for all 31 days in July.</p></li>
+              <li><span>04</span><p><strong>Follow-ups</strong> All 95 entries marked Follow-up also had Yes in the follow-up column. The notes I spot-checked agreed with those entries.</p></li>
             </ol>
           </div>
           <aside class="sales-tradeoff-card">
-            <p class="eyebrow">Judgment and trade-off</p>
+            <p class="eyebrow">Workbook layout</p>
             <h3>Why use 31 daily tabs?</h3>
             <p>A daily tab puts the entries beside their totals, so I can check one day without filtering a month of records.</p>
-            <div><strong>Maintenance trade-off</strong><span>If I change a daily formula, I have to update each sheet that uses it and recheck the monthly totals.</span></div>
+            <div><strong>What takes more work</strong><span>If I change a daily formula, I have to update each sheet that uses it and recheck the monthly totals.</span></div>
           </aside>
         </div>
       </section>
@@ -276,30 +276,29 @@
       <section class="section case-intro" id="daily-comparison" data-read-label="Daily comparison" aria-labelledby="next-review-title">
         <div><p class="eyebrow">Fictional July results</p><h2 id="next-review-title">What was different on days below target?</h2></div>
         <div class="case-intro-copy">
-          <p><strong>There were fewer interactions per day, with similar completion rates.</strong> I grouped the records by date and compared each day’s completed units with the target of 11.</p>
-          <p>On the <strong>17 days below target</strong>, activity averaged 14.2 interactions a day. Of 242 interactions, 148 ended in a sale (61.2%), for 154 units.</p>
-          <p>On the <strong>14 days that met the target</strong>, activity averaged 15.9 interactions a day. Of 223 interactions, 134 ended in a sale (60.1%), for 170 units.</p>
-          <p>I’d ask how the team set the two goals, then compare staffing and customer demand on those dates. The sales log alone can’t explain the difference.</p>
+          <p>I grouped the days by whether sales reached 11 units. <strong>Days below target had fewer interactions on average, but the completion rates were similar.</strong></p>
+          <p>The <strong>17 days below target</strong> averaged 14.2 interactions a day. Of 242 interactions, 148 ended in a sale (61.2%), for a total of 154 units.</p>
+          <p>The <strong>14 days at or above target</strong> averaged 15.9 interactions a day. Of 223 interactions, 134 ended in a sale (60.1%), for a total of 170 units.</p>
+          <p>Before recommending a change, I’d ask how the team set the two goals and compare staffing and customer demand on those dates. The sales log alone can’t explain the difference.</p>
         </div>
       </section>
 
       <section class="section case-scope sales-scope-section" id="downloads" data-read-label="Downloads">
         <div class="scope-card">
-          <p class="eyebrow">Inspect the work</p>
+          <p class="eyebrow">Project files</p>
           <h2>Excel downloads and build notes</h2>
           <div class="skill-list case-skill-list"><span>Cross-sheet formulas</span><span>SUMIF &amp; COUNTIF</span><span>Excel tables</span><span>Data validation</span><span>Conditional formatting</span><span>Goal analysis</span><span>Dashboard reporting</span><span>Process documentation</span></div>
           <div class="button-row sales-download-actions"><a class="button button-primary" href="downloads/July_Formula_Demo.xlsx" download>Download formula demo (Excel)</a><a class="button button-secondary" href="downloads/Fictional_Sales_Activity_Tracker.xlsx" download>Download full tracker (Excel)</a><a class="button button-secondary" href="https://github.com/jon314159/JonathanCapalbo.me/blob/main/case-studies/sales-activity-tracker.md" target="_blank" rel="noopener noreferrer">View build notes <span aria-hidden="true">↗</span></a></div>
         </div>
         <aside class="scope-note">
-          <h3>Inspect and change the formulas</h3>
-          <p>The formula demo lets you try the fix and includes five-minute presenter notes. The full tracker includes the daily worksheets and the dashboard shown above.</p>
-          <p>The worksheets are unprotected, so you can edit a formula and see how it changes the totals.</p>
+          <h3>Which file should I open?</h3>
+          <p>Use the formula demo to fix the July report. It includes notes for a five-minute walkthrough. Open the full tracker to follow individual sales from the daily sheets to the dashboard.</p>
+          <p>You can edit the formulas in both files. If you paste new records into the tracker, leave the Points and Check formulas in place.</p>
         </aside>
       </section>
 
       <section class="contact-section case-contact">
         <div class="contact-copy">
-          <p class="eyebrow">Contact</p>
           <h2>Contact Jonathan</h2>
           <p>I’m looking for permanent, full-time work. I’m based in New Jersey and open to remote roles in the U.S., hybrid work, and relocation.</p>
         </div>

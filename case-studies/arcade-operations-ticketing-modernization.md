@@ -1,41 +1,38 @@
 # Arcade Operations Ticketing Modernization
 
-## Portfolio disclosure
+## What I designed
 
-I designed a ticketing process for one fictional arcade. I wrote the requirements, user stories, acceptance tests and rollout materials. The people, operating data and targets are part of the scenario. The project ended at planning, before anyone built or deployed a system or measured results.
+I designed a ticketing process for a fictional arcade so staff could pick up where the last shift left off. I wrote user stories and acceptance criteria for ten requirements and planned fourteen user acceptance tests. The staff roles, operating data and targets are fictional.
 
-## Business problem
+[Read the case study](https://jonathancapalbo.me/arcade-ticketing-modernization.html) · [Open the requirements and test plan](https://jonathancapalbo.me/arcade-ticketing-evidence.html)
 
-In the scenario, a staff member might call in a machine failure, leave a paper note about a refund or mention a game-card problem to the next shift. Prize-counter and facility issues can come in through any of the same channels. The shift lead has to piece together what is urgent, who owns it and whether anyone checked the fix.
+## What gets lost at shift change?
 
-## Recommended scope
+A staff member might call in a broken machine, leave a note about a refund or mention a game-card problem on the way out. The next shift has to piece together what’s urgent, who’s working on it and whether anyone checked the fix.
 
-I proposed one shared ticket form, one ticket per issue. Staff at this location would use the same form for all five categories. The shift lead would use category and urgency to assign work. The ticket would record approvals, changes of status and the final verification, giving managers a consistent record for reporting. Staff would address an immediate hazard before entering a ticket.
+I proposed one form for all five types of issues, including prize disputes and facility incidents. Staff at one location would open a separate ticket for each issue. They’d handle any immediate hazard before filling out the form. The shift lead would confirm the priority and assign someone to the ticket.
 
-## Planning coverage
+## When a repair still needs work
 
-The case study follows a machine repair that fails verification. The supporting documents show how I connected the workflow to ten proposed requirements, user stories, acceptance criteria and fourteen planned user acceptance tests. The review roles are my assumptions for this exercise. All tests have the status **Not Executed**. [Read the case study](https://jonathancapalbo.me/arcade-ticketing-modernization.html) · [Open the requirements and test plan](https://jonathancapalbo.me/arcade-ticketing-evidence.html)
+Suppose the technician marks Machine A-12 as fixed, but the start button still doesn’t work. I wanted the shift lead to be able to send the ticket back to the same technician with a clear explanation of what failed.
 
-- Problem statement, project charter, stakeholder analysis, and scope
-- Simulated current-state and proposed future-state workflows
-- Functional, data, reporting, security, and nonfunctional requirements
-- User stories and Given/When/Then acceptance criteria
-- Data definitions and cross-field validation rules
-- Requirements traceability and UAT planning
-- Implementation and cutover plan, employee procedure, and governance model
-- Definitions for the measures used in reports
+Under the [closure rule](https://jonathancapalbo.me/arcade-ticketing-evidence.html#req-06), a Resolved ticket still counts as open. In [UAT-09](https://jonathancapalbo.me/arcade-ticketing-evidence.html#uat-09), the tester would try to send the ticket back without a reason. It should stay Resolved. Once the tester explains what failed and tries again, the ticket should return to In Progress with the same technician. If the technician needs to wait for a part, they can mark it Pending and record what to do next and when to check back.
 
-## Proposed lifecycle
+## How much of a refund is left?
 
-Staff would open a ticket once it was safe to do so. The shift lead would confirm priority and assign a named owner. If a repair had to wait, the owner would record the reason and review date. After a repair, the shift lead would verify it before closure or send it back to the owner if it failed.
+I proposed letting staff record a refund in parts. The ticket would stay In Progress while an authorized manager other than the requester decides. If the manager approves 10 units and staff record 6, they can still record 4. Another entry of 6 would exceed the approved amount.
 
-I proposed allowing staff to record a refund in parts. The ticket would stay In Progress while an authorized manager other than the requester decides. With approval for 10 units, a first entry of 6 would leave 4. Staff could record those 4, but another 6 would exceed the limit. If the manager declines, they would record why. Staff would notify the customer and log that contact before resolving the ticket as declined.
+If the manager declines a request, they must record why. Staff must log when and how they told the customer before resolving the ticket as declined.
 
-The [refund criteria](https://jonathancapalbo.me/arcade-ticketing-evidence.html#ac-04) connect that decision to two planned tests. [UAT-05](https://jonathancapalbo.me/arcade-ticketing-evidence.html#uat-05) checks single and split refunds. [UAT-06](https://jonathancapalbo.me/arcade-ticketing-evidence.html#uat-06) checks rejected entries, decline reasons and customer notification. The tests use fictional amounts and involve no payment processing.
+I wrote two tests for the [refund criteria](https://jonathancapalbo.me/arcade-ticketing-evidence.html#ac-04). [UAT-05](https://jonathancapalbo.me/arcade-ticketing-evidence.html#uat-05) covers single and split refunds. [UAT-06](https://jonathancapalbo.me/arcade-ticketing-evidence.html#uat-06) covers rejected entries, reasons for declining a request and customer notification. Both use fictional amounts. Payment processing falls outside the project.
 
-## ServiceNow positioning
+## What I’d confirm before a pilot
 
-I used ServiceNow’s documentation to see where the proposed process might fit. An interruption could be an incident, a staff request could go through the catalog, and a repair could use a work order. I also reviewed workplace services for facility issues. Before implementation, the team would need to check these assumptions with staff and the platform owner, review licensing, security and privacy, design the integrations, configure the system and test it.
+I’d ask staff to review the assignments and the operations manager to confirm who could approve refunds and up to what amount. Managers would also need to choose a time zone for daily reports. My [sample project update](https://jonathancapalbo.me/arcade-status-update.html) explains why a ticket closed at midnight makes that choice important.
+
+I used ServiceNow’s documentation to see how the proposed process might fit the platform. Staff could report service interruptions as incidents, submit requests through the catalog and use work orders for repairs. I also looked at Workplace Service Delivery for facility issues.
+
+My rollout plan covered how staff would switch to the new process and who would review changes. Before implementation, the team would need to check the proposal with staff and the platform owner, review licensing, security and privacy, and design any integrations. I haven’t configured a system or run the tests. All fourteen are marked **Not Executed**.
 
 ## Methods and sources
 

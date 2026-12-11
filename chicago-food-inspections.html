@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chicago Food Inspections | Jonathan Capalbo</title>
-  <meta name="description" content="I built four Tableau dashboards for an NJIT team project to compare Chicago food inspection outcomes by year, facility, inspection type and ZIP code." />
+  <meta name="description" content="For an NJIT team project, I built four Tableau dashboards to compare Chicago food inspections by year, ZIP code, facility type and reason for the visit." />
   <meta name="theme-color" content="#0b1f33" />
   <meta property="og:title" content="Chicago Food Inspections | Jonathan Capalbo" />
-  <meta property="og:description" content="I built four Tableau dashboards for an NJIT team project. See how failure rates changed for routine inspections of high-risk restaurants." />
+  <meta property="og:description" content="I built four Tableau dashboards for an NJIT team project. Chicago’s failure rate fell from 2023 to 2025, even when I looked only at routine visits to high-risk restaurants." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://jonathancapalbo.me/chicago-food-inspections.html" />
   <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/chicago-food-inspections.png" />
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="Routine inspections of high-risk restaurants in Chicago. The failure rate fell from 28.1% in 2023 to 23.5% in 2025." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Chicago Food Inspections | Jonathan Capalbo" />
-  <meta name="twitter:description" content="Explore four Tableau dashboards and compare failure rates for routine visits to high-risk restaurants." />
+  <meta name="twitter:description" content="I used Tableau to compare routine inspections of high-risk restaurants in Chicago. The failure rate fell from 28.1% in 2023 to 23.5% in 2025." />
   <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/chicago-food-inspections.png" />
   <meta name="twitter:image:alt" content="Routine inspections of high-risk restaurants in Chicago. The failure rate fell from 28.1% in 2023 to 23.5% in 2025." />
   <link rel="canonical" href="https://jonathancapalbo.me/chicago-food-inspections.html" />
@@ -44,9 +44,9 @@
     </div>
     <div class="case-hero">
       <div class="case-hero-copy">
-        <p class="eyebrow">Academic team project · Tableau</p>
+        <p class="eyebrow">NJIT team project · Tableau</p>
         <h1>Chicago food inspections</h1>
-        <p class="case-lede">I built four Tableau dashboards to compare Chicago food inspection results by year and ZIP code. From 2023 to 2025, the number of inspections with a pass, conditional pass or fail result rose from 15,413 to 16,060. Over the same period, failures fell by 444.</p>
+        <p class="case-lede">I built four Tableau dashboards to compare Chicago food inspections by year, ZIP code and type of facility. The city recorded 444 fewer failures in 2025 than in 2023, even with 647 more evaluated visits.</p>
         <div class="case-links">
           <a href="https://public.tableau.com/app/profile/jonathan.capalbo/viz/Chicago_Food_Inspections_17926114522930/3Geography">Open in Tableau Public</a>
           <a href="#findings">Read the findings</a>
@@ -55,12 +55,12 @@
       </div>
       <figure class="case-cover-figure">
         <a href="#dashboards" aria-label="See the four Chicago dashboard previews"><img src="assets/images/chicago-geography.png" width="1170" height="732" decoding="async" fetchpriority="high" alt="Tableau map of Chicago ZIP codes alongside inspection counts, failure rates and local trends." /></a>
-        <figcaption>Inspections by ZIP code, 2019 to 2025. Larger circles mark more evaluated inspections.</figcaption>
+        <figcaption>Chicago inspections by ZIP code, 2019 to 2025. Larger circles represent more evaluated visits.</figcaption>
       </figure>
       <details class="case-project-notes">
         <summary>Team and data source</summary>
-        <p>I worked on this class project with Camerun Hannah, Mostafa Moawad and Yovanny Moscoso Huaman. I built all four dashboards from nineteen worksheets. The name under each dashboard heading identifies the teammate assigned to present it.</p>
-        <p>The October 17, 2026 data snapshot covers 123,673 inspections from 2019 through 2025, including 103,614 with an evaluated outcome.</p>
+        <p>I worked with Camerun Hannah, Mostafa Moawad and Yovanny Moscoso Huaman. I built all four dashboards from 19 worksheets. The name under each dashboard title identifies the teammate assigned to present it.</p>
+        <p>We used 123,673 inspection records from 2019 through 2025 in the city’s October 17, 2026 data snapshot. Of those, 103,614 had a pass, conditional pass or fail result.</p>
       </details>
     </div>
   </header>
@@ -68,19 +68,19 @@
     <section class="section case-intro" id="findings" data-read-label="Main findings" aria-labelledby="finding-title">
       <div>
         <p class="eyebrow">Main finding</p>
-        <h2 id="finding-title">The annual failure rate fell from 24.9% to 21.1% between 2023 and 2025.</h2>
+        <h2 id="finding-title">The failure rate fell from 24.9% in 2023 to 21.1% in 2025</h2>
       </div>
       <div class="case-intro-copy">
-        <p>That’s a drop of about 3.8 percentage points among evaluated inspections. Both the number of visits and the mix of facilities inspected can change from year to year.</p>
-        <p>Across all seven years, 23,843 of 103,614 evaluated inspections failed, giving an overall failure rate of 23.0%.</p>
-        <p>Evaluated inspections have a Pass, Pass w/ Conditions or Fail result. These counts describe inspection visits, including repeat visits to the same establishment.</p>
+        <p>I counted a visit as evaluated when the inspector recorded Pass, Pass w/ Conditions or Fail. That gave me 15,413 visits in 2023 and 16,060 in 2025.</p>
+        <p>Across all seven years, 23,843 of 103,614 evaluated visits ended in failure (23.0%). Each visit counts, including repeat visits to the same establishment.</p>
+        <p>The citywide rate fell by 3.8 percentage points. Since inspectors can visit a different mix of facilities each year, I checked whether the rate also fell for routine inspections of high-risk restaurants.</p>
       </div>
     </section>
     <section class="section chicago-results" id="annual-rates" data-read-label="Annual rates" aria-labelledby="trend-title">
       <div class="chicago-trend">
-        <p class="eyebrow">Workbook data, 2019–2025</p>
+        <p class="eyebrow">Workbook data, 2019 to 2025</p>
         <h2 id="trend-title">Annual inspection failure rates</h2>
-        <p id="chart-scale">Each bar uses the same 0–30% scale. The table gives the number of evaluated visits and failures behind each rate.</p>
+        <p id="chart-scale">The bars use a common scale from 0% to 30%. The table shows the visits and failures behind each rate.</p>
         <ol class="chicago-bars" aria-label="Annual failure rates, 2019 through 2025" aria-describedby="chart-scale">
           <li><span>2019</span><span class="chicago-bar-track" aria-hidden="true"><span style="width:74.685193%"></span></span><strong>22.4%</strong></li>
           <li><span>2020</span><span class="chicago-bar-track" aria-hidden="true"><span style="width:77.645503%"></span></span><strong>23.3%</strong></li>
@@ -90,11 +90,11 @@
           <li><span>2024</span><span class="chicago-bar-track" aria-hidden="true"><span style="width:72.543503%"></span></span><strong>21.8%</strong></li>
           <li><span>2025</span><span class="chicago-bar-track" aria-hidden="true"><span style="width:70.381901%"></span></span><strong>21.1%</strong></li>
         </ol>
-        <p class="chicago-caption">The bars show the full seven-year series. Use Tableau Public or the downloadable workbook to filter it.</p>
+        <p class="chicago-caption">Use Tableau Public or the downloadable workbook to filter these results.</p>
       </div>
       <div class="chicago-counts">
         <table class="chicago-table">
-          <caption>Evaluated inspection counts and outcomes by year</caption>
+          <caption>Evaluated visits and failures by year</caption>
           <thead><tr><th scope="col">Year</th><th scope="col">Evaluated</th><th scope="col">Failed</th><th scope="col">Failure rate</th></tr></thead>
           <tbody>
             <tr><th scope="row">2019</th><td>16,121</td><td>3,612</td><td>22.4%</td></tr>
@@ -111,10 +111,11 @@
     </section>
     <section class="section chicago-comparison" id="routine-restaurants" data-read-label="High-risk restaurants" aria-labelledby="routine-title">
       <div>
-        <p class="eyebrow">Portfolio follow-up</p>
-        <h2 id="routine-title">Did the rate also fall for routine visits to high-risk restaurants?</h2>
-        <p>Yes. The failure rate fell by <strong>4.6 percentage points</strong>. Inspectors recorded 47 fewer failures in 2025 even though they evaluated 703 more visits.</p>
-        <p>To repeat this comparison in the workbook, select Routine canvass, Restaurant and High risk. Compare 2023 with 2025 in the annual trends. Both rates count only visits with a Pass, Pass w/ Conditions or Fail result.</p>
+        <p class="eyebrow">Follow-up analysis</p>
+        <h2 id="routine-title">What changed at high-risk restaurants?</h2>
+        <p>For routine inspections, the failure rate fell by <strong>4.6 percentage points</strong>. The city recorded 47 fewer failures across 703 more evaluated visits in 2025 than in 2023.</p>
+        <p>To check the comparison in Tableau, select Routine canvass, Restaurant and High risk. Then compare 2023 and 2025 in the annual trends.</p>
+        <p>I also wanted to know whether the rate fell at locations inspectors visited in both years. I matched license numbers and addresses, skipping blank addresses and missing or zero license numbers.</p>
       </div>
       <div class="chicago-counts">
         <table class="chicago-table">
@@ -125,45 +126,47 @@
             <tr><th scope="row">2025</th><td>5,310</td><td>1,246</td><td>23.5%</td></tr>
           </tbody>
         </table>
-        <p>The filters hold the type of visit and risk level constant. The restaurants in each year can still differ, and a restaurant can appear more than once.</p>
+        <p>At first, only 913 license and address pairs matched across the two years. When I removed trailing spaces from the addresses, 3,390 pairs matched.</p>
+        <p>For those matches, the failure rate fell from 25.8% in 2023 (885 of 3,429 visits) to 21.2% in 2025 (763 of 3,591). Some locations had repeat visits, and licenses or addresses can change. The figures can’t tell us how many individual restaurants improved.</p>
       </div>
     </section>
     <section class="section chicago-previews" id="dashboards" data-read-label="Dashboard previews" aria-labelledby="preview-title">
       <p class="eyebrow">Dashboard previews</p>
       <h2 id="preview-title">Four views of inspection results</h2>
-      <p>These images show the dashboards with all filters reset. Open a full-size preview to read the labels. You can change the year, facility, risk level or inspection type in Tableau Public.</p>
+      <p>Each preview shows a dashboard with all filters reset. Open an image to read the labels at full size, or use Tableau Public to change the filters.</p>
       <figure class="chicago-preview chicago-preview-feature">
         <a href="assets/images/chicago-trends.png" aria-label="Trends and conclusions · Full-size preview"><img src="assets/images/chicago-trends.png" width="1800" height="1120" loading="lazy" alt="Tableau citywide trends dashboard with annual failure-rate and inspection-volume lines and outcome counts of 54,972 passes, 24,799 conditional passes and 23,843 failures." /><span class="chicago-preview-label">Trends and conclusions · Full-size preview</span></a>
-        <figcaption>Workbook tab 4. Compare inspection volume, failure rates and outcome counts over time. The trend axes adjust to the selection. The bar chart above starts at zero.</figcaption>
+        <figcaption>Tab 4 shows how visit counts, failure rates and outcomes changed over time. The trend lines rescale as you filter. The bar chart on this page starts at zero.</figcaption>
       </figure>
       <div class="chicago-preview-grid">
         <figure class="chicago-preview">
-          <a href="assets/images/chicago-establishments.png" aria-label="Establishments · Full-size preview"><img src="assets/images/chicago-establishments.png" width="1800" height="1120" loading="lazy" alt="Tableau establishments dashboard: 103,614 evaluated inspections, 23,843 failures and a 23.0% failure rate, with facility failure rates and separate restaurant and other-establishment count panels." /><span class="chicago-preview-label">Establishments · Full-size preview</span></a>
-          <figcaption>Workbook tab 1. Compare facility failure rates and counts. Restaurant and other-establishment count panels use separate zero-based scales.</figcaption>
+          <a href="assets/images/chicago-establishments.png" aria-label="Establishments · Full-size preview"><img src="assets/images/chicago-establishments.png" width="1800" height="1120" loading="lazy" alt="Tableau dashboard comparing facility types. Of 103,614 evaluated inspections, 23,843 failed (23.0%)." /><span class="chicago-preview-label">Establishments · Full-size preview</span></a>
+          <figcaption>Tab 1 compares facility types. The charts for restaurants and other establishments both start at zero but use different scales for visit counts.</figcaption>
         </figure>
         <figure class="chicago-preview">
-          <a href="assets/images/chicago-risk-context.png" aria-label="Risk and inspection type · Full-size preview"><img src="assets/images/chicago-risk-context.png" width="1170" height="732" loading="lazy" alt="Tableau risk and inspection-type comparisons, pairing orange failure-rate bars with blue evaluated-inspection count bars." /><span class="chicago-preview-label">Risk and inspection type · Full-size preview</span></a>
-          <figcaption>Workbook tab 2. Each rate has a companion count chart so you can see how many inspections fell in each group.</figcaption>
+          <a href="assets/images/chicago-risk-context.png" aria-label="Risk and inspection type · Full-size preview"><img src="assets/images/chicago-risk-context.png" width="1170" height="732" loading="lazy" alt="Orange bars show failure rates and blue bars show evaluated visits by risk level and inspection type." /><span class="chicago-preview-label">Risk and inspection type · Full-size preview</span></a>
+          <figcaption>On tab 2, I put the visit counts beside the failure rates so you can see how much data each comparison uses.</figcaption>
         </figure>
         <figure class="chicago-preview">
           <a href="assets/images/chicago-geography.png" aria-label="Geography · Full-size preview"><img src="assets/images/chicago-geography.png" width="1170" height="732" loading="lazy" alt="Tableau geography dashboard with a ZIP summary map, evaluated and failed inspection totals, failure rate and local time trends." /><span class="chicago-preview-label">Geography · Full-size preview</span></a>
-          <figcaption>Workbook tab 3. Circle color shows the failure rate. Circle size shows the number of evaluated visits. Select a ZIP code to see its totals and trends.</figcaption>
+          <figcaption>On tab 3, the color of each circle shows the failure rate and its size shows the number of evaluated visits. Select a ZIP code to see its totals and trends.</figcaption>
         </figure>
       </div>
     </section>
     <section class="section chicago-comparison" id="inspection-context" data-read-label="Inspection context" aria-labelledby="context-title">
       <div>
-        <p class="eyebrow">Inspection context</p>
-        <h2 id="context-title">Failure rates varied by reason for inspection</h2>
-        <p>Complaint inspections had a 37.4% failure rate, compared with 24.5% for routine canvass inspections and 11.6% for re-inspections.</p>
-        <p>A reported concern triggers a complaint inspection. That difference in how visits begin makes the rates hard to compare directly.</p>
+        <p class="eyebrow">Reason for the visit</p>
+        <h2 id="context-title">How failure rates varied by inspection type</h2>
+        <p>Of the 10,817 evaluated visits the city labeled <strong>Complaint</strong>, 4,048 failed (37.4%). The city lists short-form complaints separately. Their failure rate was 14.3%.</p>
+        <p>Routine inspections and re-inspections also had different failure rates. Before comparing two ZIP codes, I’d check how often inspectors made each kind of visit.</p>
       </div>
       <div class="chicago-counts">
         <table class="chicago-table">
-          <caption>Selected inspection contexts, full 2019-2025 period</caption>
+          <caption>Four inspection types, 2019 to 2025</caption>
           <thead><tr><th scope="col">Context</th><th scope="col">Evaluated</th><th scope="col">Failed</th><th scope="col">Failure rate</th></tr></thead>
           <tbody>
             <tr><th scope="row">Complaint</th><td>10,817</td><td>4,048</td><td>37.4%</td></tr>
+            <tr><th scope="row">Short-form complaint</th><td>2,503</td><td>358</td><td>14.3%</td></tr>
             <tr><th scope="row">Routine canvass</th><td>51,642</td><td>12,659</td><td>24.5%</td></tr>
             <tr><th scope="row">Re-inspection</th><td>24,188</td><td>2,797</td><td>11.6%</td></tr>
           </tbody>
@@ -171,52 +174,50 @@
       </div>
     </section>
     <section class="section case-methods" id="dashboard-guide" data-read-label="Using the dashboards" aria-labelledby="dashboard-title">
-      <p class="eyebrow">Explore the dashboards</p>
-      <h2 id="dashboard-title">Compare routine inspections by facility and ZIP code</h2>
-      <p>Select Routine canvass under Inspection type. Compare the failure rates for two facility groups, then check how many evaluated inspections each rate represents. Facilities can still differ in other ways.</p>
-      <p>In Geography, select a ZIP to inspect its local totals and trends. Clear the selection to restore the broader geography view. The citywide Trends and conclusions dashboard remains independent of that map selection.</p>
+      <p class="eyebrow">Using Tableau</p>
+      <h2 id="dashboard-title">Compare facility types and ZIP codes</h2>
+      <p>In Establishments, select Routine canvass under Inspection type. Pick two facility groups and compare the failure rates. Check the visit counts to see how many inspections each rate represents.</p>
+      <p>In Geography, select a ZIP code to see its totals and trends. Clear the selection to see all ZIP codes again. Selecting a ZIP leaves the citywide Trends and conclusions dashboard unchanged.</p>
       <dl class="chicago-notes">
-        <div><dt>Shared controls</dt><dd>Year, facility, risk and inspection type filter the dashboards. Each rate uses the failures and evaluated visits in the filtered records. You can also switch between annual and monthly results in the geography and trends views.</dd></div>
+        <div><dt>Shared filters</dt><dd>You can filter all four dashboards by year, facility type, risk level and inspection type. The geography and trends views also let you switch between monthly and annual results.</dd></div>
       </dl>
-      <p>With all filters reset for 2019-2025, ZIP 60614 had 893 failures in 3,730 evaluated inspections (23.9%), compared with 542 in 2,793 (19.4%) for ZIP 60640. Facility mix and inspection context may differ, so these figures are starting points for investigation.</p>
-      <p><a href="https://public.tableau.com/app/profile/jonathan.capalbo/viz/Chicago_Food_Inspections_17926114522930/3Geography">Open the four dashboards on Tableau Public</a> and use the tabs to switch views. The fixed-width Tableau canvases work best on a desktop; the previews and findings here reflow for smaller screens.</p>
+      <p>With all filters reset, ZIP code 60614 had 893 failures in 3,730 evaluated visits (23.9%) from 2019 through 2025. In 60640, 542 of 2,793 visits ended in failure (19.4%). I’d check which facilities inspectors visited and why before drawing conclusions about the gap.</p>
+      <p><a href="https://public.tableau.com/app/profile/jonathan.capalbo/viz/Chicago_Food_Inspections_17926114522930/3Geography">Open the four dashboards on Tableau Public</a> and use the tabs to switch views. The dashboards have a fixed width and work best on a desktop. The previews on this page also fit a phone.</p>
     </section>
     <section class="section chicago-methods" id="methods" data-read-label="Source and methods" aria-labelledby="methods-title">
       <p class="eyebrow">Source and preparation</p>
       <h2 id="methods-title">How I calculated the failure rate</h2>
-      <p><a href="https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5">City of Chicago Food Inspections</a> is the public source. The October 17, 2026 snapshot contains 317,175 rows. I kept the 123,673 inspections from the seven complete calendar years 2019 through 2025.</p>
+      <p>I started with 317,175 records from the October 17, 2026 snapshot of <a href="https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5">Chicago’s food inspection data</a>. I kept the 123,673 inspections from 2019 through 2025 so I could compare seven full years.</p>
       <dl class="chicago-notes">
-        <div><dt>Failure-rate calculation</dt><dd>I divided the number of failures by the number of visits with a Pass, Pass w/ Conditions or Fail result. When a filter changes, Tableau repeats that calculation on the selected visits.</dd></div>
-        <div><dt>Excluded outcomes</dt><dd>The workbook keeps 9,392 Out of Business, 7,904 No Entry, 2,735 Not Ready and 28 Business Not Located records. I left these visits out of the failure rate because none had a pass, conditional pass or fail result.</dd></div>
-        <div><dt>Category preparation</dt><dd>I standardized capitalization and spacing for common facility types, grouped daycare variants together and labeled the remaining types Other / unspecified. I also grouped re-inspection variants. The workbook keeps the original category fields.</dd></div>
-        <div><dt>Validation</dt><dd>I matched the CSV’s inspection IDs and retained fields to the source snapshot. Each Inspection ID appeared once during the seven years. I also checked that the yearly, risk and inspection-context totals matched the overall counts.</dd></div>
+        <div><dt>Failure rate</dt><dd>I divided failures by all visits with a Pass, Pass w/ Conditions or Fail result. Tableau recalculates the rate each time you change a filter.</dd></div>
+        <div><dt>Excluded outcomes</dt><dd>I kept 9,392 Out of Business, 7,904 No Entry, 2,735 Not Ready and 28 Business Not Located records in the workbook. I excluded them from the rate because none had a pass, conditional pass or fail result.</dd></div>
+        <div><dt>Facility and inspection types</dt><dd>I standardized capitalization and spacing for common facility types, combined the different labels for daycare and grouped the remaining types under Other / unspecified. I also combined the labels for re-inspections. The original fields are still in the workbook.</dd></div>
+        <div><dt>Data checks</dt><dd>I checked the inspection IDs and other fields in the CSV against the city’s records. Each ID appeared once. The counts by year, risk level and inspection type each added up to the citywide totals.</dd></div>
       </dl>
     </section>
     <section class="section chicago-methods" id="limitations" data-read-label="Limitations" aria-labelledby="limitations-title">
-      <p class="eyebrow">Interpretation limits</p>
-      <h2 id="limitations-title">What an inspection rate can tell you</h2>
+      <p class="eyebrow">Limitations</p>
+      <h2 id="limitations-title">How to read the comparisons</h2>
       <ul class="chicago-limitations">
-        <li>A facility can appear several times. The rate tells you how often evaluated visits ended in failure. It cannot tell you the odds that a randomly chosen establishment will fail.</li>
+        <li>A facility with five evaluated visits counts five times. The rate measures how often inspections ended in failure. It can’t tell us the odds that a randomly chosen establishment will fail.</li>
         <li>Complaints, licensing rules and re-inspection schedules affect which establishments get inspected and how often. A year-to-year change can reflect a different mix of facilities.</li>
-        <li>Of the evaluated inspections, 381 lacked coordinates. I placed each ZIP at its average recorded location across all seven years, so a visit with a usable ZIP could still count there. In all, 79 evaluated visits could not be mapped. They still count in the citywide totals.</li>
-        <li>Each circle summarizes a ZIP code. It does not mark an individual establishment or trace an official ZIP boundary. I kept the city and ZIP labels as recorded, including inconsistencies.</li>
-        <li>Only two evaluated inspections had an unspecified risk level. Both passed. They count in the overall totals but do not appear in the risk chart. Risk level is the city’s classification of the facility.</li>
-        <li>One failure can move the rate considerably in a small group. Check the visit counts and the scale when comparing views. Filtering can change the time axes and map color range, and the establishment-count panels have separate scales.</li>
+        <li>Of the evaluated visits, 381 lacked coordinates. I used the average coordinates for each ZIP code across all seven years, so visits with a usable ZIP could still appear on the map. The citywide totals include 79 visits I couldn’t map.</li>
+        <li>Each circle summarizes a ZIP code. Its position is approximate and its size reflects visit counts. I kept the city and ZIP labels as recorded, including inconsistencies.</li>
+        <li>The city assigns each facility a risk level. Two evaluated inspections had no risk level on record. Both passed and count in the overall totals. I left them out of the risk chart.</li>
+        <li>One failure can move the rate sharply in a small group. Check the visit counts and chart scales. Filters can change the timeline and map color scale, and the two facility charts use different scales for visit counts.</li>
       </ul>
-      <p><strong>Address formatting changed the comparison.</strong> For routine visits to high-risk restaurants, I excluded blank addresses and missing or zero licenses. Just 913 license and address pairs matched across both years as recorded. After I removed trailing spaces from the addresses, 3,390 pairs matched.</p>
-      <p>Among visits to those 3,390 pairs, the failure rate fell from 25.8% in 2023 (885 of 3,429 visits) to 21.2% in 2025 (763 of 3,591). A restaurant can have several visits, and its license or address can change. These rates can’t tell us how many individual restaurants improved.</p>
     </section>
     <section class="section chicago-methods" id="downloads" data-read-label="Downloads" aria-labelledby="team-title">
       <p class="eyebrow">Downloads</p>
       <h2 id="team-title">Tableau workbook and validation totals</h2>
-      <p>Download the workbook to explore it in a compatible Tableau application. The validation file documents the source totals, calculations and workbook checks.</p>
+      <p>Open the workbook in Tableau to try your own filters. The JSON file lists the source totals, calculations and checks I used to verify the workbook.</p>
       <div class="button-row">
         <a class="button button-primary" href="downloads/Chicago_Food_Inspections.twbx" download>Download Tableau workbook</a>
         <a class="button button-secondary" href="downloads/Chicago_Food_Inspections_Validation.json" download>Download validation totals (JSON)</a>
       </div>
     </section>
     <section class="contact-section case-contact">
-      <div class="contact-copy"><p class="eyebrow">Contact</p><h2>Contact Jonathan.</h2><p>I’m looking for permanent, full-time work. I’m based in New Jersey and open to remote roles in the U.S., hybrid work, and relocation.</p></div>
+      <div class="contact-copy"><h2>Contact Jonathan</h2><p>I’m looking for permanent, full-time work. I’m based in New Jersey and open to remote roles in the U.S., hybrid work, and relocation.</p></div>
       <div class="contact-actions"><a class="button contact-primary" href="mailto:jonathancapalbo1@gmail.com">Email Jonathan</a><div><a href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf">Business analysis / systems résumé (PDF)</a><a href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf">Reporting / operations résumé (PDF)</a><a href="index.html#projects">Return to selected projects</a></div></div>
     </section>
   </main>

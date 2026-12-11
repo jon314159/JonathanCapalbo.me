@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Arcade Ticketing Modernization Case Study | Jonathan Capalbo</title>
-    <meta name="description" content="A hypothetical business analysis case study by Jonathan Capalbo covering arcade ticketing workflows, requirements, traceability, planned UAT, rollout planning, and KPI definitions." />
+    <meta name="description" content="I designed a ticketing process for a fictional arcade so staff on the next shift could see who was handling a repair or refund and what still needed checking." />
     <meta name="theme-color" content="#0b1f33" />
     <meta property="og:title" content="Arcade Ticketing Modernization Case Study | Jonathan Capalbo" />
-    <meta property="og:description" content="A hypothetical business analysis case study for improving internal arcade operations ticketing." />
+    <meta property="og:description" content="A technician marks a machine as fixed, but the start button still fails. Here’s how I proposed handling that ticket at a fictional arcade." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://jonathancapalbo.me/arcade-ticketing-modernization.html" />
     <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/arcade-ticketing-modernization.png" />
@@ -16,7 +16,7 @@
     <meta property="og:image:alt" content="In the fictional arcade workflow, a repair that fails verification goes back to the same technician." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Arcade Ticketing Modernization Case Study | Jonathan Capalbo" />
-    <meta name="twitter:description" content="A hypothetical business analysis case study covering process design, requirements, traceability, planned UAT, rollout planning, and measurement." />
+    <meta name="twitter:description" content="A technician marks a machine as fixed, but the start button still fails. Here’s how I proposed handling that ticket at a fictional arcade." />
     <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/arcade-ticketing-modernization.png" />
     <meta name="twitter:image:alt" content="In the fictional arcade workflow, a repair that fails verification goes back to the same technician." />
     <link rel="canonical" href="https://jonathancapalbo.me/arcade-ticketing-modernization.html" />
@@ -48,7 +48,7 @@
         <div class="case-hero-copy">
           <p class="eyebrow">Business analysis · Hypothetical project</p>
           <h1>Arcade ticketing</h1>
-          <p class="case-lede">I designed a ticketing process for a fictional arcade so the next shift could see who was handling each issue and what still needed attention. I wrote ten requirements and planned fourteen acceptance tests covering issues such as machine repairs and refunds.</p>
+          <p class="case-lede">I designed a ticketing process for a fictional arcade so the next shift could see who was handling each issue and what still needed attention. I wrote ten requirements and planned fourteen acceptance tests for repairs, refunds and other requests.</p>
           <div class="case-links">
             <a href="arcade-ticketing-evidence.html">Requirements and planned tests</a>
             <a href="#process-visual">Compare the workflows</a>
@@ -58,7 +58,7 @@
         <aside class="case-cover-excerpt" aria-labelledby="repair-excerpt-title">
           <h2 id="repair-excerpt-title">Machine A-12</h2>
           <p>The technician marks the repair Resolved. When the shift lead tries the start button, nothing happens. The lead records what failed and sends the ticket back to the same technician.</p>
-          <a href="#worked-example">Follow the proposed repair</a>
+          <a href="#worked-example">Follow the repair ticket</a>
         </aside>
       </div>
     </header>
@@ -69,9 +69,9 @@
           <h2>Who owns the next step?</h2>
         </div>
         <div class="case-intro-copy">
-          <p>In this scenario, a staff member can report a problem by phone, on paper, in a message or in person. The next shift has to piece together who took the report, how urgent it is and whether anyone fixed it.</p>
-          <p>I proposed one shared ticket form, with a separate ticket for each machine repair, game-card issue, refund request, prize dispute or facility incident. The shift lead would assign each ticket to a named owner. Refunds would also need a manager’s approval.</p>
-          <p>I defined what staff would need to verify before accepting each feature and drafted a rollout plan. The tests are part of that plan and haven’t been run.</p>
+          <p>A staff member might call in a broken machine, leave a note about a refund or mention a game-card problem on the way out. By the next shift, it can be hard to tell which problems still need work.</p>
+          <p>I proposed one form for all five kinds of issues, including prize disputes and facility incidents. Staff would open a separate ticket for each issue. The shift lead would set the priority and assign someone to handle it. Refunds would also need a manager’s approval.</p>
+          <p>I also drafted a rollout plan and described what staff would check before a pilot. I haven’t built the system or run the tests.</p>
         </div>
       </section>
 
@@ -86,46 +86,46 @@
           </div>
           <figure class="process-comparison">
             <div class="process-state">
-              <h3>Simulated current state</h3>
+              <h3>How staff report problems now</h3>
               <ol class="current-flow" aria-label="Simulated current process">
-                <li><strong>Scattered intake</strong><span>Staff use conversations, paper, calls, and messages.</span></li>
-                <li><strong>Informal handoff</strong><span>Urgency and responsibility depend on who hears the report.</span></li>
-                <li><strong>Work and decisions</strong><span>Updates and refund decisions may sit outside the original report.</span></li>
+                <li><strong>First report</strong><span>Staff call, send a message, leave a note or tell a coworker.</span></li>
+                <li><strong>Informal handoff</strong><span>Whoever hears the report decides how urgent it is and who should help.</span></li>
+                <li><strong>Updates</strong><span>Staff may discuss a refund without writing down the decision.</span></li>
                 <li><strong>Word of mouth</strong><span>A coworker’s update may be the only record of a fix.</span></li>
               </ol>
-              <p class="flow-context">At the end of a shift, staff have no single list of what is waiting, what is still open or what they finished.</p>
+              <p class="flow-context">At shift change, staff have to piece together what’s done, what’s on hold and who’s still working on a problem.</p>
             </div>
             <div class="process-state">
-              <h3>Proposed future state</h3>
+              <h3>The process I proposed</h3>
               <ol class="proposed-flow" aria-label="Proposed lifecycle with optional Pending and verification return paths">
-                <li><strong>New</strong><span>Staff record category, location, description, and urgency.</span></li>
-                <li><strong>Triaged</strong><span>Shift lead confirms impact and priority.</span></li>
-                <li><strong>Assigned</strong><span>Shift lead assigns a team and named owner.</span></li>
+                <li><strong>New</strong><span>Staff choose a category and describe the problem, location and urgency.</span></li>
+                <li><strong>Triaged</strong><span>The shift lead checks the impact and sets the priority.</span></li>
+                <li><strong>Assigned</strong><span>The shift lead names a team and one person to take the ticket.</span></li>
                 <li class="work-step"><strong>In Progress</strong><span>The owner investigates and records what they do.</span><div class="flow-branch"><b>↔ Pending</b><small>If work has to wait, record why. Return here when work resumes.</small></div></li>
-                <li><strong>Resolved</strong><span>Owner records action notes and a resolution code.</span></li>
+                <li><strong>Resolved</strong><span>The owner records what they did and selects a resolution code.</span></li>
                 <li class="verification-step"><strong>Verify</strong><span>The shift lead checks the fix.</span><div class="flow-return"><b>Fail → In Progress</b><small>Record what failed and keep the same owner.</small></div><span class="flow-pass">Pass → Closed</span></li>
-                <li><strong>Closed</strong><span>The ticket keeps the verifier’s name, the time and its history for reporting.</span></li>
+                <li><strong>Closed</strong><span>The ticket history shows who checked the fix and when.</span></li>
               </ol>
             </div>
-            <figcaption><strong>Verify</strong> marks the shift lead’s decision. The ticket remains Resolved until that check passes or sends it back to In Progress.</figcaption>
+            <figcaption><strong>Verify</strong> is a step the shift lead takes while the ticket is still Resolved. A failed check sends it back to In Progress.</figcaption>
           </figure>
           <div class="process-details">
             <article>
               <h3>Can staff split a refund?</h3>
-              <p>Yes. An authorized manager other than the requester must approve the amount first. If the manager approves 10 units and staff record 6, only 4 remain. The ticket would reject another 6.</p>
-              <p>If the manager declines, they record why. Staff must tell the customer and log the notification before resolving the ticket as declined.</p>
+              <p>Yes. An authorized manager must approve the refund, and nobody can approve their own request. If the manager approves 10 units and staff record 6, only 4 remain. The system should reject a second entry of 6.</p>
+              <p>If the manager declines the refund, they must say why. Before resolving the ticket as declined, staff must record when and how they told the customer.</p>
               <a href="arcade-ticketing-evidence.html#ac-04">Refund decision criteria</a>
             </article>
-            <article><h3>Who follows up while work is on hold?</h3><p>A ticket waiting for parts, a vendor or a customer keeps its owner. The owner records what they need, the next step and a review date. The shift lead checks overdue tickets. Work returns to In Progress when it can resume.</p><a href="arcade-ticketing-evidence.html#ac-05">Pending criteria</a></article>
+            <article><h3>Who follows up while work is on hold?</h3><p>The same person keeps the ticket. If they’re waiting for parts or a reply from a vendor or customer, they mark it Pending and record what they need, what to do next and when to check back. The shift lead reviews overdue tickets.</p><a href="arcade-ticketing-evidence.html#ac-05">Pending criteria</a></article>
             <article><h3>When does a ticket leave the backlog?</h3><p>A Resolved ticket still counts as open. The shift lead can close it after verifying the fix, or return it to In Progress if the check fails. If the issue comes back after closure, staff open a new ticket and link it to the original.</p><a href="arcade-ticketing-evidence.html#ac-06">Verification criteria</a></article>
           </div>
           <details class="process-text">
             <summary>Read the process as text</summary>
             <p>In the fictional arcade, staff report problems in conversation, on paper, by phone or in messages. Priority and ownership depend on who hears the report. Repair updates and refund decisions can end up in different places.</p>
-            <p>In the proposed process, staff address immediate hazards first and create a New ticket when it is safe. The shift lead confirms impact and priority (Triaged), then assigns a team and a named owner (Assigned). If the route is unclear, the shift lead keeps responsibility.</p>
-            <p>The owner records actions while the ticket is In Progress. A refund stays In Progress while an authorized manager other than the requester decides. Staff can record the approved refund in parts. Each part reduces the remaining allowance. If the manager declines, they record the reason and staff log that they notified the customer before resolving the ticket.</p>
-            <p>If work is blocked, the owner can mark it Pending, record why, set the next action and review date, then return it to In Progress when work resumes.</p>
-            <p>The owner adds action notes and a resolution code to mark a ticket Resolved. If verification fails, the shift lead records why and returns it to the same owner as In Progress. If the check passes, the ticket can be Closed with the verifier’s name and time. Staff keep the closed history and link any later recurrence to it in a new ticket.</p>
+            <p>In the process I proposed, staff address immediate hazards first and open a New ticket when it’s safe. The shift lead checks the impact and sets the priority (Triaged), then names a team and an owner (Assigned). If it’s unclear who should take the ticket, the shift lead stays responsible.</p>
+            <p>The owner records each step while the ticket is In Progress. A refund stays In Progress until an authorized manager other than the requester makes a decision. Staff can record an approved refund in parts. Each entry reduces the balance. If the manager declines, they record why. Staff then log when and how they notified the customer before resolving the ticket.</p>
+            <p>If work has to wait, the owner marks the ticket Pending and records why, what to do next and when to check back. The owner returns it to In Progress when work resumes.</p>
+            <p>The owner describes the work and selects a resolution code to mark the ticket Resolved. If the fix fails, the shift lead records why and sends the ticket back to the same owner as In Progress. If it passes, the shift lead marks it Closed. The history shows who verified the fix and when. If the issue comes back, staff link a new ticket to the original.</p>
           </details>
           <a class="project-link" href="arcade-ticketing-evidence.html#process-comparison">Read the process table and exception rules</a>
         </div>
@@ -136,25 +136,25 @@
           <h2 id="worked-example-title">What if the start button still fails?</h2>
         </div>
         <ol class="worked-example-list">
-          <li><h3>Report and assign</h3><p>A staff member reports that the start button on Machine A-12 is unresponsive. The report includes the machine location and urgency. The shift lead confirms impact and priority, then assigns a named maintenance owner before work starts.</p><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#req-03">REQ-03 · Ownership rule</a></li>
-          <li><h3>Check the repair</h3><p>The owner records the attempted repair and marks the issue Resolved. Before closing it, the shift lead tries the start button. It still doesn’t work.</p><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#req-06">REQ-06 · Closure rule</a><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#ac-06">AC-06 · Acceptance criteria</a></li>
-          <li><h3>Test what happens after a failed check</h3><p>In UAT-09, the tester would first leave the failure reason blank. The system should ask for a reason. Once the tester enters one, the ticket should return to In Progress with the same owner. <strong>Test status: Not Executed.</strong></p><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#uat-09">UAT-09 · Planned test</a></li>
+          <li><h3>Assign the repair</h3><p>A staff member reports that the start button on Machine A-12 doesn’t work. They include the machine’s location and how urgent the repair is. The shift lead checks the impact, sets the priority and assigns a maintenance technician.</p><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#req-03">REQ-03 · Ownership rule</a></li>
+          <li><h3>Check the repair</h3><p>The technician records what they tried and marks the ticket Resolved. Before closing it, the shift lead presses the start button. The machine still won’t start.</p><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#req-06">REQ-06 · Closure rule</a><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#ac-06">AC-06 · Acceptance criteria</a></li>
+          <li><h3>Send it back to the technician</h3><p>In UAT-09, the shift lead tries to send the ticket back without saying why. It should stay Resolved until the lead records that the start button still fails. Then it should go back to the same technician as In Progress.</p><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#uat-09">UAT-09 · Planned test</a></li>
         </ol>
       </section>
 
       <section class="section" id="ba-documents" aria-labelledby="ba-documents-title" data-read-label="Supporting documents">
         <div class="section-heading compact-heading">
           <h2 id="ba-documents-title">Requirements and test plan</h2>
-          <p id="scope-decisions">I linked each requirement to the person who would review it, the rule they would check and a planned test. The roles are my proposals for the fictional arcade.</p>
+          <p id="scope-decisions">For each requirement, I listed who I’d ask to review it, what the system should do and how a tester could check it.</p>
         </div>
         <ol class="arcade-analysis-path">
-          <li><strong><a href="arcade-ticketing-evidence.html#process-comparison">Process comparison</a></strong><span>Current and proposed workflows, responsible roles, and exception paths.</span></li>
-          <li><strong><a href="arcade-ticketing-evidence.html#requirements">Requirements register</a></strong><span>Ten requirements, why each matters, its priority and who would review it.</span></li>
-          <li><strong><a href="arcade-ticketing-evidence.html#acceptance-criteria">Acceptance criteria</a></strong><span>Given/When/Then scenarios linked to each requirement.</span></li>
-          <li><strong><a href="arcade-ticketing-evidence.html#planned-tests">Planned tests</a></strong><span>Setup, steps and expected results for fourteen user acceptance tests.</span></li>
-          <li><strong><a href="arcade-ticketing-evidence.html#traceability">Traceability sample</a></strong><span>Follow a process need through its requirement, acceptance criteria, and planned tests.</span></li>
+          <li><strong><a href="arcade-ticketing-evidence.html#process-comparison">Process comparison</a></strong><span>How the handoff would change and who would handle exceptions.</span></li>
+          <li><strong><a href="arcade-ticketing-evidence.html#requirements">Requirements register</a></strong><span>Which requirements the pilot would need and who would review each one.</span></li>
+          <li><strong><a href="arcade-ticketing-evidence.html#acceptance-criteria">Acceptance criteria</a></strong><span>User stories and Given/When/Then scenarios for each requirement.</span></li>
+          <li><strong><a href="arcade-ticketing-evidence.html#planned-tests">Planned tests</a></strong><span>Setup, steps and expected results for each of the fourteen user acceptance tests.</span></li>
+          <li><strong><a href="arcade-ticketing-evidence.html#traceability">Traceability sample</a></strong><span>Which tests I’d revisit if a rule changed, such as who can approve refunds.</span></li>
         </ol>
-        <div class="button-row"><a class="button button-primary" href="arcade-ticketing-evidence.html">Open the evidence pack</a><a class="button button-secondary" href="arcade-ticketing-evidence.html" download="arcade-ticketing-evidence.html">Download the pack (HTML)</a></div>
+        <div class="button-row"><a class="button button-primary" href="arcade-ticketing-evidence.html">Read the requirements and test plan</a><a class="button button-secondary" href="arcade-ticketing-evidence.html" download="arcade-ticketing-evidence.html">Download all five sections in one HTML file</a></div>
       </section>
 
       <section class="section case-scope">
@@ -164,12 +164,12 @@
         </div>
         <aside class="scope-note">
           <h3>How ServiceNow could fit</h3>
-          <p>I compared the proposed workflow with four parts of ServiceNow. These were potential uses for the platform.</p>
+          <p>I reviewed ServiceNow’s documentation to see where the arcade’s requests might fit. I considered four options.</p>
           <ul class="arcade-source-list">
-            <li><a href="https://www.servicenow.com/products/incident-management.html" target="_blank" rel="noopener noreferrer">Incident Management</a>: interruption and restoration concepts</li>
-            <li><a href="https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/c_UsingTheServiceCatalog.html" target="_blank" rel="noopener noreferrer">Service Catalog</a>: structured request concepts</li>
-            <li><a href="https://www.servicenow.com/docs/r/field-service-management/Work-order-fsm.html" target="_blank" rel="noopener noreferrer">Field Service work orders</a>: repair-work concepts</li>
-            <li><a href="https://www.servicenow.com/products/workplace-service-delivery.html" target="_blank" rel="noopener noreferrer">Workplace Service Delivery</a>: facility-service concepts</li>
+            <li><a href="https://www.servicenow.com/products/incident-management.html" target="_blank" rel="noopener noreferrer">Incident Management</a> to track service interruptions until staff restore service</li>
+            <li><a href="https://www.servicenow.com/docs/r/servicenow-platform/service-catalog/c_UsingTheServiceCatalog.html" target="_blank" rel="noopener noreferrer">Service Catalog</a> for requests that staff submit through a standard form</li>
+            <li><a href="https://www.servicenow.com/docs/r/field-service-management/Work-order-fsm.html" target="_blank" rel="noopener noreferrer">Field Service work orders</a> to assign and track machine repairs</li>
+            <li><a href="https://www.servicenow.com/products/workplace-service-delivery.html" target="_blank" rel="noopener noreferrer">Workplace Service Delivery</a> for facility issues</li>
           </ul>
         </aside>
       </section>
@@ -179,7 +179,7 @@
           <h2 id="method-sources-title">Sources and project notes</h2>
         </div>
         <div class="project-detail-grid">
-          <div><span>Business analysis structure</span><p>I used IIBA's standard to organize the work.</p><a class="project-link case-inline-link" href="https://www.iiba.org/knowledgehub/the-business-analysis-standard/" target="_blank" rel="noopener noreferrer">IIBA Business Analysis Standard <span aria-hidden="true">↗</span></a></div>
+          <div><span>Business analysis</span><p>I used IIBA’s standard to organize the analysis.</p><a class="project-link case-inline-link" href="https://www.iiba.org/knowledgehub/the-business-analysis-standard/" target="_blank" rel="noopener noreferrer">IIBA Business Analysis Standard <span aria-hidden="true">↗</span></a></div>
           <div><span>Acceptance criteria format</span><p>I wrote scenarios in Given/When/Then format.</p><a class="project-link case-inline-link" href="https://cucumber.io/docs/gherkin/reference/" target="_blank" rel="noopener noreferrer">Cucumber Gherkin reference <span aria-hidden="true">↗</span></a></div>
           <div><span>Project scope</span><p>My notes explain what the pilot would cover and what a team would need before implementation.</p><a class="project-link case-inline-link" href="https://github.com/jon314159/JonathanCapalbo.me/blob/main/case-studies/arcade-operations-ticketing-modernization.md" target="_blank" rel="noopener noreferrer">Read the project notes <span aria-hidden="true">↗</span></a></div>
         </div>

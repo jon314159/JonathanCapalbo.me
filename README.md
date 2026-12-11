@@ -1,14 +1,14 @@
 # Jonathan Capalbo | Portfolio
 
-I’m working on my master’s in business and information systems at NJIT. My background is in customer operations, and I’m looking for an early-career role in business analysis, reporting, operations, business systems, or project coordination.
+I’m earning my master’s in Business and Information Systems at NJIT. My background is in customer operations, and I’m looking for a full-time role in business analysis, reporting or operations. I’m also interested in business systems and project coordination.
 
 [Visit my portfolio](https://jonathancapalbo.me/)
 
-At Comcast/Xfinity, I used Power Automate to filter daily reports for our team of 10 and deliver them by email or Microsoft Teams. The case study includes a working example with fictional teams and reports.
+At Comcast/Xfinity, I used Power Automate to filter daily sales and schedule adherence reports for my team of 10 and send the results by email or Microsoft Teams. You can try the filters on a fictional report.
 
-[Read the report-distribution case study](https://jonathancapalbo.me/report-distribution.html)
+[Preview a daily report](https://jonathancapalbo.me/report-distribution.html#example)
 
-I also corrected formulas in my Excel activity tracker after I found entries missing from the monthly total. The downloadable workbook demonstrates how I check totals using fictional sales data.
+I also found that my Excel tracker was skipping entire days of sales. I fixed the formulas at work and later built a [five-minute demo](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough) with fictional sales data.
 
 ## Explore the projects
 
@@ -24,11 +24,11 @@ Among [routine visits to high-risk restaurants](https://jonathancapalbo.me/chica
 
 ### Activity Reporting: Excel and Tableau
 
-The sample workbook links a month of daily activity logs to a dashboard. With 324 units against a monthly product goal of 310, the sample exceeds its monthly goal even though 17 of the 31 days fall below the daily target of 11 units.
+The full Excel tracker links 31 daily logs to a dashboard. In the fictional July data, sales reached 324 units against a monthly goal of 310. Sales still fell short of the separate 11-unit daily target on 17 days.
 
-The [July comparison](https://jonathancapalbo.me/sales-activity-tracker.html#daily-comparison) shows fewer interactions per day on days below target, with similar completion rates. The [workbook notes](case-studies/sales-activity-tracker.md) explain how to change months, rename products and correct flagged entries.
+I [compared the two groups of days](https://jonathancapalbo.me/sales-activity-tracker.html#daily-comparison). Days below target averaged fewer interactions, but a similar percentage ended in a sale. The [workbook notes](case-studies/sales-activity-tracker.md) explain how to change months, rename products and correct flagged entries.
 
-For the portfolio, I also used AI assistance to build Tableau and React views of the same 465 fictional records. In either view you can change the daily target and inspect the records behind a result.
+I used AI to help build a Tableau dashboard and a React version for the browser. Both let you change the daily target and see which of the 465 fictional records make up each count.
 
 [Walk through the five-minute formula fix](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough) · [Download the formula demo](downloads/July_Formula_Demo.xlsx) · [Download the full Excel tracker](downloads/Fictional_Sales_Activity_Tracker.xlsx)
 
@@ -38,7 +38,7 @@ The browser view uses React and ReactDOM 18.3.1, served from `assets/vendor/reac
 
 ### NJIT Registrar ServiceNow Portal
 
-In an NJIT ServiceNow lab, I configured a searchable portal, organized 42 help articles into 12 categories, and revised a registration guide. The case study shows how a student could find help with a registration hold in the former lab.
+In a ServiceNow lab at NJIT, I built a searchable portal and organized 42 articles into 12 categories. I rewrote the registration guide to explain common Banner errors, including who to contact about a hold.
 
 [Read the case study](https://jonathancapalbo.me/servicenow-njit-registrar.html)
 
@@ -52,11 +52,11 @@ The proposed refund policy allows staff to split an approved amount across entri
 
 ### Movie Rental Database
 
-My Oracle SQL final for an undergraduate database class. It connects customers, movie copies, and rental history, with a query showing which copies have not been returned.
+For my undergraduate database final, I built an Oracle database that tracks each copy of a movie separately. A read-only SQL view lists the copies still on loan.
 
-The public copy uses fictional customer details. It passed 43 checks, but two rental rules needed more work. In a separate AI-assisted revision, I added checks that reject a return dated before checkout and prevent two open rentals for the same copy. All 20 tests for the revision passed on Oracle AI Database 26ai Free (23.26.3.0.0). Those tests covered individual sessions. Concurrent access and performance are still untested.
+The public copy uses fictional customer details. It passed 43 checks, but I could still open two rentals for the same copy at once or enter a return before checkout. I used AI to help write a separate script that blocks both cases. All 20 tests for the revision passed on Oracle AI Database 26ai Free (23.26.3.0.0). I tested one session at a time and didn’t measure performance.
 
-[Read the SQL project](https://jonathancapalbo.me/sql-movie-rental.html) · [Download the SQL](https://jonathancapalbo.me/downloads/Movie_Rental_Database.sql)
+[Read the SQL case study](https://jonathancapalbo.me/sql-movie-rental.html) · [Download the original SQL project](https://jonathancapalbo.me/downloads/Movie_Rental_Database.sql)
 
 [Download the separate Oracle revision](https://jonathancapalbo.me/downloads/Movie_Rental_Improvements.sql) · [Download revision tests](https://jonathancapalbo.me/downloads/Movie_Rental_Improvements_Validation.sql)
 
@@ -64,7 +64,7 @@ The public copy uses fictional customer details. It passed 43 checks, but two re
 
 A separate [read-only overlap audit](downloads/Movie_Rental_Overlap_Audit.sql) finds rentals that share time on the same copy. A return and checkout at the same instant are allowed. Six SQLite tests cover the query. The recorded Oracle results above cover the earlier revision only.
 
-### Additional independent project
+### Tracking my job search with Python
 
 I adapted Mads Lorentzen’s AI Job Search to flag duplicate postings, check résumé versions, and track submissions. The case study uses a fictional application to show how I handle a timeout when the employer’s portal hasn’t confirmed receipt.
 

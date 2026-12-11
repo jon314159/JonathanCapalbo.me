@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Job-Search Operations Workflow | Jonathan Capalbo</title>
-    <meta name="description" content="How Jonathan Capalbo adapted a Python job tracker to catch résumé changes, check interrupted submissions and keep follow-up dates accurate." />
+    <title>Tracking my job search with Python | Jonathan Capalbo</title>
+    <meta name="description" content="I adapted a Python job tracker to flag résumé changes, check whether applications went through and keep follow-up dates accurate." />
     <meta name="theme-color" content="#0b1f33" />
-    <meta property="og:title" content="Job-Search Operations Workflow | Jonathan Capalbo" />
-    <meta property="og:description" content="How I keep track of résumé changes, applications that need a status check and follow-up messages I’ve sent." />
+    <meta property="og:title" content="Tracking my job search with Python | Jonathan Capalbo" />
+    <meta property="og:description" content="A job portal times out after I click Submit. This fictional example shows how I check for a receipt before I try again." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://jonathancapalbo.me/job-search-operations.html" />
     <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/job-search-operations.png" />
@@ -17,8 +17,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/job-search-operations.png" />
     <meta name="twitter:image:alt" content="Fictional job application DEMO-42 timed out without a receipt. Check the submission before retrying." />
-    <meta name="twitter:title" content="Job-Search Operations Workflow | Jonathan Capalbo" />
-    <meta name="twitter:description" content="How I keep track of résumé changes, applications that need a status check and follow-up messages I’ve sent." />
+    <meta name="twitter:title" content="Tracking my job search with Python | Jonathan Capalbo" />
+    <meta name="twitter:description" content="A job portal times out after I click Submit. This fictional example shows how I check for a receipt before I try again." />
     <link rel="canonical" href="https://jonathancapalbo.me/job-search-operations.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/style.css?v=70" />
@@ -45,16 +45,16 @@
         <div class="case-hero-copy">
           <p class="eyebrow">Independent Python project</p>
           <h1>Tracking my job search</h1>
-          <p class="case-lede">I adapted Mads Lorentzen’s AI Job Search to catch mistakes in my application records. My changes flag résumés that need another review, distinguish attempted submissions from confirmed applications and track when I actually sent a follow-up.</p>
+          <p class="case-lede">When I look back at an application, I want to know which résumé I used, whether the employer received it and when I last followed up. I adapted Mads Lorentzen’s AI Job Search to keep those details straight.</p>
           <div class="case-links">
             <a href="#controls">How I check an application</a>
             <a href="https://github.com/MadsLorentzen/ai-job-search" target="_blank" rel="noopener noreferrer">Mads Lorentzen’s original project</a>
           </div>
         </div>
         <aside class="case-cover-excerpt" aria-labelledby="submission-excerpt-title">
-          <h2 id="submission-excerpt-title">Submission uncertain</h2>
-          <p>In this example, the portal times out after I press Submit. I leave the application open in my tracker while I check whether the employer received it.</p>
-          <a href="#examples">Read the sample application record</a>
+          <h2 id="submission-excerpt-title">Did the application go through?</h2>
+          <p>If the portal times out after I click Submit, I check for a receipt before I risk sending the application twice.</p>
+          <a href="#examples">See the fictional application record</a>
         </aside>
       </div>
     </header>
@@ -62,50 +62,50 @@
       <section class="section job-contribution" id="contribution" aria-labelledby="contribution-title" data-read-label="My contribution">
         <div class="section-heading compact-heading">
           <h2 id="contribution-title">What I changed</h2>
-          <p>I maintain a private version of Lorentzen’s project in Git. I use Python to check résumé PDFs and update application records stored in JSON and CSV files. AI assistants help me prepare materials, and I review each application before approving it.</p>
+          <p>I keep my version of the project in a private Git repository. My Python scripts check résumé PDFs and update application records in JSON and CSV files.</p>
         </div>
         <div class="job-change-list">
           <article>
-            <h3>Recheck a résumé after an edit</h3>
-            <p>I tied each review to the exact résumé and supporting material I checked. If I change a claim or rebuild the PDF, the tracker flags the affected checks for another review.</p>
+            <h3>Résumé edits</h3>
+            <p>Each review applies to a specific résumé and the material I used to verify it. If I change a claim or rebuild the PDF, the tracker tells me which checks to repeat.</p>
           </article>
           <article>
-            <h3>Track interrupted submissions</h3>
-            <p>A portal timeout can mean the application went through and the receipt never appeared. I added an “uncertain” status that requires me to check what happened before trying again. I only mark the role as applied once I have confirmation.</p>
+            <h3>Interrupted submissions</h3>
+            <p>I added an “uncertain” status for attempts without a clear result. A receipt lets me mark the application as submitted. Before I can clear the attempt and try again, I need evidence that it didn’t go through.</p>
           </article>
           <article>
-            <h3>Count follow-ups when I send them</h3>
-            <p>I keep drafts separate from messages I’ve sent. Reminders now use the last actual contact date. I flagged older entries for review wherever I couldn’t tell whether I’d sent the message.</p>
+            <h3>Follow-up reminders</h3>
+            <p>Reminders use the date I sent the message. Saving a draft doesn’t change that date. I flagged older entries where I couldn’t tell whether I’d sent the message.</p>
           </article>
         </div>
       </section>
       <section class="section job-workflow-section" id="workflow" aria-labelledby="workflow-title" data-read-label="Workflow diagram">
         <div class="section-heading compact-heading">
           <h2 id="workflow-title">How I handle an application</h2>
-          <p>I use an AI assistant and local tools to find openings and prepare materials. I review the application and decide whether to send it.</p>
+          <p>An AI assistant helps me find openings and prepare drafts. I check each application and decide whether to send it.</p>
         </div>
         <div class="job-workflow-lanes">
           <div>
             <h3 id="job-main-flow-title">Application steps</h3>
             <ol class="job-workflow-flow" aria-labelledby="job-main-flow-title" role="list">
-              <li><h4>Set the search</h4><p>I give the assistant my preferences and limits for this request.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
-              <li><h4>Coordinate the search</h4><p>The assistant asks for missing details, passes the request to my local tools and brings back the results.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
-              <li><h4>Check the openings</h4><p>My tools standardize listings, look for duplicates and save copies of the postings. Before ranking a role, they check its availability on the employer’s site or application portal and look for evidence that it meets my requirements.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
-              <li><h4>Prepare the materials</h4><p>The workflow evaluates the role and helps draft and revise the application. I check the résumé’s claims against my experience.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
-              <li><h4>Approve the application</h4><p>I review the documents, answers, consent requests and certifications before approving submission.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
-              <li><h4>Complete the portal steps</h4><p>The browser carries out the steps I approved. I take over when the portal needs a manual action or an account check.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
-              <li><h4>Check for a receipt</h4><p>I look for confirmation tied to the same opening and account. If the portal leaves the outcome unclear, I check its status before any retry.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
-              <li><h4>Update the tracker</h4><p>I match the opening to its tracker row and saved files, then preview the update before recording the status and documents.</p></li>
+              <li><h4>Set my criteria</h4><p>I tell the assistant which roles to look for and what to rule out.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
+              <li><h4>Find openings</h4><p>The assistant asks about any missing details and runs the search with my local tools.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
+              <li><h4>Check the listings</h4><p>My scripts save the postings in a common format and flag duplicates. Before ranking jobs, they check the employer’s site for availability and compare each posting with my criteria.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
+              <li><h4>Prepare a draft</h4><p>I check the résumé against my experience and revise the draft with the assistant.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
+              <li><h4>Review the application</h4><p>I read the documents, answers, consent requests and certifications before I approve the application.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
+              <li><h4>Submit through the portal</h4><p>The assistant carries out the steps I approved in the browser. I take over for account checks or any step that needs my input.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
+              <li><h4>Check for a receipt</h4><p>I make sure the confirmation matches the job and the account I used.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
+              <li><h4>Update the tracker</h4><p>I match the job to its saved files and preview the changes before I save the new status.</p></li>
             </ol>
             <p class="job-workflow-note"><a href="#examples">See what happens when the portal times out</a></p>
           </div>
           <aside class="job-reporting-lane" aria-labelledby="job-reporting-title">
             <h3 id="job-reporting-title">Reports and audits</h3>
-            <p class="job-reporting-scope">A separate process reads the tracker so I can review outstanding work.</p>
+            <p class="job-reporting-scope">I can see what needs attention without changing any application records.</p>
             <ol class="job-workflow-flow" role="list">
-              <li><h4>Read the tracker</h4><p>The reporting process reads the current records and the daily summary.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
-              <li><h4>List what needs attention</h4><p>My private reports flag record errors, unresolved submissions and follow-up dates.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
-              <li><h4>Decide what to do</h4><p>I review the findings and separately approve any correction, outreach or submission.</p></li>
+              <li><h4>Gather the records</h4><p>My reports draw on the tracker and the daily summary.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
+              <li><h4>Review open items</h4><p>I check the report for errors, unconfirmed applications and upcoming follow-ups.</p><span class="job-flow-connector" aria-hidden="true">↓</span></li>
+              <li><h4>Decide what to do</h4><p>I approve any corrections, messages or submissions separately.</p></li>
             </ol>
           </aside>
         </div>
@@ -118,19 +118,19 @@
           <div class="case-feature-grid">
             <article>
               <h3>Do two listings refer to the same job?</h3>
-              <p>I compare the postings before combining them. If I can confirm a match, I keep both sources and note any conflicting details. When the match is unclear, I keep the records separate.</p>
+              <p>If I can confirm a match, I combine the listings but keep both sources and note any conflicting details. Otherwise, I keep them separate.</p>
             </article>
             <article>
               <h3>Is the job still open?</h3>
-              <p>I save a copy of the posting with its source and the time I checked it. If the site blocks the request or returns an unreadable page, I leave the status unresolved until I can verify it with the employer or its application portal.</p>
+              <p>I save a copy of the posting, its source and the time I checked it. If I can’t read the page, the job stays unverified until I can check with the employer or its application portal.</p>
             </article>
             <article>
               <h3>Is this the résumé I reviewed?</h3>
-              <p>I check the PDF’s page count and extracted text, look at its layout and verify its claims. When the document or the evidence behind a claim changes, I repeat the affected checks before using it.</p>
+              <p>I check the page count, read the text my script extracts and look at the PDF’s layout. I also verify the claims against my experience.</p>
             </article>
             <article id="submission-control">
               <h3>Did the employer receive it?</h3>
-              <p>I look for confirmation on the same job and account. If I only have a prepared résumé or a record of clicking Submit, I check the portal before changing the application status. I preview the tracker update before saving.</p>
+              <p>A log can tell me I clicked Submit. To mark the application as confirmed, I need a receipt or a status in the portal that matches the job and my account.</p>
             </article>
           </div>
         </div>
@@ -139,7 +139,7 @@
         <div class="section-heading compact-heading">
           <p class="eyebrow">Fictional application record</p>
           <h2 id="example-title">The portal times out after I click Submit</h2>
-          <p>I approved one submission. Before I decide whether to try again, I check the same opening in the account I used. The identifiers below are fictional.</p>
+          <p>I approved one submission for DEMO-42. Now I need to check what the portal shows for that opening in Account A.</p>
         </div>
         <dl class="job-example-record">
           <div><dt>Opening</dt><dd>DEMO-42</dd></div>
@@ -147,11 +147,11 @@
           <div><dt>Attempt 1</dt><dd>The portal timed out before it showed a receipt.</dd></div>
           <div><dt>Tracker status</dt><dd>Résumé reviewed and materials prepared. Submission <strong>uncertain</strong>.</dd></div>
         </dl>
-        <h3>What would change the decision?</h3>
+        <h3>What I’d do next</h3>
         <div class="job-branches">
-          <article><h4>No matching receipt</h4><p>A receipt for another opening or account leaves this attempt uncertain. I pause and check with the employer or its portal.</p></article>
-          <article><h4>Receipt for DEMO-42 in account A</h4><p>I save the receipt, review the tracker update and mark the application confirmed. I don’t submit it again.</p></article>
-          <article><h4>The portal confirms it received nothing</h4><p>I record that evidence and reset the submission status. A second attempt requires fresh approval.</p></article>
+          <article><h4>No matching receipt</h4><p>If I can’t find confirmation for DEMO-42 in Account A, I leave the status uncertain and check with the employer.</p></article>
+          <article><h4>Receipt for DEMO-42 in Account A</h4><p>I save the receipt and mark the application confirmed. There’s no need to submit it again.</p></article>
+          <article><h4>The portal confirms it received nothing</h4><p>I save that confirmation and reset the status. I’d have to approve a second attempt separately.</p></article>
         </div>
         <a class="project-link case-inline-link" href="#submission-control">Back to the receipt check</a>
       </section>
@@ -159,11 +159,11 @@
         <div class="section-heading compact-heading">
           <h2 id="validation-title">What the regression tests covered</h2>
         </div>
-        <p>On September 19, 2026, three regression tests passed using temporary sample records. One test checked what happens when I change the résumé source, the PDF, the review rules or the wording of a claim. Each change correctly triggered a new review. The other two tests verified that resetting an uncertain attempt requires evidence and that recording a confirmed application requires proof of receipt.</p>
-        <p>On September 28, 2026, follow-up tests passed on sample messages. Drafts didn’t count as attempts, two records of the same sent message counted once, and editing a tracker entry preserved the original contact date.</p>
-        <p>I ran both sets of tests locally with sample data. Neither involved submitting an application to an employer.</p>
+        <p>I ran the tests locally with sample records. I didn’t send any applications to employers during testing.</p>
+        <p>On September 19, 2026, all three regression tests passed. Changing the résumé source, PDF, review rules or wording of a claim triggered a new review. The tracker also required evidence to clear an uncertain attempt and proof of receipt to confirm an application.</p>
+        <p>The September 28, 2026 tests checked follow-up reminders. The tracker ignored drafts, counted a sent message only once even when it appeared twice and kept the original contact date when I edited an entry. All checks passed.</p>
         <aside class="job-scope-note" id="scope" aria-label="Scope and evidence limits">
-          <p>I keep my code and application records private. These tests check whether the tracker records my actions accurately. I haven’t measured time savings or hiring outcomes.</p>
+          <p>I keep my code and application records private. These tests cover the accuracy of the records. I haven’t measured time savings or hiring outcomes.</p>
         </aside>
       </section>
       <section class="contact-section case-contact">

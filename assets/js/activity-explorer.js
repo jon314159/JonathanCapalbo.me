@@ -130,6 +130,7 @@
       update({page:next});
     }
     const met = daily.filter(item => item.units >= target).length;
+    const targetLabel = `${target} ${target === 1 ? 'unit' : 'units'}`;
     const changeFilter = field => event => {
       const value = event.target.value;
       const conflict = mark?.[field] && value !== defaults[field] && value !== mark[field];
@@ -161,23 +162,23 @@
           bar ? daily.map((item, index) => h('rect', {key:item.date, x:x(index)-6, y:y(item[measure]), width:12, height:top+plotHeight-y(item[measure]), fill:reference && item.units < target ? '#8b4f0a' : '#315eea'}))
             : h('path', {d:path, className:'activity-trend'})),
           h('div', {className:'activity-x-axis', 'aria-hidden':'true'}, [0, 15, 30].map(index => h('span', {key:index}, dateLabel(daily[index].date))))),
-        reference && h('p', {className:'activity-chart-note'}, `${met} Met · ${31 - met} Below. The dashed line marks ${target} units/day. Read each day’s status in the table below.`));
+        reference && h('p', {className:'activity-chart-note'}, `The dashed line marks the daily target of ${targetLabel}. Sales fell short on ${31 - met} of 31 days. The table below shows each day’s result.`));
     }
 
     return h('div', {className:'activity-explorer', onKeyDown:event => {if (event.key === 'Escape') clear();}},
       h('div', {className:'activity-month-summary', 'data-testid':'month-summary'},
         h('p', null, h('strong', null, rows.length), ' activities'), h('p', null, h('strong', null, completed.length), ' completed interactions'),
         h('p', null, h('strong', null, total(completed, 'Units')), ' completed units'), h('p', null, h('strong', null, total(completed, 'Points')), ' points'),
-        h('p', null, h('strong', null, pct(completed.length / rows.length)), ' completed-interaction share'),
+        h('p', null, h('strong', null, pct(completed.length / rows.length)), ' completion rate'),
         h('p', null, h('strong', null, (total(completed, 'Units') / completed.length).toFixed(2)), ' units per completed interaction')),
-      h('p', {className:'activity-scope-note'}, 'The monthly totals and daily charts cover all 465 entries. Product and outcome filters narrow the counts and records. Choosing a day or count narrows only the records. To share a filtered view, open the records link below the counts and copy the page address.'),
+      h('p', {className:'activity-scope-note'}, 'The totals and daily charts always include all 465 entries. Filter by product or outcome to narrow the counts and records. Pick a day or a count to narrow just the records. To share your selection, open the records link below the counts and copy the page address.'),
       h('div', {className:'activity-controls'},
         select('Daily unit target', 'activity-target', String(target), Array.from({length:26}, (_, i) => String(i)), event => update({target:Number(event.target.value)})),
         select('Product', 'activity-product', product, [defaults.product, ...products], changeFilter('product')),
         select('Outcome', 'activity-outcome', outcome, [defaults.outcome, ...outcomes], changeFilter('outcome')),
-        h('label', {htmlFor:'activity-day'}, 'Inspect day (records only)', h('select', {id:'activity-day', value:day, onChange:changeFilter('day')}, h('option', {value:defaults.day}, defaults.day), daily.map(item => h('option', {key:item.date, value:item.date}, dateLabel(item.date))))),
+        h('label', {htmlFor:'activity-day'}, 'Day (records only)', h('select', {id:'activity-day', value:day, onChange:changeFilter('day')}, h('option', {value:defaults.day}, defaults.day), daily.map(item => h('option', {key:item.date, value:item.date}, dateLabel(item.date))))),
         h('div', {className:'activity-reset-controls'}, button('Reset all controls', reset))),
-      h('p', {className:'activity-target-summary', role:'status', 'data-testid':'target-summary'}, `${met} Met / 31 days at ${target} units/day. ${31 - met} Below. That daily target adds up to ${target * 31} units in July. The separate monthly product goals total 310 units.`),
+      h('p', {className:'activity-target-summary', role:'status', 'data-testid':'target-summary'}, `${met} of 31 days met the daily target of ${targetLabel}. At that pace, July’s target would be ${target * 31} units. The separate monthly product goals total 310 units.`),
       h('section', {className:'activity-outcomes', 'aria-labelledby':'activity-outcomes-title'},
         h('h3', {id:'activity-outcomes-title'}, 'Outcomes by product'),
         h('p', null, `${subset.length} interactions match the product and outcome filters. Select a count to see its records.`),
@@ -195,16 +196,16 @@
       h(Chart, {title:'Daily completed units', measure:'units', maximum:Math.max(20, target), format:value => String(value), bar:true, reference:true}),
       h('div', {className:'activity-diagnostics'},
         h(Chart, {title:'Daily activity volume', measure:'activities', maximum:20, format:value => String(value), bar:true}),
-        h(Chart, {title:'Completed-interaction share', measure:'share', maximum:1, format:value => `${Math.round(value * 100)}%`}),
+        h(Chart, {title:'Completion rate', measure:'share', maximum:1, format:value => `${Math.round(value * 100)}%`}),
         h(Chart, {title:'Units per completed interaction', measure:'per', maximum:2, format:value => value.toFixed(1)})),
-      h('details', {className:'activity-daily-values'}, h('summary', null, 'Read daily values and inspect a day'),
+      h('details', {className:'activity-daily-values'}, h('summary', null, 'View daily results and select a date'),
         h('table', null, h('caption', null, 'Daily results for all products and outcomes in July 2026. Status uses the selected daily target.'),
-          h('thead', null, h('tr', null, ...['Day', 'Activities', 'Completed', 'Units', 'Status', 'Completed share', 'Units per completed'].map(value => h('th', {scope:'col', key:value}, value)))),
+          h('thead', null, h('tr', null, ...['Day', 'Activities', 'Completed', 'Units', 'Status', 'Completion rate', 'Units per sale'].map(value => h('th', {scope:'col', key:value}, value)))),
           h('tbody', null, daily.map(item => h('tr', {key:item.date}, h('th', {scope:'row'}, button(dateLabel(item.date), () => {
             focusAfterUpdate.current = heading;
             update({day:item.date, page:0});
           }, {'aria-label':`Inspect records for ${dateLabel(item.date)}`, 'aria-pressed':day === item.date})),
-            ...[['Activities', item.activities], ['Completed', item.completed], ['Units', item.units], ['Status', item.units >= target ? 'Met' : 'Below'], ['Completed share', pct(item.share)], ['Units per completed', item.per.toFixed(2)]].map(([label, value]) => h('td', {key:label, 'data-label':label}, value))))))),
+            ...[['Activities', item.activities], ['Completed', item.completed], ['Units', item.units], ['Status', item.units >= target ? 'Met' : 'Below'], ['Completion rate', pct(item.share)], ['Units per sale', item.per.toFixed(2)]].map(([label, value]) => h('td', {key:label, 'data-label':label}, value))))))),
       h('section', {className:'activity-records', 'aria-labelledby':'activity-records-title'},
         h('h3', {id:'activity-records-title', ref:heading, tabIndex:-1}, 'Fictional records'),
         h('p', {role:'status', 'aria-atomic':'true', 'data-testid':'record-count'}, `${records.length} matching ${records.length === 1 ? 'record' : 'records'}. ${scope}.`,
@@ -222,7 +223,7 @@
               ...[['Date', dateLabel(row.Date)], ['Product', short[row.Product]], ['Outcome', row.Outcome], ['Units', row.Units], ['Points', row.Points]].map(([label, value]) => h('td', {key:label, 'data-label':label}, value)),
               h('td', {'data-label':'Details'}, h('details', null, h('summary', {'aria-label':`Details for ${row['Interaction ID']}`}, 'Details'), h('dl', {className:'activity-record-detail'}, fields.map(field => h('div', {key:field}, h('dt', null, field === 'Original row' ? 'Source row' : field), h('dd', null, String(row[field]))))))))))),
         pages > 1 && h('div', {className:'activity-pagination'}, button('Previous records', () => goToPage(currentPage - 1), {disabled:currentPage === 0}), h('span', null, `Page ${currentPage + 1} of ${pages}`), button('Next records', () => goToPage(currentPage + 1), {disabled:currentPage >= pages - 1}))),
-      h('p', {className:'activity-scope-note'}, 'A follow-up flag records what happened during an interaction. The records have no later status to tell you whether that follow-up is still open.'));
+      h('p', {className:'activity-scope-note'}, 'A follow-up flag means someone requested a follow-up during that interaction. The log doesn’t say what happened later.'));
   }
 
   function fail(needsReload = false) {

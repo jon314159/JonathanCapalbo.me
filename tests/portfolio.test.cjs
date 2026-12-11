@@ -157,9 +157,14 @@ test('count selection, conflicting filters, daily scope, pagination and reset', 
   await summary.waitFor();
   assert.deepEqual(await summary.locator('strong').allTextContents().then(v => v.slice(0, 4)),
     ['465', '282', '324', '402.5']);
-  for (const [target, met] of [[0,31], [10,19], [11,14], [12,12], [13,3], [25,0]]) {
+  for (const [target, met] of [[0,31], [1,31], [10,19], [11,14], [12,12], [13,3], [25,0]]) {
     await page.locator('#activity-target').selectOption(String(target));
-    assert.ok((await daily.innerText()).startsWith(met + ' Met'));
+    const wording = await daily.innerText();
+    assert.ok(wording.startsWith(`${met} of 31 days met the daily target`));
+    assert.ok(wording.includes(`${target} ${target === 1 ? 'unit' : 'units'}.`));
+    assert.ok(wording.includes(`${target * 31} units`));
+    assert.ok(wording.includes('310 units'));
+    assert.ok((await page.locator('.activity-chart-note').innerText()).includes(`${31 - met} of 31 days`));
   }
   await page.getByRole('button', {name:/Inspect Core Completed/}).click();
   await page.getByRole('link', {name:'View 73 records'}).click();
@@ -310,9 +315,17 @@ test('the project comparisons show the rates from the data checks', async t => {
   assert.deepEqual(rows.map(row => row.split(/\s+/)), [
     ['2023','4,607','1,293','28.1%'], ['2025','5,310','1,246','23.5%'],
   ]);
-  const notes = await page.locator('main').innerText();
+  const notes = await page.locator('#routine-restaurants').innerText();
   assert.match(notes, /913 license and address pairs.*3,390 pairs/);
   assert.match(notes, /25\.8% in 2023 \(885 of 3,429 visits\).*21\.2% in 2025 \(763 of 3,591\)/);
+  const types = await page.locator('#inspection-context tbody tr').evaluateAll(rows =>
+    rows.map(row => Array.from(row.cells, cell => cell.innerText.trim())));
+  assert.deepEqual(types, [
+    ['Complaint', '10,817', '4,048', '37.4%'],
+    ['Short-form complaint', '2,503', '358', '14.3%'],
+    ['Routine canvass', '51,642', '12,659', '24.5%'],
+    ['Re-inspection', '24,188', '2,797', '11.6%'],
+  ]);
 });
 
 for (const damage of ['missing day', 'inconsistent outcome', 'non-string date', 'moved entry']) {

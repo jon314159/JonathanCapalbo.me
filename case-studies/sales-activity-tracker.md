@@ -1,123 +1,103 @@
 # Activity Reporting: Excel and Tableau
 
-## Summary
+## Why I built the demo
 
-At Comcast/Xfinity, I found that the monthly totals in my Excel activity tracker skipped some days. I corrected the formulas. For this portfolio, I built a separate workbook with fictional records so readers can check how daily entries add up over a month.
+At Comcast/Xfinity, I used Excel to track my sales goals. Some sales I’d already logged were missing from the monthly total. I traced the problem to formulas that skipped entire days and corrected them.
+
+I rebuilt the tracker with fictional data for this portfolio. I also made a smaller workbook so you can try the fix without working through all 31 daily tabs.
 
 [Walk through the five-minute formula demo](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough) · [Download the formula demo (Excel)](../downloads/July_Formula_Demo.xlsx) · [Download the full tracker (Excel)](../downloads/Fictional_Sales_Activity_Tracker.xlsx)
 
-The demo illustrates the skipped-day problem with fictional dates and formulas. A fixed range ends on July 29, leaving out 12 units on July 30 and 8 on July 31. A date-based `SUMIFS` restores July’s total from 304 to 324 and excludes five units from two fictional August entries. A separate check against the four July product totals changes from Review to Match.
+In the demo, the formula in **Month close B8** stops at July 29. It misses 12 units on July 30 and 8 on July 31. Extending the range to the bottom of the table would also count five units sold in August.
 
-I later built two AI-assisted versions for this portfolio, one in Tableau and one in React. Both use the same 465 fictional records as the Excel workbook. My Tableau coursework was a separate project.
+Copy B9 into B8. The `SUMIFS` formula counts sales on or after July 1 and before August 1. July’s total goes from 304 to 324 units, which puts it 14 units above the goal of 310. Cell E8 changes from **Review** to **Match** because sales by date now agree with sales by product.
 
-July’s 324 completed units exceeded the combined monthly product goals of 310. Only 14 of 31 days met the daily target. The workbook lets you inspect both calculations.
+## Comparing the same records in Tableau and React
 
-## Tableau and browser review
+I used AI to help build the Tableau workbook and the React browser version for this portfolio. I tested their filters and checked both against the 465 fictional records in Excel. My Chicago food inspections dashboards were a separate Tableau project for class.
 
 - [Packaged Tableau workbook](../downloads/Activity_Outcomes_Daily_Target_Review.twbx), with its fictional CSV included
 - [Native Tableau export](../assets/images/tableau-activity-review.png)
 - [All 465 fictional source records](../downloads/Fictional_Activities.csv)
 - [React browser explorer](https://jonathancapalbo.me/sales-activity-tracker.html#browser-explorer)
 
-Open the packaged workbook in Tableau or use the browser version to compare outcomes by product and see the underlying records. The daily charts show completed units, activity volume, the percentage of interactions completed, and units per completed interaction. Monthly totals and daily charts always include the full month.
+In both versions, the monthly totals and daily charts cover all of July. The charts show units sold, interactions, completion rate and units per completed interaction. I calculated the completion rate by dividing the number of interactions that ended in a sale by the total number of interactions.
 
-Product and outcome filters narrow the counts and records. Selecting a day or count narrows the record list further. Changing a filter in the browser clears a conflicting count and keeps the selected day. **Clear chart selection** keeps your product and outcome filters. **Reset all controls** restores the 465 records and the daily target of 11 units.
+Select a product or outcome to narrow the counts and the list of records. Choosing a day or a count narrows just the list. For example, select the 73 completed Core interactions to see those records. A **Yes** in the Follow-up column means someone requested a follow-up during that interaction. The log doesn’t say what happened later.
 
-To share a browser result, open the records link below the counts and copy the page address. The link preserves the daily target, filters, day, selected count and current page of records. In Tableau, press **Escape** to clear a chart selection. To restore the defaults, set Product and Outcome to All and the target to 11.
+### In the browser
 
-The browser view includes keyboard-accessible count and record tables. Open **Details** to read all 10 fields. The completion percentage uses all completed interactions divided by all interactions. Dates follow the workbook’s July reporting dates. A follow-up flag records an activity at the time of entry. The records have no later status to show whether the follow-up remains open.
+You can use the keyboard to select a count and open **Details** for all 10 fields. If you switch from Core to Plus, the browser clears the Core count and keeps any day you selected. **Clear chart selection** keeps the product and outcome filters. **Reset all controls** brings back all 465 records and the 11-unit daily target.
 
-The site serves React and ReactDOM 18.3.1 locally with their MIT license. The explorer uses `createRoot` and `createElement` and needs no build step. For local testing, use an HTTP server so the explorer can load its JSON data. The Excel walkthrough uses plain JavaScript. The results table and downloads also work with JavaScript turned off.
+To share a result, open the records link below the counts and copy the page address. It preserves the target, filters, selected day and count, and current page of records.
 
-## Public demonstration workbook
+### In Tableau
 
-The [downloadable Excel workbook](../downloads/Fictional_Sales_Activity_Tracker.xlsx) is the source for the screenshots and figures in the case study. Its 35 sheets include the following.
+Open the packaged workbook to use its filters. The PNG is a preview. Press **Escape** to clear a chart selection. To start over, choose **All products** and **All outcomes**, then set the daily target to 11.
 
-1. **Dashboard:** four KPI cards and two charts comparing fictional results with goals.
-2. **Monthly Summary:** one row per day, with figures pulled from the daily worksheets.
-3. **Settings:** reporting month, product names, monthly product goals, daily goals and point values.
-4. **Day 01 through Day 31:** separate activity tables, daily totals, goal status, and product progress.
-5. **Read Me:** instructions and a clear privacy statement.
+## How I set up the full Excel tracker
 
-## Workbook features
+The [full workbook](../downloads/Fictional_Sales_Activity_Tracker.xlsx) has 35 sheets. I kept each day’s entries beside its totals so I could check a single date without filtering the whole month. The trade-off is maintenance. When I change a daily formula, I have to update every sheet that uses it and check the monthly totals again.
 
-- A separate filterable activity table for each day of the month
-- Fictional interaction IDs, products, outcomes, units, points, follow-up flags, and notes
-- Drop-down choices for product, outcome and follow-up, plus checks for whole units and inconsistent entries
-- Daily summary cards for activities, completed units, points, goal, and status
-- Daily product totals and progress compared with a pro-rated daily target
-- A monthly summary that includes only the daily worksheets for the selected month
-- A line chart comparing daily completed units with the editable daily goal
-- A bar chart comparing fictional product totals with editable monthly goals
-- Conditional formatting for completed outcomes, follow-ups, and goal status
-- Filters, date formats, instructions, and editable blue input cells
+Start on the **Dashboard** to compare daily sales and monthly product totals with their goals. To check a figure, open **Monthly Summary** and find that day’s row. Each row links to a tab from **Day 01** through **Day 31**. Each daily tab holds up to 20 entries in a filterable table, with totals by product alongside it.
 
-## How settings affect the workbook
+The blue cells on **Settings** hold the month, product names, goals and points per unit. **Read Me** explains how to change the sample and lists the workplace information I left out.
 
-Enter the first day of the month in **Settings B6**. B7 calculates the number of days. All 31 tabs stay in the file. The summary, dashboard and charts exclude dates outside that month. Changing the month reuses the entries on each tab, so save a separate copy before entering a new month’s records.
+### Changing the month and goals
 
-Renaming a product in Settings updates the sample rows and drop-down choices. For entries you selected, typed or pasted yourself, select the new name again. Changing a product goal updates the dashboard comparison. Changing the daily goal updates each day’s status and the line chart.
+Enter the first day of the month in **Settings B6**. B7 calculates the number of days. All 31 tabs stay in the file, but the summary, dashboard and charts exclude dates outside that month. The entries stay on their tabs, so save a separate copy before entering another month’s records.
 
-Use a different name for each product. Enter nonnegative numbers for goals and point values. Units, activities and day counts must be whole numbers. The target number of days must fit the selected month. If a required setting is missing or invalid, check the highlighted cells in Settings. The affected comparisons stay unavailable until you correct them. Enter a numeric zero when zero is intentional.
+Give each product a unique name. When you rename a product, the sample rows and dropdown choices update automatically. If you selected, typed or pasted the old name yourself, select the new name again on those rows.
 
-Enter 1 to 10 whole units for **Completed** and 0 for other outcomes. Choose **Yes** only for **Follow-up**. Column I identifies fields to correct. A flagged row with an ID counts as an activity but earns no units or points. Paste values only into the input fields so the Points and Check formulas stay intact.
+Use whole numbers for unit, activity and day goals. The target number of days must fit the month. Point values and point goals can include decimals. All goals and point values must be zero or higher.
 
-## Demonstration finding
+If you leave a goal blank, the dashboard warns you and the affected results show **n.a.** Check the highlighted cells on Settings. Enter 0 if that’s the goal you want. For example, clearing the daily target leaves the count of qualifying days unavailable. Setting it to 0 means all 31 days in July qualify.
 
-July’s dashboard compares each product with its monthly goal and each day with the daily target.
+### Entering a sale
 
-- 324 completed units against a combined monthly product goal of 310, or **104.5%**.
-- 402.5 points against a 400-point goal, or **100.6%**.
-- All four products finished above their goals.
-- 14 days met the daily goal and 17 fell short.
+Use the dropdowns for product, outcome and follow-up. Enter 1 to 10 whole units for **Completed** and 0 for other outcomes. Choose **Yes** for **Follow-up** and **No** otherwise. Column I identifies the field to correct. A flagged row with an ID counts as an activity but earns no units or points. Paste values only into the input fields so the Points and Check formulas stay intact.
 
-At 11 units per day, the target for 31 days adds up to 341. The same 324 completed units reached 95.0% of that benchmark. You can change either target independently in Settings.
+## How July beat the monthly goal with 17 days below target
 
-I grouped the records by date and split the days at 11 completed units. The 17 days below target averaged 14.2 interactions per day. Of 242 interactions, 148 ended in a sale (61.2%), for 154 units. The 14 days that met the target averaged 15.9 interactions per day. Of 223 interactions, 134 ended in a sale (60.1%), for 170 units.
+All four products beat their goals. Together they accounted for 324 units, **104.5%** of the 310-unit monthly goal. The sample also earned 402.5 points against a goal of 400, or **100.6%**.
 
-The largest difference was in activity volume. The completion rates were similar. I’d check staffing and demand before drawing conclusions about why those days fell short.
+I set the daily target separately. At 11 units a day for 31 days, that adds up to 341 units. The same 324 units represent **95.0%** of that pace.
 
-## Validation checks
+I grouped the days by whether sales reached 11 units. The days below target had fewer interactions on average, with similar completion rates.
 
-In December 2026, tests in Excel reused the same daily entries across four months. Ordinary February included 295 units, leap February 304, April 316 and July 324. Both daily chart series matched the month length. Changing Day 01 D10 from Completed to No sale while keeping one unit in the row triggered a warning. July still had 465 activities, with 323 completed units and 401 points.
+- The 17 days below target averaged 14.2 interactions a day. Of 242 interactions, 148 ended in a sale (61.2%), for a total of 154 units.
+- The 14 days at or above target averaged 15.9 interactions a day. Of 223 interactions, 134 ended in a sale (60.1%), for a total of 170 units.
 
-The October 6, 2026 checks compared all 10 fields in each of the 465 records with the fictional source. The test opened the packaged workbook in Tableau and checked the preview and download against the final files. Monthly totals held steady when the target changed. When a day selection narrowed the filtered results to zero, Escape restored all 22 matching records. The checks also covered the full source worksheet.
+I’d ask how the team set the two goals and check staffing and demand before drawing conclusions about why those days fell short.
 
-Browser checks covered targets 0, 10, 11, 12, 13 and 25; all outcome counts and daily selections; 465 unique records across 47 pages; keyboard and touch controls; empty-state recovery; loading and failure fallback; and no-JavaScript content. At widths 320, 390, 768 and 1440, the expanded daily and record tables had no horizontal overflow at normal and 200% root text size. Chart axes use HTML labels at 16 and 32 pixels respectively. The existing walkthrough, navigation, SQL-copy controls and downloads passed their regression checks.
+## How I checked the results
 
-The native workbook has a fixed canvas and scrollable records. Full native keyboard-only, screen-reader, mobile and 200% text operation were not certified. The PNG is a static preview; native controls require the TWBX. The React explorer is a separate implementation using the same data.
+### Excel
 
-A September 11, 2026 check compared the entries with the workbook’s saved results. Adding them independently reproduced the daily and product totals, including 465 activities, 324 units, and 402.5 points.
+The September 11, 2026 check compared sales by date and by product with the saved totals. Both calculations gave the same 324 units and 402.5 points across 465 activities. All 95 Follow-up entries had a Yes flag. I also spot-checked the notes. The corrections to those notes in September left the figures and formulas unchanged.
 
-- Four product totals reconcile to the 324 completed-unit dashboard total.
-- Product-level points reconcile to the 402.5 dashboard total.
-- Fourteen Met days plus 17 Below days account for all 31 days.
-- Ninety-five Follow-up outcomes reconcile to 95 Yes follow-up flags.
-- Sample notes agree with their row's outcome and follow-up flag. Notes were corrected during the September 2026 portfolio review without changing numeric records or formulas.
+The December 2026 Excel tests covered changes to the records and settings.
 
-## Design trade-off
+- With the same daily entries, the tracker counted 295 units for February 2026, 304 for February 2024, 316 for April 2026 and 324 for July 2026. Both lines on the daily chart ended on the last day of each month.
+- Changing D10 on Day 01 from **Completed** to **No sale** while leaving one unit in the row triggered a warning. July still had 465 activities, with 323 completed units and 401 points.
+- Clearing the daily target, a product goal or a point value left the affected results unavailable. The tracker kept the figures that didn’t depend on the missing value.
 
-Separate tabs put one day’s entries beside its totals and goal status. That makes one day easy to check, but it adds maintenance. If I change a daily formula or layout, I have to update the affected tabs and recheck the monthly totals.
+### Tableau
 
-## Fictional public version
+The October 6, 2026 checks covered all 10 fields in each of the 465 records, the source worksheet, the Tableau preview and the download. In Tableau, changing the daily target left the monthly totals intact. After a day selection narrowed the results to zero, pressing Escape brought back all 22 records that matched the filters.
 
-The public workbook contains no:
+The Tableau workbook has a fixed layout and a scrollable list of records. I haven’t verified every Tableau control on phones, with a screen reader, by keyboard alone or at 200% text size.
 
-- real customer, account, or employee identifiers;
-- employer-specific names, products, pricing, offers, or internal terminology;
-- actual revenue, compensation, quotas, goals, or performance results; or
-- confidential processes, scripts, systems, or operational instructions.
+### Browser
 
-All published names, goals, records and chart values are fictional.
+Browser tests covered daily targets of 0, 10, 11, 12, 13 and 25 units, every day and outcome count, and all 465 records across 47 pages. I also checked keyboard and touch controls, selections with no matches, failed loads and the page with JavaScript off.
 
-## Tools used
+At widths of 320, 390, 768 and 1440 pixels, the expanded daily and record tables fit without horizontal scrolling at both normal and 200% text size.
 
-- Cross-sheet Excel formulas
-- Excel tables and filters
-- Data validation
-- Conditional formatting
-- Excel charts
-- Editable settings and assumptions
-- Goal tracking
-- Dashboard reporting
-- Process documentation
+## Running the browser version locally
+
+Serve the site over HTTP so the explorer can load its JSON data. It uses `createRoot` and `createElement` with local copies of React and ReactDOM 18.3.1 and their MIT license. There’s no build step. The Excel walkthrough uses plain JavaScript. The results table and downloads also work with JavaScript off.
+
+## What I left out of the public files
+
+All product names, goals, sales records and chart values in this example are fictional. I left out customer, account and employee identifiers, employer pricing and offers, compensation details, actual performance figures and internal procedures.

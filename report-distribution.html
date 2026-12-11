@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Workplace Report Distribution | Jonathan Capalbo</title>
-    <meta name="description" content="How I used Power Automate to deliver daily sales and adherence reports at Comcast/Xfinity, with a fictional example you can try." />
+    <title>Daily reports with Power Automate | Jonathan Capalbo</title>
+    <meta name="description" content="At Comcast, I used Power Automate to send my team daily sales and schedule adherence reports. Preview a fictional example for Teams or email." />
     <meta name="theme-color" content="#0b1f33" />
-    <meta property="og:title" content="Workplace Report Distribution | Jonathan Capalbo" />
-    <meta property="og:description" content="How I delivered daily sales and adherence reports to my team at Comcast/Xfinity. Try the routing rules on a fictional report." />
+    <meta property="og:title" content="Daily reports with Power Automate | Jonathan Capalbo" />
+    <meta property="og:description" content="How I filtered daily reports for my team at Comcast. Choose a fictional team and date to preview the message in Teams or email." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://jonathancapalbo.me/report-distribution.html" />
     <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/report-distribution.png" />
@@ -17,8 +17,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/report-distribution.png" />
     <meta name="twitter:image:alt" content="Fictional Teams preview showing 18 completed activities for Team Cedar on September 1, 2026." />
-    <meta name="twitter:title" content="Workplace Report Distribution | Jonathan Capalbo" />
-    <meta name="twitter:description" content="How I delivered daily sales and adherence reports to my team at Comcast/Xfinity. Try the routing rules on a fictional report." />
+    <meta name="twitter:title" content="Daily reports with Power Automate | Jonathan Capalbo" />
+    <meta name="twitter:description" content="How I filtered daily reports for my team at Comcast. Choose a fictional team and date to preview the message in Teams or email." />
     <link rel="canonical" href="https://jonathancapalbo.me/report-distribution.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/style.css?v=70" />
@@ -45,17 +45,17 @@
       </div>
       <div class="report-intro">
         <h1>Routing daily reports with Power Automate</h1>
-        <p class="case-lede">At Comcast, my team of 10 pulled our numbers from the same sales and schedule adherence reports every day. I built Power Automate flows that filtered the reports and sent our figures by email or Microsoft Teams. Reports arrived more consistently, and teammates spent less time looking for their numbers.</p>
+        <p class="case-lede">At Comcast, my team of 10 had to find our numbers in the daily sales and schedule adherence reports. I built Power Automate flows to filter the reports and send our results by email or Microsoft Teams. The reports arrived more consistently, and we spent less time looking for our numbers.</p>
       </div>
     </header>
     <main id="case-content">
       <section class="section" id="example" data-read-label="Routing example" aria-labelledby="example-title">
         <div class="section-heading report-example-intro">
           <h2 id="example-title">Route a sample report</h2>
-          <p id="route-static">This example shows Cedar’s September 1 report. The preview uses the 18 activities in the first row. Reload the page with JavaScript enabled to try another team or date.</p>
+          <p id="route-static">The first row shows Team Cedar’s 18 activities on September 1. The preview shows the message for that day. Enable JavaScript and reload the page to try another team or date.</p>
           <div id="route-instructions" hidden>
             <p>Choose a team and date, then switch between Teams and email to compare the messages.</p>
-            <p><strong>Check for a stale report.</strong> Select Cedar on August 31, then switch to Maple. Maple has no report that day. Cedar’s count of 12 should disappear from the preview.</p>
+            <p><strong>What if there’s no report?</strong> Choose Cedar on August 31, then switch to Maple. Maple has no report that day, so the preview clears Cedar’s count of 12.</p>
           </div>
         </div>
         <div class="routing-demo">
@@ -89,21 +89,20 @@
               <p id="route-body">Team Cedar completed 18 activities on September 1, 2026.</p>
             </div>
           </div>
-          <p class="report-evidence-note">The teams, records and messages in this example are fictional. Your selections only change the preview.</p>
+          <p class="report-evidence-note">The teams and records are fictional. This preview doesn’t send messages.</p>
         </div>
       </section>
       <section class="section report-notes" id="contribution" data-read-label="My contribution" aria-labelledby="work-title">
-        <h2 id="work-title">What I built and checked</h2>
+        <h2 id="work-title">How I checked the reports at Comcast</h2>
         <div>
-          <p>I set the filters for our team, scheduled the messages and checked the confirmation emails.</p>
-          <p>For reports sent through Teams, I checked the date and filters in the screenshot to make sure the team received the right figures.</p>
+          <p>Once I’d set the team filters and scheduled delivery, I checked the confirmation emails. For reports that went to Teams, I also checked the date and filters in the screenshot to make sure we got the right figures.</p>
         </div>
       </section>
       <section class="section report-notes" id="related-work" data-read-label="Related work" aria-labelledby="skills-title">
         <h2 id="skills-title">Related workbook</h2>
         <div>
           <a class="case-inline-link" href="sales-activity-tracker.html">Activity Reporting: Excel and Tableau</a>
-          <p>Another reporting problem came up in my Excel tracker at Comcast. Some days were missing from the monthly totals. The case study explains the formula fix and includes a fictional workbook you can inspect.</p>
+          <p>My Excel tracker at Comcast missed entire days of sales. You can try the formula fix in a sample workbook with fictional data.</p>
         </div>
       </section>
       <section class="contact-section case-contact"><div class="contact-copy"><h2>Contact Jonathan</h2><p>I’m looking for permanent, full-time work. I’m based in New Jersey and open to remote roles in the U.S., hybrid work, and relocation.</p></div><div class="contact-actions"><a class="button contact-primary" href="mailto:jonathancapalbo1@gmail.com">Email Jonathan</a><div><a href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf">Business analysis / systems résumé (PDF)</a><a href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf">Reporting / operations résumé (PDF)</a><a href="index.html#experience">Professional experience</a></div></div></section>

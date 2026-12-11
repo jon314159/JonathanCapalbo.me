@@ -51,7 +51,6 @@
   }
 
   const incomingRole = new URLSearchParams(location.search).get('role');
-  let activeRole = roles.has(incomingRole) ? incomingRole : '';
   let lastPanel = '';
   const pendingViews = [];
 
@@ -70,7 +69,7 @@
   function updateRole() {
     const hash = location.hash.slice(1);
     const panel = source === 'home' && roles.has(hash) ? hash : '';
-    if (panel) activeRole = panel;
+    const activeRole = source === 'home' ? panel : (roles.has(incomingRole) ? incomingRole : '');
 
     for (const { link, action, title, target } of taggedLinks) {
       const roleSuffix = activeRole ? `/role/${activeRole}` : '';
@@ -78,9 +77,9 @@
       link.dataset.goatcounterTitle = activeRole
         ? `${title} (from ${source}, ${roles.get(activeRole)})`
         : `${title} (from ${source})`;
-      if (activeRole && action.startsWith('project/')) {
+      if (action.startsWith('project/')) {
         const destination = new URL(target);
-        destination.searchParams.set('role', activeRole);
+        if (activeRole) destination.searchParams.set('role', activeRole);
         link.href = destination.href;
       }
     }

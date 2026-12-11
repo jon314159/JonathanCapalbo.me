@@ -5,7 +5,9 @@ from html import unescape
 import json
 from pathlib import Path
 from shutil import copyfile
+from tempfile import TemporaryDirectory
 
+from pypdf import PdfReader
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import letter
@@ -46,11 +48,23 @@ def resume_canvas(*args, **kwargs):
     return Canvas(*args, **kwargs)
 
 
-def build(variant):
+def validate_resume(path, expected_links):
+    with path.open("rb") as pdf:
+        pages = PdfReader(pdf).pages
+        if len(pages) != 1:
+            raise ValueError(f"{path.name} must have one page, found {len(pages)}")
+        links = {
+            annotation.get_object()["/A"]["/URI"]
+            for annotation in pages[0].get("/Annots", [])
+            if annotation.get_object()["/Subtype"] == "/Link"
+        }
+    if links != expected_links:
+        raise ValueError(f"{path.name} has missing or unexpected links: {sorted(links ^ expected_links)}")
+
+
+def render(variant, output):
     selected = DATA["variants"][variant]
     experience_first = selected.get("layout") == "experience-first"
-    output = ROOT / selected["output"]
-    output.parent.mkdir(parents=True, exist_ok=True)
     contact = DATA["contact"]
     story = [Paragraph(DATA["name"], NAME), Paragraph(selected["headline"], HEADLINE)]
     story.append(Paragraph(f'{contact["location"]} | {contact["preference"]} | ' + link(contact["email"], "mailto:" + contact["email"]), CONTACT))
@@ -78,7 +92,10 @@ def build(variant):
         block.append(Spacer(1, 3))
         story.append(KeepTogether(block))
     story.extend(section("SELECTED PROJECTS"))
-    projects = selected.get("project_details", [DATA["projects"][key] for key in selected["project_order"]])
+    if "project_details" in selected:
+        projects = selected["project_details"]
+    else:
+        projects = [DATA["projects"][key] for key in selected["project_order"]]
     for item in projects:
         text = item["description"]
         if isinstance(text, dict):
@@ -102,14 +119,33 @@ def build(variant):
     vertical_margin = 30 if experience_first else 25
     document = SimpleDocTemplate(str(output), pagesize=letter, leftMargin=36, rightMargin=36, topMargin=vertical_margin, bottomMargin=vertical_margin, title=f'Jonathan Capalbo - {unescape(selected["headline"])}', author=DATA["name"], creator="ReportLab")
     document.build(story, onFirstPage=page_metadata, onLaterPages=page_metadata, canvasmaker=resume_canvas)
-    if selected.get("alias"):
-        copyfile(output, ROOT / selected["alias"])
-    print(f"Built {output}")
+    expected_links = {"mailto:" + contact["email"], portfolio_url, contact["linkedin"]}
+    expected_links.update(item["url"] for item in projects if item.get("url"))
+    validate_resume(output, expected_links)
+
+
+def build(variant="all"):
+    variants = DATA["variants"] if variant == "all" else [variant]
+    # Keep the last good downloads until every requested variant has passed validation.
+    with TemporaryDirectory(dir=ROOT) as staging:
+        pending = []
+        for key in variants:
+            selected = DATA["variants"][key]
+            pdf = Path(staging) / f"{key}.pdf"
+            render(key, pdf)
+            pending.append((pdf, ROOT / selected["output"]))
+            if selected.get("alias"):
+                alias = Path(staging) / f"{key}-alias.pdf"
+                copyfile(pdf, alias)
+                pending.append((alias, ROOT / selected["alias"]))
+        for source, destination in pending:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            source.replace(destination)
+            print(f"Built {destination}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--variant", choices=["all", *DATA["variants"]], default="all")
     args = parser.parse_args()
-    for key in DATA["variants"] if args.variant == "all" else [args.variant]:
-        build(key)
+    build(args.variant)

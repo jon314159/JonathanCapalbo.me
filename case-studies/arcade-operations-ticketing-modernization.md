@@ -10,7 +10,7 @@ In the scenario, a staff member might call in a machine failure, leave a paper n
 
 ## Recommended scope
 
-I proposed one internal ticket for all five types of issues at one location. The shift lead would use category and urgency to assign work. The ticket would record approvals, changes of status and the final verification, giving managers a consistent record for reporting. Staff would address an immediate hazard before entering a ticket.
+I proposed one shared ticket form, one ticket per issue. Staff at this location would use the same form for all five categories. The shift lead would use category and urgency to assign work. The ticket would record approvals, changes of status and the final verification, giving managers a consistent record for reporting. Staff would address an immediate hazard before entering a ticket.
 
 ## Planning coverage
 
@@ -27,7 +27,11 @@ The case study follows a machine repair that fails verification. The supporting 
 
 ## Proposed lifecycle
 
-Staff would open a ticket once it was safe to do so. The shift lead would confirm priority and assign a named owner. A refund would stay In Progress while a manager decides. If a repair had to wait, the owner would record the reason and review date. After a repair, the shift lead would verify it before closure or send it back to the owner if it failed.
+Staff would open a ticket once it was safe to do so. The shift lead would confirm priority and assign a named owner. If a repair had to wait, the owner would record the reason and review date. After a repair, the shift lead would verify it before closure or send it back to the owner if it failed.
+
+I proposed allowing staff to record a refund in parts. The ticket would stay In Progress while an authorized manager other than the requester decides. With approval for 10 units, a first entry of 6 would leave 4. Staff could record those 4, but another 6 would exceed the limit. If the manager declines, they would record why. Staff would notify the customer and log that contact before resolving the ticket as declined.
+
+The [refund criteria](https://jonathancapalbo.me/arcade-ticketing-evidence.html#ac-04) connect that decision to two planned tests. [UAT-05](https://jonathancapalbo.me/arcade-ticketing-evidence.html#uat-05) checks single and split refunds. [UAT-06](https://jonathancapalbo.me/arcade-ticketing-evidence.html#uat-06) checks rejected entries, decline reasons and customer notification. The tests use fictional amounts and involve no payment processing.
 
 ## ServiceNow positioning
 

@@ -21,7 +21,9 @@ July’s 324 completed units exceeded the combined monthly product goals of 310.
 
 Open the packaged workbook in Tableau or use the browser version to compare outcomes by product and see the underlying records. The daily charts show completed units, activity volume, the percentage of interactions completed, and units per completed interaction. Monthly totals and daily charts always include the full month.
 
-Product and outcome filters narrow the counts and records. Selecting a day or count narrows the record list further. In the browser, **Clear chart selection** keeps your product and outcome filters. **Reset all controls** restores the 465 records and the daily target of 11 units. In Tableau, press **Escape** to clear a chart selection. To restore the defaults, set Product and Outcome to All and the target to 11.
+Product and outcome filters narrow the counts and records. Selecting a day or count narrows the record list further. Changing a filter in the browser clears a conflicting count and keeps the selected day. **Clear chart selection** keeps your product and outcome filters. **Reset all controls** restores the 465 records and the daily target of 11 units.
+
+To share a browser result, open the records link below the counts and copy the page address. The link preserves the daily target, filters, day, selected count and current page of records. In Tableau, press **Escape** to clear a chart selection. To restore the defaults, set Product and Outcome to All and the target to 11.
 
 The browser view includes keyboard-accessible count and record tables. Open **Details** to read all 10 fields. The completion percentage uses all completed interactions divided by all interactions. Dates follow the workbook’s July reporting dates. A follow-up flag records an activity at the time of entry. The records have no later status to show whether the follow-up remains open.
 
@@ -33,7 +35,7 @@ The [downloadable Excel workbook](../downloads/Fictional_Sales_Activity_Tracker.
 
 1. **Dashboard:** four KPI cards and two charts comparing fictional results with goals.
 2. **Monthly Summary:** one row per day, with figures pulled from the daily worksheets.
-3. **Settings:** editable month, product labels, monthly product goals, daily goals, and point values.
+3. **Settings:** reporting month, product names, monthly product goals, daily goals and point values.
 4. **Day 01 through Day 31:** separate activity tables, daily totals, goal status, and product progress.
 5. **Read Me:** instructions and a clear privacy statement.
 
@@ -41,10 +43,10 @@ The [downloadable Excel workbook](../downloads/Fictional_Sales_Activity_Tracker.
 
 - A separate filterable activity table for each day of the month
 - Fictional interaction IDs, products, outcomes, units, points, follow-up flags, and notes
-- Drop-down validation for products, outcomes, and follow-up choices, plus whole-number validation from 0 through 10 for units
+- Drop-down choices for product, outcome and follow-up, plus checks for whole units and inconsistent entries
 - Daily summary cards for activities, completed units, points, goal, and status
 - Daily product totals and progress compared with a pro-rated daily target
-- A monthly summary that uses formulas to pull in totals from all 31 daily worksheets
+- A monthly summary that includes only the daily worksheets for the selected month
 - A line chart comparing daily completed units with the editable daily goal
 - A bar chart comparing fictional product totals with editable monthly goals
 - Conditional formatting for completed outcomes, follow-ups, and goal status
@@ -52,9 +54,13 @@ The [downloadable Excel workbook](../downloads/Fictional_Sales_Activity_Tracker.
 
 ## How settings affect the workbook
 
-The daily sheets read their goals and product names from Settings. Monthly Summary pulls in the daily totals, and the Dashboard reads the summary.
+Enter the first day of the month in **Settings B6**. B7 calculates the number of days. All 31 tabs stay in the file. The summary, dashboard and charts exclude dates outside that month. Changing the month reuses the entries on each tab, so save a separate copy before entering a new month’s records.
 
-Renaming a product updates its labels and drop-down choices. Earlier entries keep the text originally entered. Changing a product goal updates the dashboard comparison, while changing the daily goal updates each day’s status and the line chart. Target days feed the Monthly Summary comparison. Point values determine the points totals.
+Renaming a product in Settings updates the sample rows and drop-down choices. For entries you selected, typed or pasted yourself, select the new name again. Changing a product goal updates the dashboard comparison. Changing the daily goal updates each day’s status and the line chart.
+
+Use a different name for each product. Enter nonnegative numbers for goals and point values. Units, activities and day counts must be whole numbers. The target number of days must fit the selected month. If a required setting is missing or invalid, check the highlighted cells in Settings. The affected comparisons stay unavailable until you correct them. Enter a numeric zero when zero is intentional.
+
+Enter 1 to 10 whole units for **Completed** and 0 for other outcomes. Choose **Yes** only for **Follow-up**. Column I identifies fields to correct. A flagged row with an ID counts as an activity but earns no units or points. Paste values only into the input fields so the Points and Check formulas stay intact.
 
 ## Demonstration finding
 
@@ -67,9 +73,13 @@ July’s dashboard compares each product with its monthly goal and each day with
 
 At 11 units per day, the target for 31 days adds up to 341. The same 324 completed units reached 95.0% of that benchmark. You can change either target independently in Settings.
 
-Before proposing a process change, I’d ask how the two goals were set and compare activity counts with completed units on the 17 below-target days. Explaining why those days fell short would also require information about staffing and demand.
+I grouped the records by date and split the days at 11 completed units. The 17 days below target averaged 14.2 interactions per day. Of 242 interactions, 148 ended in a sale (61.2%), for 154 units. The 14 days that met the target averaged 15.9 interactions per day. Of 223 interactions, 134 ended in a sale (60.1%), for 170 units.
+
+The largest difference was in activity volume. The completion rates were similar. I’d check staffing and demand before drawing conclusions about why those days fell short.
 
 ## Validation checks
+
+In December 2026, tests in Excel reused the same daily entries across four months. Ordinary February included 295 units, leap February 304, April 316 and July 324. Both daily chart series matched the month length. Changing Day 01 D10 from Completed to No sale while keeping one unit in the row triggered a warning. July still had 465 activities, with 323 completed units and 401 points.
 
 The October 6, 2026 checks compared all 10 fields in each of the 465 records with the fictional source. The test opened the packaged workbook in Tableau and checked the preview and download against the final files. Monthly totals held steady when the target changed. When a day selection narrowed the filtered results to zero, Escape restored all 22 matching records. The checks also covered the full source worksheet.
 

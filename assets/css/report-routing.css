@@ -10,7 +10,6 @@
 @media (min-width: 821px) {
   .report-intro { padding-top: 24px; }
 }
-.report-intro .case-back { margin-bottom: 8px; }
 .report-intro h1 { max-width: 34ch; margin: 0; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.1; }
 .report-intro .case-lede { max-width: 68ch; margin: 16px 0 0; }
 .report-example-intro h2, .report-notes h2 { margin: 0; font-size: clamp(1.5rem, 2.1vw, 2rem); line-height: 1.2; }

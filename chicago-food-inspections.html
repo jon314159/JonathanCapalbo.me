@@ -7,17 +7,26 @@
   <meta name="description" content="I built four Tableau dashboards for an NJIT team project to compare Chicago food inspection outcomes by year, facility, inspection type and ZIP code." />
   <meta name="theme-color" content="#0b1f33" />
   <meta property="og:title" content="Chicago Food Inspections | Jonathan Capalbo" />
-  <meta property="og:description" content="Academic team analysis using real-world Chicago food inspection data, with documented denominators, findings and limitations." />
+  <meta property="og:description" content="I built four Tableau dashboards for an NJIT team project. See how failure rates changed for routine inspections of high-risk restaurants." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://jonathancapalbo.me/chicago-food-inspections.html" />
+  <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/chicago-food-inspections.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Routine inspections of high-risk restaurants in Chicago. The failure rate fell from 28.1% in 2023 to 23.5% in 2025." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chicago Food Inspections | Jonathan Capalbo" />
+  <meta name="twitter:description" content="Explore four Tableau dashboards and compare failure rates for routine visits to high-risk restaurants." />
+  <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/chicago-food-inspections.png" />
+  <meta name="twitter:image:alt" content="Routine inspections of high-risk restaurants in Chicago. The failure rate fell from 28.1% in 2023 to 23.5% in 2025." />
   <link rel="canonical" href="https://jonathancapalbo.me/chicago-food-inspections.html" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/css/style.css?v=68" />
-  <link rel="stylesheet" href="assets/css/chicago-inspections.css?v=2" />
-  <link rel="stylesheet" href="assets/css/case-study.css?v=3" />
-  <link rel="stylesheet" href="assets/css/case-opening.css?v=1" />
-  <script src="assets/js/case-study.js?v=1" defer></script>
-  <script src="/assets/js/analytics.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=70" />
+  <link rel="stylesheet" href="assets/css/chicago-inspections.css?v=3" />
+  <link rel="stylesheet" href="assets/css/case-study.css?v=5" />
+  <link rel="stylesheet" href="assets/css/case-opening.css?v=2" />
+  <script src="assets/js/case-study.js?v=3" defer></script>
+  <script src="/assets/js/analytics.js?v=3" defer></script>
 </head>
 <body class="case-study-page chicago-page">
   <a class="skip-link" href="#case-content">Skip to content</a>
@@ -83,7 +92,7 @@
         </ol>
         <p class="chicago-caption">The bars show the full seven-year series. Use Tableau Public or the downloadable workbook to filter it.</p>
       </div>
-      <div>
+      <div class="chicago-counts">
         <table class="chicago-table">
           <caption>Evaluated inspection counts and outcomes by year</caption>
           <thead><tr><th scope="col">Year</th><th scope="col">Evaluated</th><th scope="col">Failed</th><th scope="col">Failure rate</th></tr></thead>
@@ -98,6 +107,25 @@
           </tbody>
           <tfoot><tr><th scope="row">Total</th><td>103,614</td><td>23,843</td><td>23.0%</td></tr></tfoot>
         </table>
+      </div>
+    </section>
+    <section class="section chicago-comparison" id="routine-restaurants" data-read-label="High-risk restaurants" aria-labelledby="routine-title">
+      <div>
+        <p class="eyebrow">Portfolio follow-up</p>
+        <h2 id="routine-title">Did the rate also fall for routine visits to high-risk restaurants?</h2>
+        <p>Yes. The failure rate fell by <strong>4.6 percentage points</strong>. Inspectors recorded 47 fewer failures in 2025 even though they evaluated 703 more visits.</p>
+        <p>To repeat this comparison in the workbook, select Routine canvass, Restaurant and High risk. Compare 2023 with 2025 in the annual trends. Both rates count only visits with a Pass, Pass w/ Conditions or Fail result.</p>
+      </div>
+      <div class="chicago-counts">
+        <table class="chicago-table">
+          <caption>Routine inspections of high-risk restaurants</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Evaluated</th><th scope="col">Failed</th><th scope="col">Failure rate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2023</th><td>4,607</td><td>1,293</td><td>28.1%</td></tr>
+            <tr><th scope="row">2025</th><td>5,310</td><td>1,246</td><td>23.5%</td></tr>
+          </tbody>
+        </table>
+        <p>The filters hold the type of visit and risk level constant. The restaurants in each year can still differ, and a restaurant can appear more than once.</p>
       </div>
     </section>
     <section class="section chicago-previews" id="dashboards" data-read-label="Dashboard previews" aria-labelledby="preview-title">
@@ -130,15 +158,17 @@
         <p>Complaint inspections had a 37.4% failure rate, compared with 24.5% for routine canvass inspections and 11.6% for re-inspections.</p>
         <p>A reported concern triggers a complaint inspection. That difference in how visits begin makes the rates hard to compare directly.</p>
       </div>
-      <table class="chicago-table">
-        <caption>Selected inspection contexts, full 2019-2025 period</caption>
-        <thead><tr><th scope="col">Context</th><th scope="col">Evaluated</th><th scope="col">Failed</th><th scope="col">Failure rate</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Complaint</th><td>10,817</td><td>4,048</td><td>37.4%</td></tr>
-          <tr><th scope="row">Routine canvass</th><td>51,642</td><td>12,659</td><td>24.5%</td></tr>
-          <tr><th scope="row">Re-inspection</th><td>24,188</td><td>2,797</td><td>11.6%</td></tr>
-        </tbody>
-      </table>
+      <div class="chicago-counts">
+        <table class="chicago-table">
+          <caption>Selected inspection contexts, full 2019-2025 period</caption>
+          <thead><tr><th scope="col">Context</th><th scope="col">Evaluated</th><th scope="col">Failed</th><th scope="col">Failure rate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Complaint</th><td>10,817</td><td>4,048</td><td>37.4%</td></tr>
+            <tr><th scope="row">Routine canvass</th><td>51,642</td><td>12,659</td><td>24.5%</td></tr>
+            <tr><th scope="row">Re-inspection</th><td>24,188</td><td>2,797</td><td>11.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
     <section class="section case-methods" id="dashboard-guide" data-read-label="Using the dashboards" aria-labelledby="dashboard-title">
       <p class="eyebrow">Explore the dashboards</p>
@@ -173,7 +203,8 @@
         <li>Only two evaluated inspections had an unspecified risk level. Both passed. They count in the overall totals but do not appear in the risk chart. Risk level is the city’s classification of the facility.</li>
         <li>One failure can move the rate considerably in a small group. Check the visit counts and the scale when comparing views. Filtering can change the time axes and map color range, and the establishment-count panels have separate scales.</li>
       </ul>
-      <p>To investigate the drop further, I’d compare routine inspections within the same facility type and risk level, then look at which establishments received repeat visits.</p>
+      <p><strong>Address formatting changed the comparison.</strong> For routine visits to high-risk restaurants, I excluded blank addresses and missing or zero licenses. Just 913 license and address pairs matched across both years as recorded. After I removed trailing spaces from the addresses, 3,390 pairs matched.</p>
+      <p>Among visits to those 3,390 pairs, the failure rate fell from 25.8% in 2023 (885 of 3,429 visits) to 21.2% in 2025 (763 of 3,591). A restaurant can have several visits, and its license or address can change. These rates can’t tell us how many individual restaurants improved.</p>
     </section>
     <section class="section chicago-methods" id="downloads" data-read-label="Downloads" aria-labelledby="team-title">
       <p class="eyebrow">Downloads</p>

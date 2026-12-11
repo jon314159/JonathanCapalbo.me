@@ -23,6 +23,9 @@
 .activity-explorer th, .activity-explorer td { border-bottom: 1px solid #b8bfc5; padding: .65rem .6rem; text-align: left; vertical-align: top; }
 .activity-explorer thead th { border-bottom: 2px solid #0b1f33; }
 .activity-outcome-table td button { width: 100%; }
+.activity-selection { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; margin-top: 1rem; }
+.activity-selection a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 650; color: var(--blue-dark); text-underline-offset: .2em; }
+.activity-records :is(h3, caption):focus { outline: 3px solid var(--blue-dark); outline-offset: 4px; }
 .activity-chart { margin: 2.5rem 0; }
 .activity-chart figcaption strong, .activity-chart figcaption span { display: block; }
 .activity-chart figcaption span, .activity-chart-note { font-size: .95rem; margin: .4rem 0; }

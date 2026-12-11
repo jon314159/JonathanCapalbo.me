@@ -40,6 +40,12 @@
       sections.forEach((section, index) => {
         if (section.getBoundingClientRect().top <= offset + 24) active = index;
       });
+      // A short final section can be visible without ever reaching the sticky menu.
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+        const target = links.findIndex(link => link.hash === location.hash);
+        const bounds = sections[target]?.getBoundingClientRect();
+        active = bounds && bounds.bottom > offset && bounds.top < innerHeight ? target : sections.length - 1;
+      }
       links.forEach((link, index) => {
         if (index === active) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
@@ -57,6 +63,7 @@
     }
     addEventListener('scroll', scheduleUpdate, { passive: true });
     addEventListener('resize', scheduleUpdate);
+    addEventListener('hashchange', scheduleUpdate);
     if ('ResizeObserver' in window) new ResizeObserver(scheduleUpdate).observe(main);
     links.forEach((link, index) => link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -78,6 +85,20 @@
       if (event.key !== 'Escape') return;
       contents.open = false;
       summary.focus();
+    });
+    contents.addEventListener('focusout', event => {
+      const next = event.relatedTarget;
+      if (!contents.open || !next || contents.contains(next)) return;
+      contents.open = false;
+      requestAnimationFrame(() => {
+        if (document.activeElement !== next) return;
+        const bounds = next.getBoundingClientRect();
+        const bar = summary.getBoundingClientRect();
+        if (bounds.bottom > innerHeight || bounds.top < 0 ||
+            (bounds.top < bar.bottom && bounds.bottom > bar.top)) {
+          next.scrollIntoView({block:'start', behavior:'instant'});
+        }
+      });
     });
     updatePosition();
   }

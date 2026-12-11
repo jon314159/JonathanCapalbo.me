@@ -6,8 +6,32 @@ baseurl: ""
 markdown: kramdown
 permalink: pretty
 
+defaults:
+  - scope:
+      path: "case-studies"
+    values:
+      layout: default
+  - scope:
+      path: "case-studies/arcade-operations-ticketing-modernization.md"
+    values:
+      case_study: "/arcade-ticketing-modernization.html"
+  - scope:
+      path: "case-studies/sales-activity-tracker.md"
+    values:
+      case_study: "/sales-activity-tracker.html"
+  - scope:
+      path: "case-studies/servicenow-njit-registrar.md"
+    values:
+      case_study: "/servicenow-njit-registrar.html"
+
 exclude:
   - README.md
   - .agents
   - AGENTS.md
   - docs/third-party
+  - _site
+  - tests
+  - tools
+  - node_modules
+  - package.json
+  - package-lock.json

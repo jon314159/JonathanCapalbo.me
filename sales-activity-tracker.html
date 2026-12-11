@@ -21,15 +21,15 @@
     <meta name="twitter:image:alt" content="Fictional Excel dashboard with KPI cards and goal-comparison charts" />
     <link rel="canonical" href="https://jonathancapalbo.me/sales-activity-tracker.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/css/style.css?v=68" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=4" />
-    <link rel="stylesheet" href="assets/css/activity-explorer.css?v=2" />
-    <link rel="stylesheet" href="assets/css/case-opening.css?v=1" />
+    <link rel="stylesheet" href="assets/css/style.css?v=70" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=5" />
+    <link rel="stylesheet" href="assets/css/activity-explorer.css?v=3" />
+    <link rel="stylesheet" href="assets/css/case-opening.css?v=2" />
     <script src="assets/vendor/react-18.3.1/react.production.min.js" defer></script>
     <script src="assets/vendor/react-18.3.1/react-dom.production.min.js" defer></script>
-    <script src="assets/js/activity-explorer.js?v=2" defer></script>
-    <script src="assets/js/case-study.js?v=2" defer></script>
-    <script src="/assets/js/analytics.js?v=2" defer></script>
+    <script src="assets/js/activity-explorer.js?v=4" defer></script>
+    <script src="assets/js/case-study.js?v=3" defer></script>
+    <script src="/assets/js/analytics.js?v=3" defer></script>
   </head>
   <body class="case-study-page sales-case-page">
     <a class="skip-link" href="#case-content">Skip to content</a>
@@ -148,19 +148,19 @@
             <article>
               <span>Set the goals</span>
               <h3>Settings</h3>
-              <p>Set product names, monthly goals, daily targets, target days, and point values here.</p>
+              <p>Enter the first day of the month in B6. B7 calculates how many days to include. You can also set product names, goals and point values.</p>
               <small>Blue cells mark editable values</small>
             </article>
             <article>
               <span>Enter activity</span>
               <h3>Day 01 to Day 31</h3>
-              <p>Enter each interaction on its day’s sheet. The sheet calculates totals by product and marks whether the day met its goal.</p>
+              <p>Log each interaction on its day’s sheet. Check column I for entries to correct. Only valid completed sales earn units and points.</p>
               <small>Room for 20 entries per day</small>
             </article>
             <article>
               <span>Add up the month</span>
               <h3>Monthly Summary</h3>
-              <p>Each of the 31 rows pulls figures from one daily worksheet. The 11 columns let you compare that day’s results with its goals.</p>
+              <p>Each row pulls figures from one daily worksheet. In a shorter month, the extra tabs stay in the workbook and the summary skips them.</p>
               <small>Daily entries update the summary</small>
             </article>
             <article>
@@ -211,9 +211,11 @@
         <div class="section-heading compact-heading">
           <p class="eyebrow">Portfolio extension · React</p>
           <h2>Explore July’s activity records</h2>
-          <p>Try changing the daily target from 11 units to 12. The monthly totals stay the same, but fewer days meet the higher target. Select a day or an outcome count to read the underlying entries.</p>
+          <p>Raising the daily target from 11 units to 12 reduces the number of days that met it from 14 to 12. The monthly total stays at 324 units.</p>
         </div>
-        <p id="activity-explorer-status" role="status">July’s results appear below. The filters load when JavaScript is available.</p>
+        <div id="activity-records-title">
+          <p id="activity-explorer-status" role="status">If the filters don’t appear, reload the page or use the July totals and CSV below.</p>
+        </div>
         <button id="activity-explorer-retry" type="button" hidden>Retry browser view</button>
         <div id="activity-explorer-root" hidden></div>
         <div id="activity-explorer-fallback">
@@ -240,8 +242,8 @@
             <caption class="visually-hidden">Workbook design decisions, their implementation, and their operational value</caption>
             <thead><tr><th scope="col">Decision</th><th scope="col">Workbook implementation</th><th scope="col">Why it matters</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Set goals in one place</th><td data-label="Implementation">The Settings sheet holds the product names, goals, target days, and point values.</td><td data-label="Why it matters">Change a goal once to update the relevant comparisons.</td></tr>
-              <tr><th scope="row">Use the same fields each day</th><td data-label="Implementation">Thirty-one matching tables use validation for product, outcome, follow-up, and units.</td><td data-label="Why it matters">Product names and outcomes match across all 31 sheets.</td></tr>
+              <tr><th scope="row">Check goals and point values</th><td data-label="Implementation">Settings highlights missing or invalid inputs. Enter a numeric zero if you intend to use zero.</td><td data-label="Why it matters">If you clear the daily goal, the dashboard warns you and the tracker stops judging days against that goal.</td></tr>
+              <tr><th scope="row">Check entries on each tab</th><td data-label="Implementation">Excel checks product, outcome, follow-up and units. Column I flags errors even in pasted records.</td><td data-label="Why it matters">A flagged row with an ID still counts as an activity. It earns no units or points until corrected.</td></tr>
               <tr><th scope="row">Keep a daily summary</th><td data-label="Implementation">Formulas pull the daily figures into Monthly Summary. The dashboard uses those totals.</td><td data-label="Why it matters">You can check one day’s totals without editing its entries.</td></tr>
               <tr><th scope="row">Flag days below goal</th><td data-label="Implementation">IF, IFERROR, SUMIF, and COUNTIF calculate totals and goal status. Conditional formatting highlights the results.</td><td data-label="Why it matters">Below-goal days and follow-up activity are easier to find.</td></tr>
               <tr><th scope="row">Explain how to use the file</th><td data-label="Implementation">The Read Me sheet explains the workflow and which cells to edit.</td><td data-label="Why it matters">Someone opening the file for the first time can find the input cells.</td></tr>
@@ -271,11 +273,13 @@
         </div>
       </section>
 
-      <section class="section case-intro" aria-labelledby="next-review-title">
-        <div><p class="eyebrow">Recommendation</p><h2 id="next-review-title">What I’d check before changing the process</h2></div>
+      <section class="section case-intro" id="daily-comparison" data-read-label="Daily comparison" aria-labelledby="next-review-title">
+        <div><p class="eyebrow">Fictional July results</p><h2 id="next-review-title">What was different on days below target?</h2></div>
         <div class="case-intro-copy">
-          <p>I’d first ask how the team chose the daily target of 11 and the monthly goal of 310. Then I’d compare activity counts and completed units on the 17 days that fell short.</p>
-          <p>The workbook can show which days to investigate. To explain why they fell short, I’d also need to know about staffing and demand on those days.</p>
+          <p><strong>There were fewer interactions per day, with similar completion rates.</strong> I grouped the records by date and compared each day’s completed units with the target of 11.</p>
+          <p>On the <strong>17 days below target</strong>, activity averaged 14.2 interactions a day. Of 242 interactions, 148 ended in a sale (61.2%), for 154 units.</p>
+          <p>On the <strong>14 days that met the target</strong>, activity averaged 15.9 interactions a day. Of 223 interactions, 134 ended in a sale (60.1%), for 170 units.</p>
+          <p>I’d ask how the team set the two goals, then compare staffing and customer demand on those dates. The sales log alone can’t explain the difference.</p>
         </div>
       </section>
 

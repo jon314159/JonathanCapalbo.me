@@ -18,7 +18,7 @@
 }
 
 .case-position { margin-left: 16px; color: var(--muted); font-weight: 400; }
-.case-contents nav { flex-wrap: wrap; justify-content: flex-start; gap: 6px; padding: 0 12px 12px; }
+.case-contents nav { flex-wrap: wrap; justify-content: flex-start; gap: 6px; padding: 0 12px 12px; max-height: 50dvh; overflow-y: auto; }
 .case-contents nav a { text-align: left; }
 .case-reading-progress { position: absolute; inset: auto 0 0; height: 3px; background: var(--line); }
 .case-reading-progress span { display: block; height: 100%; background: var(--blue-dark); transform: scaleX(0); transform-origin: left; }
@@ -88,7 +88,7 @@
 }
 @media (max-width: 680px) {
   .case-position { display: block; margin-left: 0; font-size: .8rem; }
-  .case-contents nav { display: grid; grid-template-columns: 1fr; max-height: 50dvh; overflow-y: auto; }
+  .case-contents nav { display: grid; grid-template-columns: 1fr; }
   .case-contents summary { padding: 10px 12px; }
   .walkthrough-transport button { flex: 1 1 130px; }
 }

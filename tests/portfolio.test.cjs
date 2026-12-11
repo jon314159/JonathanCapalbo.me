@@ -1,0 +1,437 @@
+const { after, before, test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const root = path.resolve(__dirname, '..');
+const origin = 'https://jonathancapalbo.me';
+const activity = 'sales-activity-tracker.html';
+const routing = 'report-distribution.html';
+const dataset = 'assets/data/fictional-activities.json';
+let browser;
+
+before(async () => {
+  browser = await chromium.launch({channel: process.env.BROWSER_CHANNEL || undefined});
+});
+after(async () => browser?.close());
+
+// Exercise the real production URLs against local files only, including analytics tests.
+async function visit(t, file, {width = 1366, height = 840, intercept, javaScriptEnabled = true} = {}) {
+  const context = await browser.newContext({
+    viewport: {width, height}, reducedMotion: 'reduce', serviceWorkers: 'block', javaScriptEnabled,
+  });
+  t.after(() => context.close());
+  await context.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    const name = decodeURIComponent(url.pathname.slice(1)) || 'index.html';
+    const local = path.resolve(root, name);
+    if (!local.startsWith(root + path.sep) || !fs.existsSync(local)) return route.fulfill({status:404});
+    if (intercept && await intercept(route, name)) return;
+    return route.fulfill({path:local});
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(15000);
+  await page.goto(origin + '/' + file);
+  return page;
+}
+
+test('local links, images, scripts and fragments resolve', async t => {
+  const pages = fs.readdirSync(root).filter(name => name.endsWith('.html'));
+  const ids = new Map();
+  const links = [];
+  const page = await visit(t, '', {javaScriptEnabled:false});
+  for (const file of pages) {
+    await page.goto(origin + '/' + file);
+    const found = await page.locator('[id]').evaluateAll(nodes => nodes.map(n => n.id));
+    ids.set(file, new Set(found));
+    assert.equal(found.length, ids.get(file).size, 'Duplicate ID in ' + file);
+    const urls = await page.locator('a[href], link[href], img[src], script[src]').evaluateAll(
+      nodes => nodes.map(n => n.href || n.src)
+    );
+    for (const url of urls) links.push([file, new URL(url)]);
+  }
+  for (const [file, url] of links) {
+    if (url.hostname === 'github.com' && url.pathname.startsWith('/jon314159/JonathanCapalbo.me/blob/main/')) {
+      const target = decodeURIComponent(url.pathname.split('/blob/main/')[1]);
+      assert.ok(fs.statSync(path.join(root, target), {throwIfNoEntry:false})?.isFile(), file + ' links to ' + url);
+    }
+    if (url.origin !== origin) continue;
+    const target = decodeURIComponent(url.pathname.slice(1)) || 'index.html';
+    const message = file + ' links to ' + url;
+    assert.ok(fs.statSync(path.join(root, target), {throwIfNoEntry:false})?.isFile(), message);
+    if (url.hash) assert.ok(ids.get(target)?.has(decodeURIComponent(url.hash.slice(1))), message);
+  }
+});
+
+test('each public page has a distinct, loadable sharing image and a canonical URL', async t => {
+  const page = await visit(t, '');
+  const images = new Set();
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  for (const file of fs.readdirSync(root).filter(name => name.endsWith('.html'))) {
+    const url = origin + '/' + (file === 'index.html' ? '' : file);
+    await page.goto(url);
+    const preview = await page.evaluate(async () => {
+      const value = name => document.querySelector(`meta[property="${name}"],meta[name="${name}"]`)?.content;
+      const image = new Image();
+      image.src = value('og:image');
+      await image.decode();
+      return {
+        canonical:document.querySelector('link[rel="canonical"]').href,
+        url:value('og:url'), src:value('og:image'), twitter:value('twitter:image'),
+        alt:value('og:image:alt'), twitterAlt:value('twitter:image:alt'),
+        declared:[Number(value('og:image:width')), Number(value('og:image:height'))],
+        actual:[image.naturalWidth, image.naturalHeight],
+      };
+    });
+    assert.ok(sitemap.includes('<loc>' + url + '</loc>'), file);
+    assert.equal(preview.canonical, url);
+    assert.equal(preview.url, url);
+    assert.equal(new URL(preview.src).origin, origin);
+    assert.equal(preview.src, preview.twitter);
+    assert.ok(preview.alt && preview.twitterAlt, file);
+    assert.deepEqual(preview.declared, preview.actual, file);
+    assert.ok(!images.has(preview.src), file + ' has a duplicate preview');
+    images.add(preview.src);
+  }
+});
+
+test('tabbing out of the contents menu reveals the next focused link', async t => {
+  const page = await visit(t, activity, {width:390, height:730});
+  const menu = page.locator('.case-contents');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  assert.equal(await menu.evaluate(el => el.open), true);
+  const count = await menu.locator('a').count();
+  for (let i = 0; i <= count; i++) await page.keyboard.press('Tab');
+  await page.waitForFunction(() => !document.querySelector('.case-contents').open);
+  const focused = page.locator(':focus');
+  assert.equal(await focused.getAttribute('href'), 'downloads/July_Formula_Demo.xlsx');
+  await page.waitForFunction(() => {
+    const r = document.activeElement.getBoundingClientRect();
+    return r.top >= document.querySelector('.case-contents').getBoundingClientRect().bottom &&
+      r.bottom <= innerHeight;
+  });
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Escape');
+  assert.equal(await menu.evaluate(el => el.open), false);
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await menu.evaluate(el => el.open), false);
+});
+
+test('the last visible contents destination stays current at the end of a short page', async t => {
+  const page = await visit(t, routing, {width:1440, height:960});
+  await page.locator('.case-contents summary').click();
+  await page.locator('.case-contents a[href="#related-work"]').click();
+  assert.equal(await page.locator('.case-contents [aria-current]').getAttribute('href'), '#related-work');
+  assert.equal(await page.locator(':focus').innerText(), 'Related workbook');
+});
+
+test('role attribution ends when the panel closes and preserves the original fragment', async t => {
+  const page = await visit(t, '');
+  const link = page.locator('.gallery-links a[href*="#walkthrough"]');
+  const url = () => link.evaluate(el => new URL(el.href));
+  const original = (await url()).href;
+  await page.locator('.role-links a[href="#business-analyst"]').click();
+  await page.waitForFunction(() => document.querySelector('.gallery-links a').search.includes('business-analyst'));
+  assert.equal((await url()).hash, '#walkthrough');
+  await page.locator('#business-analyst .role-return').click();
+  await page.waitForFunction(() => !document.querySelector('.gallery-links a').search);
+  assert.equal((await url()).href, original);
+  assert.doesNotMatch(await link.getAttribute('data-goatcounter-click'), /\/role\//);
+  await page.goto(origin + '/' + activity + '?role=reporting-analyst#walkthrough');
+  const download = page.locator('a[href="downloads/July_Formula_Demo.xlsx"]').first();
+  assert.match(await download.getAttribute('data-goatcounter-click'), /\/role\/reporting-analyst$/);
+});
+
+test('count selection, conflicting filters, daily scope, pagination and reset', async t => {
+  const page = await visit(t, activity, {width:320, height:820});
+  const summary = page.getByTestId('month-summary');
+  const records = page.getByTestId('record-count');
+  const daily = page.getByTestId('target-summary');
+  await summary.waitFor();
+  assert.deepEqual(await summary.locator('strong').allTextContents().then(v => v.slice(0, 4)),
+    ['465', '282', '324', '402.5']);
+  for (const [target, met] of [[0,31], [10,19], [11,14], [12,12], [13,3], [25,0]]) {
+    await page.locator('#activity-target').selectOption(String(target));
+    assert.ok((await daily.innerText()).startsWith(met + ' Met'));
+  }
+  await page.getByRole('button', {name:/Inspect Core Completed/}).click();
+  await page.getByRole('link', {name:'View 73 records'}).click();
+  assert.match(await records.innerText(), /^73 matching/);
+  await page.getByText('Next records', {exact:true}).click();
+  assert.match(await page.locator(':focus').innerText(), /Records 11.*20 of 73/);
+  await page.locator('#activity-target').selectOption('12');
+  assert.match(await page.locator('.activity-record-table caption').innerText(), /Records 11.*20 of 73/);
+  await page.locator('#activity-product').selectOption('Plus Package');
+  assert.match(await records.innerText(), /^117 matching/);
+  await page.locator('#activity-product').selectOption('Core Package');
+  await page.getByRole('button', {name:/Inspect Core Completed/}).click();
+  await page.locator('#activity-day').selectOption('2026-07-01');
+  await page.locator('#activity-outcome').selectOption('Follow-up');
+  assert.equal(await page.locator('#activity-day').inputValue(), '2026-07-01');
+  assert.equal(await page.locator('.activity-outcome-table [aria-pressed=true]').count(), 0);
+  await page.locator('.activity-empty').waitFor();
+  await page.getByText('Clear chart selection', {exact:true}).click();
+  assert.match(await records.innerText(), /^22 matching/);
+  await page.getByText('Reset all controls', {exact:true}).click();
+  assert.match(await records.innerText(), /^465 matching/);
+  assert.equal(await page.locator('#activity-target').inputValue(), '11');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+});
+
+test('a shared record link restores the selected count, target, filters and result page', async t => {
+  const page = await visit(t, activity + '?role=reporting-analyst&ref=sample#browser-explorer');
+  const initialLength = await page.evaluate(() => history.length);
+  await page.locator('#activity-target').selectOption('0');
+  await page.locator('#activity-product').selectOption('Core Package');
+  await page.getByRole('button', {name:/Inspect Core Completed/}).click();
+  assert.equal(await page.evaluate(() => history.length), initialLength);
+  assert.equal(new URL(page.url()).hash, '#browser-explorer');
+  const view = page.getByRole('link', {name:'View 73 records'});
+  await view.click();
+  await page.getByRole('button', {name:'Next records'}).click();
+  const shared = await view.evaluate(link => link.href);
+  assert.equal(shared, page.url());
+  assert.equal(await page.evaluate(() => history.length), initialLength + 1);
+  const ids = page.locator('.activity-record-table tbody th');
+  const expected = await ids.allTextContents();
+  assert.equal(expected.length, 10);
+  await page.goBack();
+  await page.waitForFunction(() => document.querySelector('.activity-record-table caption')?.innerText.startsWith('Records 1–10 of 73'));
+  assert.equal(new URL(page.url()).hash, '#browser-explorer');
+  await page.goForward();
+  await page.waitForFunction(() => document.querySelector('.activity-record-table caption')?.innerText.startsWith('Records 11–20 of 73'));
+  assert.equal(page.url(), shared);
+  await page.reload();
+  await page.locator('#activity-records-title:focus').waitFor();
+  assert.equal(await page.locator('#activity-target').inputValue(), '0');
+  assert.equal(await page.locator('#activity-product').inputValue(), 'Core Package');
+  assert.equal(await page.locator('#activity-outcome').inputValue(), 'All outcomes');
+  assert.equal(await page.locator('.activity-outcome-table [aria-pressed=true]').innerText(), '73');
+  assert.match(await page.locator('.activity-record-table caption').innerText(), /Records 11.*20 of 73/);
+  assert.deepEqual(await ids.allTextContents(), expected);
+  await page.getByRole('button', {name:'Reset all controls'}).click();
+  assert.equal(page.url(), origin + '/' + activity + '?role=reporting-analyst&ref=sample#activity-records-title');
+  assert.match(await page.getByTestId('record-count').innerText(), /^465 matching/);
+});
+
+test('a shared empty selection recovers by keyboard without losing focus or filters', async t => {
+  const page = await visit(t, activity, {width:320, height:820});
+  await page.locator('#activity-product').selectOption('Core Package');
+  await page.locator('#activity-outcome').selectOption('Follow-up');
+  await page.locator('#activity-day').selectOption('2026-07-01');
+  await page.reload();
+  assert.equal(await page.locator('#activity-day').inputValue(), '2026-07-01');
+  await page.locator('.activity-empty').waitFor();
+  const clear = page.getByRole('button', {name:'Clear chart selection'});
+  await clear.focus();
+  await page.evaluate(() => {
+    document.querySelector('.activity-selection a').addEventListener('focus', event => {
+      window.focusedRecordLink = event.target.textContent;
+    }, {once:true});
+  });
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator(':focus').innerText(), 'View 22 records');
+  assert.equal(await page.evaluate(() => window.focusedRecordLink), 'View 22 records');
+  assert.ok(await clear.isDisabled());
+  assert.equal(await page.locator('#activity-outcome').inputValue(), 'Follow-up');
+  assert.equal(new URL(page.url()).searchParams.has('day'), false);
+  await page.keyboard.press('Enter');
+  await page.locator('#activity-records-title:focus').waitFor();
+  assert.match(await page.getByTestId('record-count').innerText(), /^22 matching/);
+});
+
+test('invalid explorer settings cannot hide rows or override a valid filter', async t => {
+  const query = '?role=business-analyst&product=Plus+Package&day=2026-07-32&target=26&page=20' +
+    '&outcome=bogus&countProduct=Core+Package&countOutcome=Completed';
+  const page = await visit(t, activity + query + '#browser-explorer');
+  assert.match(await page.locator('.activity-record-table caption').innerText(), /Records 1.*10 of 117/);
+  assert.equal(await page.locator('#activity-target').inputValue(), '11');
+  assert.equal(await page.locator('#activity-day').inputValue(), 'All days');
+  assert.equal(await page.locator('.activity-outcome-table [aria-pressed=true]').count(), 0);
+  assert.equal(page.url(), origin + '/' + activity + '?role=business-analyst&product=Plus+Package#browser-explorer');
+});
+
+test('mobile day selection and empty-state recovery keep the results in view', async t => {
+  const page = await visit(t, activity + '#activity-records-title', {width:320, height:820});
+  async function atResults() {
+    await page.locator('#activity-records-title:focus').waitFor();
+    const visible = await page.evaluate(() => {
+      const heading = document.activeElement.getBoundingClientRect();
+      return heading.top >= document.querySelector('.case-contents').getBoundingClientRect().bottom &&
+        heading.bottom < innerHeight;
+    });
+    assert.ok(visible);
+  }
+  await atResults();
+  await page.locator('#activity-product').selectOption('Core Package');
+  await page.locator('#activity-outcome').selectOption('Follow-up');
+  await page.locator('.activity-daily-values summary').click();
+  await page.getByRole('button', {name:'Inspect records for Jul 1', exact:true}).click();
+  await atResults();
+  await page.getByRole('button', {name:'Clear day and count'}).click();
+  await atResults();
+  assert.match(await page.getByTestId('record-count').innerText(), /^22 matching/);
+});
+
+test('workflow steps fit at 200% text and project navigation has full-size targets', async t => {
+  const page = await visit(t, 'arcade-ticketing-modernization.html', {width:390});
+  for (const link of await page.locator('.nav-shell a').all()) {
+    const box = await link.boundingBox();
+    assert.ok(box.width >= 44 && box.height >= 44);
+  }
+  await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  for (const width of [320, 768, 1366]) {
+    await page.setViewportSize({width, height:840});
+    for (const selector of ['.current-flow', '.proposed-flow']) {
+      const flow = page.locator(selector);
+      assert.ok(await flow.isVisible());
+      assert.ok(await flow.evaluate(list =>
+        list.children[1].offsetTop > list.children[0].offsetTop &&
+        [...list.querySelectorAll('li, strong, span')].every(el => el.scrollWidth <= el.clientWidth + 1)
+      ));
+    }
+  }
+});
+
+test('the project comparisons show the rates from the data checks', async t => {
+  const page = await visit(t, activity, {javaScriptEnabled:false});
+  const july = await page.locator('#daily-comparison').innerText();
+  assert.match(july, /14\.2 interactions.*242 interactions, 148.*61\.2%.*154 units/);
+  assert.match(july, /15\.9 interactions.*223 interactions, 134.*60\.1%.*170 units/);
+  await page.goto(origin + '/chicago-food-inspections.html');
+  const rows = await page.locator('#routine-restaurants tbody tr').allInnerTexts();
+  assert.deepEqual(rows.map(row => row.split(/\s+/)), [
+    ['2023','4,607','1,293','28.1%'], ['2025','5,310','1,246','23.5%'],
+  ]);
+  const notes = await page.locator('main').innerText();
+  assert.match(notes, /913 license and address pairs.*3,390 pairs/);
+  assert.match(notes, /25\.8% in 2023 \(885 of 3,429 visits\).*21\.2% in 2025 \(763 of 3,591\)/);
+});
+
+for (const damage of ['missing day', 'inconsistent outcome', 'non-string date', 'moved entry']) {
+  test('malformed data recovers on retry: ' + damage, async t => {
+    let broken = true;
+    const page = await visit(t, activity, {intercept:async (route, name) => {
+      if (!broken || name !== dataset) return false;
+      const data = JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
+      if (damage === 'missing day') {
+        for (const row of data.rows) if (row.Date === '2026-07-01') row.Date = '2026-07-02';
+      } else if (damage === 'non-string date') {
+        data.rows[0].Date = [data.rows[0].Date];
+      } else if (damage === 'moved entry') {
+        data.rows[0].Date = '2026-07-02';
+      } else {
+        const other = data.rows.find(row => row.Outcome === 'No sale');
+        other.Outcome = 'Completed';
+        data.rows[0].Outcome = 'No sale';
+      }
+      await route.fulfill({json:data});
+      return true;
+    }});
+    await page.locator('#activity-explorer-retry').waitFor();
+    assert.ok(await page.locator('#activity-explorer-fallback').isVisible());
+    broken = false;
+    await page.locator('#activity-explorer-retry').click();
+    await page.getByTestId('month-summary').waitFor();
+  });
+}
+
+test('a shared view shows recovery controls if the data request fails', async t => {
+  let broken = true;
+  const shared = activity + '?product=Core+Package&outcome=Completed&page=2#activity-records-title';
+  const page = await visit(t, shared, {width:320, height:620, intercept:async (route, name) => {
+    if (!broken || name !== dataset) return false;
+    await route.fulfill({status:500, body:'Unavailable'});
+    return true;
+  }});
+  const retry = page.locator('#activity-explorer-retry');
+  await retry.waitFor();
+  assert.equal(await page.locator(':focus').getAttribute('id'), 'activity-explorer-retry');
+  const box = await retry.boundingBox();
+  assert.ok(box.y >= 0 && box.y + box.height <= 620);
+  broken = false;
+  await page.keyboard.press('Enter');
+  await page.locator('#activity-records-title:focus').waitFor();
+  assert.equal(await page.locator('#activity-records-title').count(), 1);
+  assert.match(await page.locator('.activity-record-table caption').innerText(), /Records 11.*20 of 73/);
+});
+
+test('the July results and CSV remain available if the explorer script fails', async t => {
+  const page = await visit(t, activity + '#activity-records-title', {width:320, height:620, intercept:async (route, name) => {
+    if (!name.endsWith('activity-explorer.js')) return false;
+    await route.abort();
+    return true;
+  }});
+  assert.match(await page.locator('#activity-explorer-status').innerText(), /reload the page/);
+  const box = await page.locator('#activity-explorer-status').boundingBox();
+  assert.ok(box.y >= 0 && box.y + box.height <= 620);
+  assert.match(await page.locator('#activity-explorer-fallback').innerText(), /324 completed units/);
+  assert.ok(await page.locator('#browser-explorer a[download]').isVisible());
+});
+
+test('a missing library calls for reloading the page', async t => {
+  let broken = true;
+  const page = await visit(t, activity, {intercept:async (route, name) => {
+    if (!broken || !name.endsWith('/react-dom.production.min.js')) return false;
+    await route.abort();
+    return true;
+  }});
+  broken = false;
+  await page.getByRole('button', {name:'Reload page'}).click();
+  await page.getByTestId('month-summary').waitFor();
+});
+
+test('the report cannot retain a count from another team', async t => {
+  const page = await visit(t, routing);
+  await page.locator('#route-date').selectOption('2026-08-31');
+  assert.match(await page.locator('#route-body').innerText(), /Cedar completed 12/);
+  await page.locator('#route-team').selectOption('Maple');
+  assert.equal(await page.locator('#route-title').innerText(), 'No matching report');
+  assert.equal(await page.locator('#route-rows .matched').count(), 0);
+  assert.doesNotMatch(await page.locator('.route-result').innerText(), /Cedar|12/);
+});
+
+test('report previews follow the team, date and channel, including missing reports', async t => {
+  const page = await visit(t, routing, {width:390});
+  const reports = {Cedar:{'2026-08-31':12, '2026-09-01':18}, Maple:{'2026-09-01':15}};
+  for (const team of ['Cedar', 'Maple']) {
+    await page.locator('#route-team').selectOption(team);
+    for (const date of ['2026-08-31', '2026-09-01', '2026-09-02', '']) {
+      await page.locator('#route-date').selectOption(date);
+      for (const channel of ['Email', 'Microsoft Teams']) {
+        await page.locator('#route-channel').selectOption(channel);
+        const count = reports[team][date];
+        assert.equal(await page.locator('#route-rows .matched').count(), count ? 1 : 0);
+        assert.equal(await page.locator('#route-address').isVisible(), Boolean(count));
+        assert.equal(await page.locator('#route-subject').isVisible(), Boolean(count) && channel === 'Email');
+        const title = await page.locator('#route-title').innerText();
+        const body = await page.locator('#route-body').innerText();
+        if (count) {
+          assert.equal(title, channel + ' preview');
+          assert.ok(body.includes(team + ' completed ' + count + ' activities'));
+        } else {
+          assert.equal(title, date ? 'No matching report' : 'Choose a report date');
+          assert.doesNotMatch(body, /completed/);
+        }
+      }
+    }
+  }
+});
+
+test('the static report still makes sense if its script fails', async t => {
+  const page = await visit(t, routing, {intercept:async (route, name) => {
+    if (!name.endsWith('report-routing.js')) return false;
+    await route.abort();
+    return true;
+  }});
+  assert.equal(await page.locator('#route-controls').isVisible(), false);
+  assert.match(await page.locator('.report-example-intro').innerText(), /Cedar/);
+  assert.doesNotMatch(await page.locator('.report-example-intro').innerText(), /Choose a team/);
+});

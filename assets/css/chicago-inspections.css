@@ -27,7 +27,24 @@
 .chicago-table caption { text-align: left; margin-bottom: 1rem; font-weight: 700; color: var(--ink); }
 .chicago-table th, .chicago-table td { padding: .8rem .35rem; border-bottom: 1px solid var(--line); text-align: right; overflow-wrap: anywhere; }
 .chicago-table th:first-child { text-align: left; }
+.chicago-table td { white-space: nowrap; }
 .chicago-table thead, .chicago-table tfoot { background: var(--paper-bright); }
+.chicago-table + p { margin-top: 1rem; }
+.chicago-counts, .chicago-trend { container-type: inline-size; }
+@container (max-width: 21rem) {
+  .chicago-table, .chicago-table :is(caption, tbody, tfoot, tr, th) { display: block; }
+  .chicago-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .chicago-table tr { padding-block: .5rem; border-bottom: 1px solid var(--line); }
+  .chicago-table th, .chicago-table td { border: 0; padding: .12rem 0; }
+  .chicago-table td { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .5rem; }
+  .chicago-table td:nth-child(2)::before { content: "Evaluated" / ""; }
+  .chicago-table td:nth-child(3)::before { content: "Failed" / ""; }
+  .chicago-table td:nth-child(4)::before { content: "Failure rate" / ""; }
+}
+@container (max-width: 13rem) {
+  .chicago-bars li { grid-template-columns: 1fr 1fr; }
+  .chicago-bar-track { grid-column: 1 / -1; grid-row: 2; }
+}
 .chicago-notes { margin: 1.5rem 0; }
 .chicago-notes > div { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
 .chicago-notes dt { font-weight: 750; }
@@ -49,7 +66,6 @@
 @media (max-width: 26rem) {
   .chicago-table { font-size: .8rem; }
   .chicago-bars li { gap: .35rem; }
-  .chicago-page .brand-copy small { max-width: 12rem; }
 }
 
 @media (forced-colors: active) {

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Portfolio sharing previews</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 600 32px/1.25 system-ui, sans-serif; color: #0b1f33; }
+    article {
+      width: 1200px;
+      height: 630px;
+      display: grid;
+      grid-template-columns: 646px 1fr;
+      background: #f4f3ef;
+      font-variant-numeric: tabular-nums;
+    }
+    header { padding: 55px 58px; background: #0a1c2d; color: white; display: grid; grid-template-rows: auto 1fr auto; }
+    header::before { content: "Jonathan Capalbo"; font-size: 31px; letter-spacing: -.03em; }
+    h1 { margin: 0; align-self: center; font-size: 78px; line-height: 1.01; letter-spacing: -.057em; font-weight: 750; }
+    h1 span { color: #b7ccff; }
+    p { margin: 0; }
+    header p { font-size: 28px; color: #c9d5e1; }
+    section { padding: 56px; align-self: center; }
+    h2 { margin: 0 0 28px; font-size: 34px; line-height: 1.16; letter-spacing: -.035em; }
+    dl { margin: 0; }
+    dt { border-top: 2px solid #a8b3bd; padding-top: 20px; color: #455a6c; font-size: 26px; }
+    dd { margin: 3px 0 24px; line-height: 1.15; font-size: 38px; letter-spacing: -.035em; }
+    dd:last-child { margin-bottom: 0; }
+    strong, dd:last-child { color: #2147be; }
+    .count { font-size: 98px; line-height: 1; font-weight: 750; }
+    .bar { display: block; margin: 12px 0 0; height: 28px; background: #2147be; }
+    .rate { display: flex; justify-content: space-between; align-items: baseline; }
+    .rate strong { font-size: 50px; }
+    .rate + .bar { margin-bottom: 32px; }
+    .result { font-size: 52px; font-weight: 750; letter-spacing: -.035em; }
+  </style>
+</head>
+<body>
+  <article id="chicago-food-inspections">
+    <header><h1>Chicago<br><span>food<br>inspections</span></h1><p>NJIT team project · Tableau</p></header>
+    <section>
+      <h2>Failure rate for routine visits to high-risk restaurants</h2>
+      <p class="rate">2023 <strong>28.1%</strong></p><span class="bar" style="width:93.67%"></span>
+      <p class="rate">2025 <strong>23.5%</strong></p><span class="bar" style="width:78.33%"></span>
+    </section>
+  </article>
+  <article id="report-distribution">
+    <header><h1>Routing<br><span>daily reports</span></h1><p>Comcast · Power Automate</p></header>
+    <section>
+      <h2>Fictional Teams preview</h2>
+      <dl><dt>Recipient</dt><dd>Team Cedar</dd><dt>Report date</dt><dd>September 1, 2026</dd><dt>Completed activities</dt><dd class="count">18</dd></dl>
+    </section>
+  </article>
+  <article id="job-search-operations">
+    <header><h1>Tracking<br><span>job<br>applications</span></h1><p>Independent project · Python</p></header>
+    <section>
+      <h2>Fictional opening DEMO-42</h2>
+      <dl><dt>Submission attempt</dt><dd>Portal timed out</dd><dt>Confirmation</dt><dd>No receipt</dd><dt>Next step</dt><dd>Check before retrying</dd></dl>
+    </section>
+  </article>
+  <article id="arcade-ticketing-modernization">
+    <header><h1>Arcade<br><span>repair<br>tickets</span></h1><p>Fictional process design</p></header>
+    <section>
+      <h2>A repair fails verification</h2>
+      <dl><dt>Technician’s update</dt><dd>Resolved</dd><dt>Shift lead’s check</dt><dd>Button still fails</dd><dt>Same technician</dt><dd>Back in progress</dd></dl>
+    </section>
+  </article>
+  <article id="arcade-ticketing-evidence">
+    <header><h1>Arcade<br><span>requirements<br>and tests</span></h1><p>Fictional acceptance test plan</p></header>
+    <section>
+      <h2>Split refund test</h2>
+      <dl><dt>Approved total</dt><dd>10 units</dd><dt>Expected to pass</dt><dd>6 + 4 = 10</dd><dt>Expected to fail</dt><dd>6 + 6 = 12</dd></dl>
+    </section>
+  </article>
+  <article id="arcade-status-update">
+    <header><h1>Arcade<br><span>project<br>update</span></h1><p>Fictional stakeholder briefing</p></header>
+    <section>
+      <h2>Decision needed</h2>
+      <p class="result">Which time zone sets the midnight cutoff for daily reports?</p>
+    </section>
+  </article>
+  <article id="sql-movie-rental">
+    <header><h1>Movie<br><span>rental<br>database</span></h1><p>Course project · Oracle SQL</p></header>
+    <section>
+      <h2>Which copy is still out?</h2>
+      <dl><dt>Sample copy ID</dt><dd class="count">94</dd><dt>Checked out</dt><dd>October 12, 2010</dd><dt>Return date</dt><dd>NULL</dd></dl>
+    </section>
+  </article>
+</body>
+</html>

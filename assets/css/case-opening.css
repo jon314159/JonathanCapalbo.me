@@ -36,7 +36,7 @@
 }
 
 .case-header .nav-shell nav a {
-  min-width: 0;
+  min-width: 44px;
   min-height: 44px;
   margin: 0;
   padding: 6px 0;

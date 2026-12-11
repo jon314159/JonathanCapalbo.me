@@ -10,23 +10,23 @@
     <meta property="og:description" content="A hypothetical business analysis case study for improving internal arcade operations ticketing." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://jonathancapalbo.me/arcade-ticketing-modernization.html" />
-    <meta property="og:image" content="https://jonathancapalbo.me/assets/images/jonathan-capalbo-portrait.jpg" />
-    <meta property="og:image:width" content="1000" />
-    <meta property="og:image:height" content="1000" />
-    <meta property="og:image:alt" content="Professional headshot of Jonathan Capalbo" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/arcade-ticketing-modernization.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="In the fictional arcade workflow, a repair that fails verification goes back to the same technician." />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Arcade Ticketing Modernization Case Study | Jonathan Capalbo" />
     <meta name="twitter:description" content="A hypothetical business analysis case study covering process design, requirements, traceability, planned UAT, rollout planning, and measurement." />
-    <meta name="twitter:image" content="https://jonathancapalbo.me/assets/images/jonathan-capalbo-portrait.jpg" />
-    <meta name="twitter:image:alt" content="Professional headshot of Jonathan Capalbo" />
+    <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/arcade-ticketing-modernization.png" />
+    <meta name="twitter:image:alt" content="In the fictional arcade workflow, a repair that fails verification goes back to the same technician." />
     <link rel="canonical" href="https://jonathancapalbo.me/arcade-ticketing-modernization.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/css/style.css?v=68" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=3" />
-    <link rel="stylesheet" href="assets/css/case-opening.css?v=1" />
-    <script src="assets/js/case-study.js?v=1" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=70" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=5" />
+    <link rel="stylesheet" href="assets/css/case-opening.css?v=2" />
+    <script src="assets/js/case-study.js?v=3" defer></script>
     <style>#ba-documents strong a { display: inline-flex; align-items: center; min-height: 44px; }</style>
-    <script src="/assets/js/analytics.js?v=2" defer></script>
+    <script src="/assets/js/analytics.js?v=3" defer></script>
   </head>
   <body class="case-study-page">
     <a class="skip-link" href="#case-content">Skip to content</a>
@@ -70,7 +70,7 @@
         </div>
         <div class="case-intro-copy">
           <p>In this scenario, a staff member can report a problem by phone, on paper, in a message or in person. The next shift has to piece together who took the report, how urgent it is and whether anyone fixed it.</p>
-          <p>I proposed a separate ticket for each machine repair, game-card issue, refund request, prize dispute or facility incident. The shift lead would assign each ticket to a named owner. Refunds would also need a manager’s approval.</p>
+          <p>I proposed one shared ticket form, with a separate ticket for each machine repair, game-card issue, refund request, prize dispute or facility incident. The shift lead would assign each ticket to a named owner. Refunds would also need a manager’s approval.</p>
           <p>I defined what staff would need to verify before accepting each feature and drafted a rollout plan. The tests are part of that plan and haven’t been run.</p>
         </div>
       </section>
@@ -110,7 +110,12 @@
             <figcaption><strong>Verify</strong> marks the shift lead’s decision. The ticket remains Resolved until that check passes or sends it back to In Progress.</figcaption>
           </figure>
           <div class="process-details">
-            <article><h3>Who can approve a refund?</h3><p>The ticket stays In Progress while an authorized manager other than the requester decides. Staff can fulfill a refund up to the approved amount. If the manager declines, staff record the reason, tell the customer and resolve the ticket as declined.</p><a href="arcade-ticketing-evidence.html#ac-04">Refund decision criteria</a></article>
+            <article>
+              <h3>Can staff split a refund?</h3>
+              <p>Yes. An authorized manager other than the requester must approve the amount first. If the manager approves 10 units and staff record 6, only 4 remain. The ticket would reject another 6.</p>
+              <p>If the manager declines, they record why. Staff must tell the customer and log the notification before resolving the ticket as declined.</p>
+              <a href="arcade-ticketing-evidence.html#ac-04">Refund decision criteria</a>
+            </article>
             <article><h3>Who follows up while work is on hold?</h3><p>A ticket waiting for parts, a vendor or a customer keeps its owner. The owner records what they need, the next step and a review date. The shift lead checks overdue tickets. Work returns to In Progress when it can resume.</p><a href="arcade-ticketing-evidence.html#ac-05">Pending criteria</a></article>
             <article><h3>When does a ticket leave the backlog?</h3><p>A Resolved ticket still counts as open. The shift lead can close it after verifying the fix, or return it to In Progress if the check fails. If the issue comes back after closure, staff open a new ticket and link it to the original.</p><a href="arcade-ticketing-evidence.html#ac-06">Verification criteria</a></article>
           </div>
@@ -118,7 +123,8 @@
             <summary>Read the process as text</summary>
             <p>In the fictional arcade, staff report problems in conversation, on paper, by phone or in messages. Priority and ownership depend on who hears the report. Repair updates and refund decisions can end up in different places.</p>
             <p>In the proposed process, staff address immediate hazards first and create a New ticket when it is safe. The shift lead confirms impact and priority (Triaged), then assigns a team and a named owner (Assigned). If the route is unclear, the shift lead keeps responsibility.</p>
-            <p>The owner records actions while the ticket is In Progress. A refund stays In Progress while a manager decides whether to approve it. If work is blocked, the owner can mark it Pending, record why, set the next action and review date, then return it to In Progress when work resumes.</p>
+            <p>The owner records actions while the ticket is In Progress. A refund stays In Progress while an authorized manager other than the requester decides. Staff can record the approved refund in parts. Each part reduces the remaining allowance. If the manager declines, they record the reason and staff log that they notified the customer before resolving the ticket.</p>
+            <p>If work is blocked, the owner can mark it Pending, record why, set the next action and review date, then return it to In Progress when work resumes.</p>
             <p>The owner adds action notes and a resolution code to mark a ticket Resolved. If verification fails, the shift lead records why and returns it to the same owner as In Progress. If the check passes, the ticket can be Closed with the verifier’s name and time. Staff keep the closed history and link any later recurrence to it in a new ticket.</p>
           </details>
           <a class="project-link" href="arcade-ticketing-evidence.html#process-comparison">Read the process table and exception rules</a>

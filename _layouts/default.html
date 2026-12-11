@@ -3,24 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-    <meta name="description" content="{{ page.description | default: site.description }}" />
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=68" />
-    <script src="{{ '/assets/js/analytics.js' | relative_url }}?v=2" defer></script>
+    <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title }}</title>
+    <meta name="description" content="{{ page.description | default: site.description | escape }}" />
+    {% if page.case_study %}<meta name="robots" content="noindex,follow" />{% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=70" />
+    <link rel="stylesheet" href="{{ '/assets/css/case-opening.css' | relative_url }}?v=2" />
+    <script src="{{ '/assets/js/analytics.js' | relative_url }}?v=3" defer></script>
   </head>
-  <body id="top">
-    <header>
-      <nav aria-label="Main navigation">
-        <a href="{{ '/#top' | relative_url }}">About</a>
-        <a href="{{ '/#experience' | relative_url }}">Experience</a>
-        <a href="{{ '/#projects' | relative_url }}">Projects</a>
-        <a href="{{ '/#skills' | relative_url }}">Skills</a>
-        <a href="{{ '/#education' | relative_url }}">Education</a>
-        <a href="{{ '/#contact' | relative_url }}">Contact</a>
-      </nav>
+  <body class="case-study-page" id="top">
+    <a class="skip-link" href="#notes">Skip to content</a>
+    <header class="case-header">
+      <div class="nav-shell">
+        <a class="brand" href="{{ '/' | relative_url }}" aria-label="Jonathan Capalbo, portfolio home">Jonathan Capalbo</a>
+        <nav aria-label="Main navigation">
+          <a href="{{ '/#projects' | relative_url }}">Work</a>
+          <a href="{{ '/#experience' | relative_url }}">Experience</a>
+          <a href="{{ '/#contact' | relative_url }}">Contact</a>
+          <a class="nav-resume" href="{{ '/#resumes' | relative_url }}">Résumés</a>
+        </nav>
+      </div>
     </header>
 
-    <main>
+    <main id="notes" class="project-notes">
+      {% if page.case_study %}
+      <a class="project-link" href="{{ page.case_study | relative_url }}">Read the full case study</a>
+      {% endif %}
       {{ content }}
     </main>
 

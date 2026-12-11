@@ -36,6 +36,10 @@
   letter-spacing: -.035em;
 }
 
+@media (max-width: 22rem) {
+  .career-section h2 { font-size: 1.8rem; }
+}
+
 .career-jobs,
 .career-education,
 .career-methods {

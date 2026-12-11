@@ -38,4 +38,6 @@ function previewReport() {
 controls.addEventListener('change', previewReport);
 window.addEventListener('pageshow', previewReport);
 previewReport();
+document.getElementById('route-static').hidden = true;
+document.getElementById('route-instructions').hidden = false;
 controls.hidden = false;

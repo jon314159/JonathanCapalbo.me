@@ -22,6 +22,12 @@ The downloadable workbook contains the source CSV and omits author and machine m
 
 Among [routine visits to high-risk restaurants](https://jonathancapalbo.me/chicago-food-inspections.html#routine-restaurants), the failure rate fell from 28.1% in 2023 to 23.5% in 2025. The two years include different restaurants and repeat visits.
 
+### Bike-sharing demand analysis
+
+For an NJIT team project, I trained a random forest in Python to identify busy hours across the bike-sharing system. It caught 90.6% of busy hours overall, but only 31 of 64 at 6 a.m. I used observed weather, so the results describe historical hours. Advance planning would require a separate test with weather forecasts.
+
+[Compare results by hour](bike-sharing.html#hourly) · [Python script](downloads/bike_sharing_random_forest.py) · [Package versions](downloads/bike_requirements.txt) · [UCI Bike Sharing dataset](https://doi.org/10.24432/C5W894)
+
 ### Activity Reporting: Excel and Tableau
 
 The full Excel tracker links 31 daily logs to a dashboard. In the fictional July data, sales reached 324 units against a monthly goal of 310. Sales still fell short of the separate 11-unit daily target on 17 days.

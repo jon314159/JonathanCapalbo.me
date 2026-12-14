@@ -1,0 +1,121 @@
+.morning, #comparison, #counts { container-type: inline-size; }
+.morning {
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 3rem);
+  background: var(--navy);
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.morning figcaption { font-size: 1.125rem; font-weight: 600; }
+.morning dl, .morning dd { margin: 0; }
+.morning dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  gap: .4rem 1rem;
+}
+.morning dt { font-size: 1.25rem; font-weight: 600; }
+.morning dt + dd {
+  color: var(--navy-link);
+  font-size: clamp(2rem, 3.3vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.morning .bar { grid-column: 1 / -1; height: 1rem; background: var(--navy-link); }
+.morning dd:last-child { grid-column: 1 / -1; color: var(--on-navy); }
+
+main > .section { max-width: 72rem; overflow-wrap: anywhere; }
+.case-intro { align-items: start; border-top: 1px solid var(--line); }
+main > .section.case-intro { padding-top: 2rem; }
+.case-intro-copy { padding-top: 0; color: var(--ink-soft); }
+.case-intro-copy a { color: var(--blue-dark); }
+.case-intro-copy pre {
+  white-space: pre-wrap;
+  color: var(--ink);
+  background: var(--blue-light);
+  padding: 1rem;
+  font-size: .95rem;
+}
+
+#comparison fieldset { min-width: 0; margin: 1.5rem 0 .5rem; padding: 0; border: 0; }
+#comparison legend { padding: 0; font-weight: 700; }
+#comparison label {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-right: 1.25rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+#comparison input { margin: 0; width: 1.15rem; height: 1.15rem; accent-color: var(--blue); }
+#comparison label:has(:checked) { color: var(--blue); font-weight: 650; }
+#comparison label:has(:focus-visible), #counts summary:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+#measure { color: var(--ink-soft); }
+#hour-bars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .35rem 4rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+#hour-bars li {
+  display: grid;
+  grid-template-columns: 4.1em minmax(0, 1fr) 4.2em;
+  gap: .5em;
+  align-items: center;
+  text-align: right;
+}
+#hour-bars li:has(> :only-child) {
+  grid-template-columns: 4.1em 1fr;
+  text-align: left;
+  color: var(--muted);
+}
+#hour-bars li > span:first-child { color: var(--ink); text-align: left; }
+#hour-bars span[aria-hidden] { background: var(--surface-blue); }
+#hour-bars span span { display: block; height: .8em; background: var(--blue); }
+#counts { border-top: 1px solid var(--line); }
+#counts summary {
+  padding-block: .75rem;
+  min-height: 44px;
+  color: var(--blue);
+  font-weight: 650;
+  cursor: pointer;
+}
+#counts table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#counts caption { padding-bottom: 1rem; text-align: left; }
+#counts :is(th, td) { text-align: right; border-bottom: 1px solid var(--line); padding: .35em; }
+#counts th:first-child { text-align: left; }
+@media (min-width: 52rem) {
+  #hour-bars { grid-template-rows: repeat(12, auto); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; }
+}
+@media (max-width: 38rem) {
+  #comparison label { display: flex; width: fit-content; margin: 0; }
+  #counts table { font-size: .875rem; }
+  #counts :is(th, td) { padding-inline: .15em; }
+}
+@container (max-width: 13rem) {
+  .morning dl > div { grid-template-columns: 1fr; }
+}
+@container (max-width: 17rem) {
+  #hour-bars li { grid-template-columns: 1fr auto; }
+  #hour-bars span[aria-hidden] { grid-area: 2 / 1 / auto / -1; }
+}
+@container (max-width: 20rem) {
+  #counts thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  #counts :is(table, caption, tbody, tr, th) { display: block; }
+  #counts tbody th { background: var(--blue-light); padding-inline: .4em; }
+  #counts td { display: flex; justify-content: space-between; gap: .5em; }
+  #counts td::before { text-align: left; }
+  #counts td:nth-child(2)::before { content: "Test hours" / ""; }
+  #counts td:nth-child(3)::before { content: "Busy" / ""; }
+  #counts td:nth-child(4)::before { content: "Missed" / ""; }
+  #counts td:nth-child(5)::before { content: "False alarms" / ""; }
+}

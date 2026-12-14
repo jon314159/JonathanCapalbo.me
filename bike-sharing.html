@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bike-Sharing Demand Analysis | Python | Jonathan Capalbo</title>
+    <meta name="description" content="I used Python to identify high-demand hours in bike-sharing records. Compare missed demand and false alarms by hour and download my random forest script." />
+    <meta name="theme-color" content="#0b1f33" />
+    <meta property="og:title" content="Bike-Sharing Demand Analysis | Jonathan Capalbo" />
+    <meta property="og:description" content="My random forest identified 31 of 64 busy hours at 6 a.m. and 90 of 92 at 7 a.m. See the results for every hour." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jonathancapalbo.me/bike-sharing.html" />
+    <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/bike-sharing.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The model identified 48.4% of busy hours at 6 a.m. and 97.8% at 7 a.m." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bike-Sharing Demand Analysis | Jonathan Capalbo" />
+    <meta name="twitter:description" content="Compare the hours when my Python model missed high demand and when it raised false alarms." />
+    <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/bike-sharing.png" />
+    <meta name="twitter:image:alt" content="The model identified 48.4% of busy hours at 6 a.m. and 97.8% at 7 a.m." />
+    <link rel="canonical" href="https://jonathancapalbo.me/bike-sharing.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/style.css?v=70" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=5" />
+    <link rel="stylesheet" href="assets/css/case-opening.css?v=2" />
+    <link rel="stylesheet" href="assets/css/bike-sharing.css" />
+    <script src="assets/js/case-study.js?v=3" defer></script>
+    <script src="assets/js/bike-sharing.js" defer></script>
+    <script src="/assets/js/analytics.js?v=3" defer></script>
+  </head>
+  <body class="case-study-page">
+    <a class="skip-link" href="#case-content">Skip to content</a>
+    <header class="case-header" id="top">
+      <div class="nav-shell">
+        <a class="brand" href="index.html" aria-label="Jonathan Capalbo, portfolio home">Jonathan Capalbo</a>
+        <nav aria-label="Case study navigation">
+          <a href="index.html#projects">Work</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#contact">Contact</a>
+          <a class="nav-resume" href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf" aria-label="Reporting résumé (PDF)">Reporting résumé</a>
+        </nav>
+      </div>
+      <div class="case-hero">
+        <div class="case-hero-copy">
+          <p class="eyebrow">Bike sharing · NJIT team project · Python</p>
+          <h1>Which busy hours did the model miss?</h1>
+          <p class="case-lede">For my part of the project, I built a random forest to identify hours with more than 130 bike rentals across the system. It caught 90.6% of busy hours overall, but missed more than half of them at 6 a.m.</p>
+          <div class="case-links">
+            <a href="#hourly">Compare all 24 hours</a>
+            <a href="#files">Get the Python files</a>
+          </div>
+        </div>
+        <figure class="morning">
+          <figcaption>Share of busy hours the model identified</figcaption>
+          <dl>
+            <div><dt>6 a.m.</dt><dd>48.4%</dd><dd class="bar" style="width:48.4%" aria-hidden="true"></dd><dd>31 of 64 busy hours</dd></div>
+            <div><dt>7 a.m.</dt><dd>97.8%</dd><dd class="bar" style="width:97.8%" aria-hidden="true"></dd><dd>90 of 92 busy hours</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </header>
+    <main id="case-content">
+      <section class="section" id="hourly" data-read-label="Hourly results" aria-labelledby="hourly-title">
+        <h2 id="hourly-title">How often did the model catch a busy hour?</h2>
+        <p>Of the 2,174 busy hours in the test period, the model identified 1,970 and missed 204. It also raised 95 false alarms, flagging hours with 130 rentals or fewer as busy.</p>
+        <div id="comparison" hidden>
+          <fieldset>
+            <legend>Compare by hour</legend>
+            <label><input type="radio" name="metric" value="recall" checked /> Share caught</label>
+            <label><input type="radio" name="metric" value="missed" /> Missed busy hours</label>
+            <label><input type="radio" name="metric" value="alarms" /> False alarms</label>
+          </fieldset>
+          <p id="measure" role="status"></p>
+          <ul id="hour-bars" aria-labelledby="measure"></ul>
+        </div>
+        <details id="counts" open>
+          <summary>Hourly counts from August 7 to December 31, 2012</summary>
+          <table>
+            <caption>Misses are part of the busy hours. False alarms are part of the remaining hours.</caption>
+            <thead><tr><th scope="col">Start time</th><th scope="col">Test hours</th><th scope="col">Busy</th><th scope="col">Missed</th><th scope="col">False alarms</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">12 a.m.</th><td>145</td><td>17</td><td>13</td><td>0</td></tr>
+              <tr><th scope="row">1 a.m.</th><td>144</td><td>8</td><td>8</td><td>0</td></tr>
+              <tr><th scope="row">2 a.m.</th><td>144</td><td>1</td><td>1</td><td>0</td></tr>
+              <tr><th scope="row">3 a.m.</th><td>141</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row">4 a.m.</th><td>143</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row">5 a.m.</th><td>144</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row">6 a.m.</th><td>144</td><td>64</td><td>33</td><td>0</td></tr>
+              <tr><th scope="row">7 a.m.</th><td>144</td><td>92</td><td>2</td><td>8</td></tr>
+              <tr><th scope="row">8 a.m.</th><td>144</td><td>119</td><td>9</td><td>9</td></tr>
+              <tr><th scope="row">9 a.m.</th><td>144</td><td>128</td><td>4</td><td>6</td></tr>
+              <tr><th scope="row">10 a.m.</th><td>144</td><td>131</td><td>18</td><td>2</td></tr>
+              <tr><th scope="row">11 a.m.</th><td>144</td><td>135</td><td>10</td><td>2</td></tr>
+              <tr><th scope="row">12 p.m.</th><td>145</td><td>138</td><td>2</td><td>4</td></tr>
+              <tr><th scope="row">1 p.m.</th><td>146</td><td>138</td><td>6</td><td>3</td></tr>
+              <tr><th scope="row">2 p.m.</th><td>146</td><td>139</td><td>6</td><td>1</td></tr>
+              <tr><th scope="row">3 p.m.</th><td>146</td><td>139</td><td>8</td><td>1</td></tr>
+              <tr><th scope="row">4 p.m.</th><td>146</td><td>141</td><td>8</td><td>2</td></tr>
+              <tr><th scope="row">5 p.m.</th><td>146</td><td>136</td><td>1</td><td>10</td></tr>
+              <tr><th scope="row">6 p.m.</th><td>146</td><td>135</td><td>2</td><td>10</td></tr>
+              <tr><th scope="row">7 p.m.</th><td>146</td><td>127</td><td>0</td><td>12</td></tr>
+              <tr><th scope="row">8 p.m.</th><td>146</td><td>124</td><td>9</td><td>3</td></tr>
+              <tr><th scope="row">9 p.m.</th><td>146</td><td>116</td><td>16</td><td>7</td></tr>
+              <tr><th scope="row">10 p.m.</th><td>146</td><td>96</td><td>27</td><td>11</td></tr>
+              <tr><th scope="row">11 p.m.</th><td>146</td><td>50</td><td>21</td><td>4</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+      <section class="section case-intro" id="planning" data-read-label="Planning limits">
+        <h2>Would I rely on it for the morning rush?</h2>
+        <div class="case-intro-copy">
+          <p>I’d check the 6 a.m. misses first. A crew preparing bikes for commuters could get too little warning on 33 mornings. At 7 a.m., the model missed only two busy hours, but eight false alarms could have sent a crew out unnecessarily.</p>
+          <p>I used weather observations from the hour in question. To plan ahead, I’d test the model with forecasts available when the crew makes its decision. I’d also need station inventories and trip locations to say where to move bikes.</p>
+        </div>
+      </section>
+      <section class="section case-intro" id="method" data-read-label="Model and test">
+        <h2>How I tested the model</h2>
+        <div class="case-intro-copy">
+          <p>I used pandas to put 17,379 hourly records from 2011 and 2012 in time order. I trained on the first 13,903 and reserved the last 3,476 for testing. The training median was 130 rentals. I counted an hour as busy only if rentals exceeded that number.</p>
+          <p>I used calendar and weather data in scikit-learn. I left out casual and registered rider counts because adding them together gives the answer.</p>
+          <p>I tested eight combinations of settings across three 60-day validation periods within the training data. I used the F2 score to give missed busy hours more weight than false alarms. The selected model used 400 trees.</p>
+          <p>On the final test, tuning raised accuracy from 91.23% to <strong>91.40%</strong>. Of the 2,065 hours the model flagged as busy, 1,970 actually were. That gives it <strong>95.4% precision</strong>.</p>
+        </div>
+      </section>
+      <section class="section case-intro" id="files" data-read-label="Python and data">
+        <h2>Run the analysis</h2>
+        <div class="case-intro-copy">
+          <p>Download both files and put them in the same folder as <code>hour.csv</code> from the UCI dataset. In a Python environment, run these commands from that folder to print the scores and error counts for the test period.</p>
+          <div class="case-links">
+            <a href="downloads/bike_sharing_random_forest.py" download>Download Python script</a>
+            <a href="downloads/bike_requirements.txt" download>Download package list</a>
+            <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">Get the UCI dataset</a>
+          </div>
+          <pre><code>python -m pip install -r bike_requirements.txt
+python bike_sharing_random_forest.py</code></pre>
+          <p>I grouped the test predictions by hour for this page. The script prints the overall results.</p>
+          <p>Source · H. Fanaee-T (2013), <a href="https://doi.org/10.24432/C5W894">Bike Sharing</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+          <div class="case-links"><a href="index.html#projects">Back to selected work</a></div>
+        </div>
+      </section>
+      <section class="contact-section" id="contact">
+        <div class="contact-copy"><h2>Contact Jonathan</h2><p>I’m looking for permanent, full-time work. I’m based in New Jersey and open to remote roles in the U.S., hybrid work, and relocation.</p></div>
+        <div class="contact-actions">
+          <a class="button contact-primary" href="mailto:jonathancapalbo1@gmail.com">Email Jonathan</a>
+          <div><a href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf">Business analysis / systems résumé (PDF)</a><a href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf">Reporting / operations résumé (PDF)</a></div>
+        </div>
+      </section>
+    </main>
+    <footer><p><strong>Jonathan Capalbo</strong><span>Business analysis · Reporting · Operations · Systems</span></p><p>© 2026 Jonathan Capalbo.</p></footer>
+  </body>
+</html>

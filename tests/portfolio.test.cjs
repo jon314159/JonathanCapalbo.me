@@ -37,6 +37,74 @@ async function visit(t, file, {width = 1366, height = 840, intercept, javaScript
   return page;
 }
 
+test('reporting path opens the hourly bike comparison and keyboard controls change the measure', async t => {
+  const page = await visit(t, '', {width:390});
+  await page.locator('.role-links a[href="#reporting-analyst"]').click();
+  await page.getByRole('link', {name:'Bike-sharing demand by hour in Python'}).click();
+  await page.waitForURL('**/bike-sharing.html*#hourly');
+  const bars = page.locator('#hour-bars li');
+  assert.equal(await bars.count(), 24);
+  assert.match(await bars.nth(1).innerText(), /0\.0%/);
+  assert.match(await bars.nth(3).innerText(), /No busy hours/);
+  assert.match(await bars.nth(6).innerText(), /48\.4%/);
+  assert.match(await bars.nth(7).innerText(), /97\.8%/);
+  await page.getByRole('radio', {name:'Share caught'}).press('ArrowRight');
+  assert.match(await page.getByRole('status').innerText(), /Missed busy hours/);
+  assert.match(await bars.nth(6).innerText(), /33$/);
+  await page.keyboard.press('ArrowRight');
+  assert.match(await bars.nth(19).innerText(), /12$/);
+  await page.keyboard.press('ArrowRight');
+  assert.match(await bars.nth(19).innerText(), /100\.0%/);
+  await page.locator('#counts summary').click();
+  assert.ok(await page.getByRole('table').isVisible());
+  await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test('bike counts and original Python downloads work without JavaScript', async t => {
+  // Chromium can hand downloads to the network stack outside Playwright's page routes.
+  const server = require('node:http').createServer((request, response) => {
+    const file = request.url.slice(1);
+    if (!['bike-sharing.html', 'downloads/bike_sharing_random_forest.py', 'downloads/bike_requirements.txt'].includes(file)) {
+      return response.writeHead(404).end();
+    }
+    response.setHeader('Content-Type', file.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain');
+    response.end(fs.readFileSync(path.join(root, file)));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const local = 'http://127.0.0.1:' + server.address().port;
+  const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:320, height:800}});
+  t.after(() => page.close());
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== local) return route.abort();
+    if (url.pathname.startsWith('/assets/css/')) return route.fulfill({path:path.join(root, url.pathname)});
+    return route.continue();
+  });
+  await page.goto(local + '/bike-sharing.html');
+  assert.ok(await page.getByRole('table').isVisible());
+  assert.equal(await page.getByRole('radio').count(), 0);
+  const rows = await page.locator('tbody tr').evaluateAll(rows =>
+    rows.map(row => [...row.cells].slice(1).map(cell => Number(cell.textContent))));
+  assert.equal(rows.length, 24);
+  assert.deepEqual(rows[6], [144, 64, 33, 0]);
+  assert.deepEqual(rows[7], [144, 92, 2, 8]);
+  assert.deepEqual(rows[0].map((_, col) => rows.reduce((sum, row) => sum + row[col], 0)),
+    [3476, 2174, 204, 95]);
+  for (const [file, digest] of [
+    ['bike_sharing_random_forest.py', 'b7e91f199a5d2491db9c6800ee227ae6a5ee5b03c2c5358d2c605f371cdbddcf'],
+    ['bike_requirements.txt', '3e12ccfeaf65db08c6da106d50d3dd0d957342f03de1961c5d31f3a04698d40c'],
+  ]) {
+    const pending = page.waitForEvent('download');
+    await page.locator('a[download][href="downloads/' + file + '"]').click();
+    const download = await pending;
+    assert.equal(download.suggestedFilename(), file);
+    const bytes = fs.readFileSync(await download.path());
+    assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'), digest);
+  }
+});
+
 test('local links, images, scripts and fragments resolve', async t => {
   const pages = fs.readdirSync(root).filter(name => name.endsWith('.html'));
   const ids = new Map();

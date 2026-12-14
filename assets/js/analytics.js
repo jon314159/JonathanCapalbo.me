@@ -7,7 +7,7 @@
 
   const roles = new Map([
     ['business-analyst', 'Business analyst'],
-    ['reporting-analyst', 'Reporting analyst'],
+    ['reporting-analyst', 'Reporting and data analysis'],
     ['systems-operations', 'Systems and service operations'],
     ['project-coordinator', 'Project coordinator'],
   ]);
@@ -36,6 +36,9 @@
       } else if (target.pathname === '/downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf') {
         action = 'resume-reporting-operations';
         title = 'Reporting / operations resume link';
+      } else if (target.pathname === '/downloads/Jonathan_Capalbo_Data_Analyst_Resume.pdf') {
+        action = 'resume-data-analyst';
+        title = 'Data analyst resume link';
       } else if (link.hasAttribute('download') || target.pathname.startsWith('/downloads/')) {
         action = `download/${target.pathname.split('/').pop()}`;
         title = `Download link: ${target.pathname.split('/').pop()}`;

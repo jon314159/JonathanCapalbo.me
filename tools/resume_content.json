@@ -15,14 +15,14 @@
       "location": "Remote",
       "bullets": {
         "business-analysis": [
-          "Found and fixed Excel formulas that left some days out of monthly activity totals.",
+          "Investigated discrepancies between daily sales activity and monthly totals in an Excel tracker, identified the underlying formula errors, and corrected the calculations.",
           "Handled about 25 customer interactions a day, explaining options and troubleshooting account issues.",
           "Checked customer records, reviewed procedures and consulted internal support teams to investigate account and system issues. Recorded decisions in CSG."
         ],
         "reporting-operations": [
-          "Fixed Excel formulas and verified that monthly activity totals included the missing days.",
-          "Handled about 25 customer interactions a day and logged decisions and open issues in CSG.",
-          "Built Power Automate flows to send filtered reports by email or Teams. Checked that the reports posted to Teams showed the correct dates and filters."
+          "Built Power Automate workflows that filtered and delivered daily sales and team-adherence reports to a team of 10 through email and Microsoft Teams, reducing manual report searching and filtering.",
+          "Investigated discrepancies between daily sales activity and monthly totals in an Excel tracker, identified the underlying formula errors, and corrected the calculations.",
+          "Investigated account and system issues with internal support teams and documented decisions and follow-up in CSG."
         ]
       }
     },
@@ -48,7 +48,13 @@
       "name": "Chicago Food Inspections | Tableau",
       "url": "https://jonathancapalbo.me/chicago-food-inspections.html",
       "scope": "Academic team project | Real-world public data",
-      "description": "Built four Tableau dashboards to compare 123,673 inspections by year, facility type and ZIP code. Among evaluated inspections, 24.9% failed in 2023 and 21.1% in 2025."
+      "description": "Built four Tableau dashboards to analyze 123,673 Chicago food inspections by year, facility type and ZIP code. The failure rate among evaluated inspections fell 3.8 percentage points from 2023 to 2025."
+    },
+    "bike-sharing": {
+      "name": "Bike Sharing Demand Analysis | Python, pandas, scikit-learn",
+      "url": "https://jonathancapalbo.me/bike-sharing.html",
+      "scope": "NJIT graduate team project",
+      "description": "Built and tuned a random forest classifier using 17,379 hourly bike rental records. The model identified 90.6% of high-demand hours in the test set."
     },
     "job-search": {
       "name": "Private Job-Search Operations System",
@@ -121,14 +127,35 @@
         "<b>Workplace Excel</b> | Advanced formulas, VBA macros and spreadsheet testing.",
         "<b>Excel projects and coursework</b> | SUMIF/COUNTIF, cross-sheet formulas and input validation in portfolio work. PivotTables in coursework.",
         "<b>SQL and Tableau (academic projects)</b> | Oracle joins, keys, constraints and views. Tableau dashboards, filters and trend analysis.",
+        "<b>Python (academic projects)</b> | pandas, scikit-learn, data validation, classification, hyperparameter tuning and model evaluation.",
         "<b>Operations tools (workplace)</b> | Power Automate, Microsoft 365, SharePoint, Smartsheet forms, OneNote and CSG."
       ],
       "project_order": [
         "chicago",
-        "sql",
-        "excel"
+        "bike-sharing",
+        "sql"
       ],
       "coursework": ""
+    },
+    "data-analyst": {
+      "output": "downloads/Jonathan_Capalbo_Data_Analyst_Resume.pdf",
+      "layout": "experience-first",
+      "headline": "Data Analysis | Python, SQL, Tableau &amp; Excel",
+      "portfolio_fragment": "reporting-analyst",
+      "experience_variant": "reporting-operations",
+      "summary": "At Comcast, I automated daily reporting for a team of 10 and corrected Excel formulas that undercounted monthly results. In academic projects, I used Python to classify bike rental demand and built Tableau dashboards to analyze Chicago food inspections.",
+      "skills": [
+        "<b>Python (academic projects)</b> | pandas, scikit-learn, data validation, classification, hyperparameter tuning and model evaluation.",
+        "<b>SQL and Tableau (academic projects)</b> | Oracle joins, keys, constraints and views. Tableau dashboards, filters and trend analysis.",
+        "<b>Workplace Excel</b> | Advanced formulas, VBA macros and spreadsheet testing.",
+        "<b>Excel projects and coursework</b> | SUMIF/COUNTIF, cross-sheet formulas and input validation in portfolio work. PivotTables in coursework.",
+        "<b>Operations tools (workplace)</b> | Power Automate, Microsoft 365, SharePoint, Smartsheet forms, OneNote and CSG."
+      ],
+      "project_order": [
+        "bike-sharing",
+        "chicago",
+        "sql"
+      ]
     }
   }
 }

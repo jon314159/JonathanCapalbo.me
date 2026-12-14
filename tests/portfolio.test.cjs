@@ -37,6 +37,25 @@ async function visit(t, file, {width = 1366, height = 840, intercept, javaScript
   return page;
 }
 
+test('résumé downloads match the role choices and project pages', async t => {
+  const page = await visit(t, '', {width: 320});
+  const urls = ['Business_Analyst', 'Reporting_Operations', 'Data_Analyst'].map(
+    role => origin + '/downloads/Jonathan_Capalbo_' + role + '_Resume.pdf');
+  const destinations = selector => page.locator(selector).evaluateAll(links => links.map(link => link.href));
+  await page.locator('nav a[href="#resumes"]').click();
+  assert.deepEqual(await destinations('#resumes a[download]:visible'), urls);
+  await page.locator('.role-links a[href="#reporting-analyst"]').click();
+  assert.deepEqual(await destinations('#reporting-analyst a[download]:visible'), urls.slice(1));
+  assert.equal(await page.locator('#reporting-analyst .role-resume').last().getAttribute('data-goatcounter-click'),
+    'click/resume-data-analyst/from/home/role/reporting-analyst');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  for (const name of ['bike-sharing', 'sql-movie-rental', 'chicago-food-inspections']) {
+    await page.goto(origin + '/' + name + '.html');
+    assert.deepEqual(await destinations('.contact-actions a[href$="_Resume.pdf"]:visible'), urls);
+    assert.deepEqual(await destinations('nav .nav-resume'), [name === 'chicago-food-inspections' ? urls[1] : urls[2]]);
+  }
+});
+
 test('featured work puts bike sharing third and keeps Chicago reachable by keyboard', async t => {
   const page = await visit(t, '', {width:390});
   const tabs = page.getByRole('tablist', {name:'Featured projects'}).getByRole('tab');

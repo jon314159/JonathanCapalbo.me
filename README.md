@@ -80,6 +80,7 @@ I adapted Mads Lorentzen’s AI Job Search to flag duplicate postings, check ré
 
 - [Business analysis and business systems (default)](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf)
 - [Reporting and operations](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf)
+- [Data analyst](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Data_Analyst_Resume.pdf)
 
 ## Run the checks
 

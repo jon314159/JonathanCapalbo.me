@@ -23,19 +23,35 @@ class ResumeBuildTests(unittest.TestCase):
         self.output = self.root / self.business["output"]
         self.alias = self.root / self.business["alias"]
         self.other = self.root / self.reporting["output"]
+        self.analyst = self.root / data["variants"]["data-analyst"]["output"]
+        self.downloads = (self.output, self.alias, self.other, self.analyst)
         self.output.parent.mkdir(parents=True)
-        for path in (self.output, self.alias, self.other):
+        for path in self.downloads:
             path.write_bytes(b"previous download")
 
     def test_current_variants_and_alias(self):
         build_resume.build()
         self.assertEqual(self.output.read_bytes(), self.alias.read_bytes())
-        for path, fragment in ((self.output, "business-analyst"), (self.other, "reporting-analyst")):
+        site = Path(__file__).resolve().parents[1]
+        self.assertEqual((site / self.business["output"]).read_bytes(), (site / self.business["alias"]).read_bytes())
+        for path, fragment in (
+            (self.output, "business-analyst"),
+            (self.other, "reporting-analyst"),
+            (self.analyst, "reporting-analyst"),
+        ):
             pdf = PdfReader(path)
             self.assertEqual(len(pdf.pages), 1)
             links = [ref.get_object()["/A"]["/URI"] for ref in pdf.pages[0]["/Annots"]]
             self.assertIn(f"https://jonathancapalbo.me/#{fragment}", links)
             self.assertEqual(len(links), 6)
+            public = PdfReader(site / path.relative_to(self.root))
+            self.assertEqual(len(public.pages), 1)
+            page = public.pages[0]
+            self.assertEqual(links, [ref.get_object()["/A"]["/URI"] for ref in page["/Annots"]])
+            self.assertFalse(any(url.startswith("tel:") for url in links))
+            text = " ".join(page.extract_text().split())
+            self.assertEqual(text, " ".join(pdf.pages[0].extract_text().split()))
+            self.assertNotRegex(text, r"\d{3}[) .-]*\d{3}[ .-]*\d{4}")
 
     def test_project_details_without_an_order(self):
         self.business.pop("project_order")
@@ -50,7 +66,7 @@ class ResumeBuildTests(unittest.TestCase):
         self.reporting["summary"] += " Additional content." * 80
         with self.assertRaisesRegex(ValueError, "one page"):
             build_resume.build()
-        for path in (self.output, self.alias, self.other):
+        for path in self.downloads:
             self.assertEqual(path.read_bytes(), b"previous download")
 
     def test_missing_links_preserve_download_and_alias(self):

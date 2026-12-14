@@ -1,4 +1,4 @@
-"""Build both portfolio resumes from the same verified background."""
+"""Build the public portfolio resumes from the same verified background."""
 
 import argparse
 from html import unescape
@@ -83,7 +83,7 @@ def render(variant, output):
         block = [Paragraph(f'{role["title"]} | {role["company"]}', TITLE), Paragraph(f'{role["dates"]} | {role["location"]}', META)]
         bullets = role["bullets"]
         if isinstance(bullets, dict):
-            bullets = bullets[variant]
+            bullets = bullets[selected.get("experience_variant", variant)]
         bullet_order = selected.get("experience_bullet_order", {}).get(role["company"], range(len(bullets)))
         for index in bullet_order:
             bullet = bullets[index]

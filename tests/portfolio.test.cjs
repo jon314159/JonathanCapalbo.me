@@ -46,8 +46,8 @@ test('résumé downloads match the role choices and project pages', async t => {
   assert.deepEqual(await destinations('#resumes a[download]:visible'), urls);
   await page.locator('.role-links a[href="#reporting-analyst"]').click();
   assert.deepEqual(await destinations('#reporting-analyst a[download]:visible'), urls.slice(1));
-  assert.equal(await page.locator('#reporting-analyst .role-resume').last().getAttribute('data-goatcounter-click'),
-    'click/resume-data-analyst/from/home/role/reporting-analyst');
+  const event = 'click/resume-data-analyst/from/home/role/reporting-analyst';
+  await page.locator(`#reporting-analyst a[href$="Data_Analyst_Resume.pdf"][data-goatcounter-click="${event}"]`).waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   for (const name of ['bike-sharing', 'sql-movie-rental', 'chicago-food-inspections']) {
     await page.goto(origin + '/' + name + '.html');

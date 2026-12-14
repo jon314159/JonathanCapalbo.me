@@ -37,6 +37,38 @@ async function visit(t, file, {width = 1366, height = 840, intercept, javaScript
   return page;
 }
 
+test('featured work puts bike sharing third and keeps Chicago reachable by keyboard', async t => {
+  const page = await visit(t, '', {width:390});
+  const tabs = page.getByRole('tablist', {name:'Featured projects'}).getByRole('tab');
+  assert.deepEqual(await tabs.allTextContents(), ['Excel tracker', 'Report routing', 'Bike sharing', 'Chicago inspections']);
+  await tabs.nth(1).click();
+  await page.keyboard.press('ArrowRight');
+  const bike = page.getByRole('tabpanel', {name:'Bike sharing'});
+  assert.ok(await bike.isVisible());
+  assert.match(await bike.innerText(), /91\.4%.*92\.95%/);
+  assert.ok(await bike.getByRole('img', {name:/477 at 8 a\.m\..*525 at 5 p\.m\./}).isVisible());
+  await page.keyboard.press('ArrowRight');
+  assert.ok(await page.getByRole('tabpanel', {name:'Chicago inspections'}).isVisible());
+  await page.keyboard.press('ArrowRight');
+  assert.ok(await page.getByRole('tabpanel', {name:'Excel tracker'}).isVisible());
+  await page.goto(origin + '/#gallery-bike');
+  assert.ok(await bike.isVisible());
+  await bike.getByRole('link', {name:'Try the cost calculator'}).click();
+  await page.waitForURL('**/bike-sharing.html#costs');
+  assert.ok(await page.getByLabel('Cost per missed busy hour').isVisible());
+});
+
+test('all four featured projects remain readable without scripts', async t => {
+  const page = await visit(t, '', {javaScriptEnabled:false, width:320});
+  const links = page.locator('.gallery-panel h3 a');
+  assert.deepEqual(await links.evaluateAll(nodes => nodes.map(link => link.getAttribute('href'))),
+    ['sales-activity-tracker.html', 'report-distribution.html', 'bike-sharing.html', 'chicago-food-inspections.html']);
+  assert.equal(await page.locator('.gallery-list a[href="bike-sharing.html"]').count(), 0);
+  assert.ok(await links.nth(2).isVisible());
+  await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
 test('bike opening shows the model result and observed rental peaks without JavaScript', async t => {
   const page = await visit(t, 'bike-sharing.html', {javaScriptEnabled:false});
   assert.match(await page.locator('.case-lede').innerText(), /91\.4% accuracy.*92\.95%/);

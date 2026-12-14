@@ -23,7 +23,7 @@
   letter-spacing: -.055em;
 }
 
-.gallery-picker { display: flex; min-width: 0; gap: clamp(.75rem, 2vw, 2rem); }
+.gallery-picker { display: flex; flex-wrap: wrap; min-width: 0; gap: 0 clamp(.75rem, 2vw, 2rem); }
 .work-gallery [hidden] { display: none; }
 
 .gallery-picker button {
@@ -119,7 +119,7 @@
 }
 
 .dashboard-enlarge::after { content: ""; position: absolute; inset: 0; }
-.gallery-figure:has(.routing-visual) figcaption { padding-top: .75rem; }
+.gallery-figure:has(.routing-visual, .bike-visual) figcaption { padding-top: .75rem; }
 .gallery-story { min-width: 0; max-width: 48ch; }
 .gallery-story .gallery-origin {
   margin-bottom: .6rem;
@@ -178,6 +178,49 @@
 .routing-specimen p { margin: 1.15em 0 0; font-size: clamp(.84rem, 1.05vw, 1rem); line-height: 1.5; }
 .routing-specimen p strong { display: block; margin-bottom: .15rem; }
 
+.bike-visual {
+  grid-template-columns: minmax(0, 1fr);
+  color: white;
+  background: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+.bike-profile { width: 100%; container-type: inline-size; }
+.bike-profile p {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1rem, 3.6cqi, 1.6rem);
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+.bike-hours {
+  position: relative;
+  height: clamp(9rem, 37cqi, 22rem);
+  margin: 2rem 0 2.25rem;
+  border-bottom: 1px solid var(--on-navy);
+}
+.bike-hours svg { display: block; width: 100%; height: 100%; }
+.bike-am, .bike-pm { position: absolute; transform: translateX(-50%); }
+.bike-am { left: 35.4167%; }
+.bike-pm { left: 72.9167%; }
+.bike-hours > span { font-weight: 700; font-size: clamp(1rem, 3.6cqi, 1.8rem); line-height: 1.2; }
+.bike-hours > .bike-am { bottom: calc(79.5% + .35rem); }
+.bike-hours > .bike-pm { bottom: calc(87.55% + .35rem); }
+.bike-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: .5rem;
+  color: var(--on-navy);
+  font-size: clamp(.875rem, 2.8cqi, 1.1rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+@container (max-width: 19rem) {
+  .bike-axis span:last-child { display: none; }
+}
+@container (max-width: 15rem) {
+  .bike-axis span:first-child { display: none; }
+}
+
 .gallery-directory { margin-bottom: 1rem; }
 .gallery-directory .project-paths { padding: 0; border: 0; }
 .gallery-directory h3 { margin: 0; font-size: 1.05rem; }
@@ -209,8 +252,8 @@
 }
 
 @media (max-width: 550px) {
-  .gallery-picker { flex-wrap: wrap; gap: 0 12px; }
-  .gallery-picker button { max-width: 100%; font-size: .86rem; }
+  .gallery-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 42%)), 1fr)); gap: 0 12px; }
+  .gallery-picker button { max-width: 100%; font-size: .86rem; overflow-wrap: anywhere; }
   .gallery-inner { padding-block: 2rem; }
   .gallery-visual { aspect-ratio: auto; }
   .routing-visual { grid-template-columns: minmax(0, 1fr); padding: 8px; }

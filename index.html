@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jonathan Capalbo | Business Analysis, Reporting &amp; Systems</title>
-    <meta name="description" content="Jonathan Capalbo’s reporting and business analysis work includes daily reports at Comcast, an Excel tracker and Chicago food inspection dashboards in Tableau." />
+    <meta name="description" content="Jonathan Capalbo’s portfolio includes Excel sales reporting, Power Automate at Comcast, bike demand analysis in Python and Chicago inspection dashboards in Tableau." />
     <meta name="theme-color" content="#0b1f33" />
     <meta property="og:title" content="Jonathan Capalbo | Business Analysis, Reporting &amp; Systems" />
-    <meta property="og:description" content="How Jonathan automated daily reports at Comcast, found missing sales in Excel and compared Chicago food inspections in Tableau." />
+    <meta property="og:description" content="Jonathan’s work in Excel, Power Automate, Python and Tableau covers sales reporting, bike-sharing demand and Chicago food inspections." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jonathancapalbo.me/" />
     <meta property="og:image" content="https://jonathancapalbo.me/assets/images/jonathan-capalbo-portrait.jpg" />
@@ -16,14 +16,14 @@
     <meta property="og:image:alt" content="Professional headshot of Jonathan Capalbo" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Jonathan Capalbo | Business Analysis, Reporting &amp; Systems" />
-    <meta name="twitter:description" content="How Jonathan automated daily reports at Comcast, found missing sales in Excel and compared Chicago food inspections in Tableau." />
+    <meta name="twitter:description" content="Jonathan’s work in Excel, Power Automate, Python and Tableau covers sales reporting, bike-sharing demand and Chicago food inspections." />
     <meta name="twitter:image" content="https://jonathancapalbo.me/assets/images/jonathan-capalbo-portrait.jpg" />
     <meta name="twitter:image:alt" content="Professional headshot of Jonathan Capalbo" />
     <link rel="canonical" href="https://jonathancapalbo.me/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/style.css?v=70" />
     <link rel="stylesheet" href="assets/css/portfolio.css?v=3" />
-    <link rel="stylesheet" href="assets/css/work-gallery.css?v=4" />
+    <link rel="stylesheet" href="assets/css/work-gallery.css?v=5" />
     <link rel="stylesheet" href="assets/css/background.css?v=2" />
     <script src="assets/js/portfolio.js?v=5" defer></script>
     <script src="assets/js/work-gallery.js?v=2" defer></script>
@@ -77,8 +77,8 @@
                 <ul>
                   <li><a href="sales-activity-tracker.html#walkthrough">Find two missing days in a five-minute Excel demo</a></li>
                   <li><a href="report-distribution.html#example">Daily report automation at Comcast</a></li>
-                  <li><a href="chicago-food-inspections.html#findings">Chicago food inspection trends in Tableau</a></li>
                   <li><a href="bike-sharing.html#hourly">Bike-sharing demand by hour in Python</a></li>
+                  <li><a href="chicago-food-inspections.html#findings">Chicago food inspection trends in Tableau</a></li>
                   <li><a href="sql-movie-rental.html#query-result">Oracle SQL query for copies still on loan</a></li>
                 </ul>
                 <a class="role-resume" href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf" download>Download reporting / operations résumé (PDF)</a>
@@ -119,6 +119,7 @@
             <div class="gallery-picker" role="tablist" aria-label="Featured projects" hidden>
               <button type="button" id="pick-workbook" role="tab" aria-controls="gallery-workbook">Excel tracker</button>
               <button type="button" id="pick-routing" role="tab" aria-controls="gallery-routing">Report routing</button>
+              <button type="button" id="pick-bike" role="tab" aria-controls="gallery-bike">Bike sharing</button>
               <button type="button" id="pick-inspections" role="tab" aria-controls="gallery-inspections">Chicago inspections</button>
             </div>
           </div>
@@ -170,6 +171,38 @@
             </div>
           </article>
 
+          <article class="gallery-panel" id="gallery-bike" aria-labelledby="bike-feature-title">
+            <figure class="gallery-figure">
+              <div class="gallery-visual bike-visual">
+                <div class="bike-profile">
+                  <p>Average bike rentals on workdays</p>
+                  <div class="bike-hours" role="img" aria-label="Workday rentals rise to an average of 477 at 8 a.m., dip around midday and peak at 525 at 5 p.m.">
+                    <svg viewBox="0 0 24 600" preserveAspectRatio="none" aria-hidden="true">
+                      <g transform="translate(.5 600) scale(1 -1)" stroke-width=".7">
+                        <path stroke="var(--navy-link)" d="M0 0v36.8 M1 0v16.6 M2 0v8.7 M3 0v4.9 M4 0v5.4 M5 0v24.9 M6 0v102.5 M7 0v290.6 M9 0v241.5 M10 0v135.4 M11 0v158.2 M12 0v200.8 M13 0v198.4 M14 0v183.6 M15 0v201.3 M16 0v293.1 M18 0v492.2 M19 0v348.4 M20 0v249.7 M21 0v186.3 M22 0v138.4 M23 0v88.7" />
+                        <path stroke="white" d="M8 0v477 M17 0v525.3" />
+                      </g>
+                    </svg>
+                    <span class="bike-am">477</span><span class="bike-pm">525</span>
+                    <div class="bike-axis"><span>12 a.m.</span><span class="bike-am">8 a.m.</span><span class="bike-pm">5 p.m.</span><span>11 p.m.</span></div>
+                  </div>
+                </div>
+              </div>
+              <figcaption>Capital Bikeshare in Washington, D.C., 2011 to 2012</figcaption>
+            </figure>
+            <div class="gallery-story">
+              <p class="gallery-origin">NJIT team project · Python</p>
+              <h3 id="bike-feature-title"><a href="bike-sharing.html">Bike-Sharing Demand Analysis</a></h3>
+              <p>I trained a Random Forest on calendar and weather data to identify hours with more than 130 bike rentals across the system.</p>
+              <p class="gallery-finding">Across 3,476 test hours, my model ranked first among the four we tested for both <strong>accuracy (91.4%)</strong> and <strong>F1 (92.95%)</strong>.</p>
+              <div class="gallery-links">
+                <a class="gallery-link" href="bike-sharing.html#models">Compare the four models</a>
+                <a class="gallery-link" href="bike-sharing.html#costs">Try the cost calculator</a>
+                <a class="gallery-link gallery-download" href="bike-sharing.html#files">Get the Python files</a>
+              </div>
+            </div>
+          </article>
+
           <article class="gallery-panel" id="gallery-inspections" aria-labelledby="chicago-feature-title">
             <figure class="gallery-figure">
               <a class="gallery-visual inspections-visual" href="chicago-food-inspections.html#dashboards" aria-label="View the Chicago food inspection dashboards">
@@ -194,10 +227,6 @@
             <section class="gallery-list" aria-labelledby="more-projects-title">
               <h3 id="more-projects-title">More projects</h3>
               <dl>
-                <div>
-                  <dt><a href="bike-sharing.html">Bike-sharing demand analysis</a></dt>
-                  <dd>My Random Forest achieved 91.4% accuracy on 3,476 hours of Capital Bikeshare data. It ranked first in accuracy and F1 among the four models our NJIT team tested.</dd>
-                </div>
                 <div>
                   <dt><a href="servicenow-njit-registrar.html">NJIT Registrar ServiceNow Portal</a></dt>
                   <dd>In a ServiceNow lab, I organized 42 articles into 12 categories and rewrote a registration guide to explain what students could do about errors in Banner.</dd>

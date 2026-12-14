@@ -49,14 +49,66 @@ test('reporting path opens the hourly bike comparison and keyboard controls chan
   assert.match(await bars.nth(6).innerText(), /48\.4%/);
   assert.match(await bars.nth(7).innerText(), /97\.8%/);
   await page.getByRole('radio', {name:'Share caught'}).press('ArrowRight');
-  assert.match(await page.getByRole('status').innerText(), /Missed busy hours/);
+  assert.match(await page.locator('#hourly').getByRole('status').innerText(), /Missed busy hours/);
   assert.match(await bars.nth(6).innerText(), /33$/);
   await page.keyboard.press('ArrowRight');
   assert.match(await bars.nth(19).innerText(), /12$/);
   await page.keyboard.press('ArrowRight');
   assert.match(await bars.nth(19).innerText(), /100\.0%/);
   await page.locator('#counts summary').click();
-  assert.ok(await page.getByRole('table').isVisible());
+  assert.ok(await page.locator('#hourly').getByRole('table').isVisible());
+  await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test('bike cost calculator compares all four team models, including exact ties', async t => {
+  const page = await visit(t, 'bike-sharing.html');
+  await page.getByRole('link', {name:'Try the cost calculator'}).click();
+  const miss = page.getByLabel('Cost per missed busy hour');
+  const alarm = page.getByLabel('Cost per false alarm');
+  const totals = page.locator('#cost-totals dd');
+  const summary = page.locator('#costs').getByRole('status');
+  assert.deepEqual(await page.locator('#cost-totals dt').allTextContents(),
+    ['Random Forest', 'K-Nearest Neighbors', 'Decision Tree', 'Logistic Regression']);
+  assert.deepEqual(await totals.allTextContents(), ['$7,475.00', '$9,725.00', '$8,825.00', '$8,500.00']);
+  assert.match(await summary.innerText(), /Random Forest.*\$1,025\.00/);
+  await miss.fill('50');
+  assert.deepEqual(await totals.allTextContents(), ['$12,575.00', '$17,650.00', '$13,250.00', '$10,775.00']);
+  assert.match(await summary.innerText(), /Logistic Regression.*\$1,800\.00/);
+  await miss.fill('5');
+  assert.match(await summary.innerText(), /K-Nearest Neighbors.*\$3,385\.00/);
+  await miss.fill('1.54');
+  await alarm.fill('1.13');
+  assert.match(await summary.innerText(), /Random Forest and Logistic Regression tie.*\$421\.51/);
+  await alarm.fill('0');
+  assert.match(await summary.innerText(), /Logistic Regression.*\$140\.14/);
+  await miss.fill('0');
+  assert.match(await summary.innerText(), /All four models tie/);
+  assert.deepEqual(await totals.allTextContents(), Array(4).fill('$0.00'));
+});
+
+test('bike costs recover from invalid amounts and reset by keyboard on a narrow screen', async t => {
+  const page = await visit(t, 'bike-sharing.html#costs', {width:320});
+  const miss = page.getByLabel('Cost per missed busy hour');
+  const alarm = page.getByLabel('Cost per false alarm');
+  const summary = page.locator('#costs').getByRole('status');
+  for (const bad of ['', '-1', '0.005', 'NaN', '1e6', '1000000000']) {
+    await alarm.fill(bad);
+    assert.equal(await alarm.getAttribute('aria-invalid'), 'true');
+    assert.match(await summary.innerText(), /Enter a cost per false alarm/);
+    assert.equal(await page.locator('#cost-totals dd').count(), 0);
+  }
+  await alarm.fill('.50');
+  assert.match(await summary.innerText(), /Logistic Regression.*\$2,399\.50/);
+  await miss.fill('');
+  assert.match(await summary.innerText(), /Enter a cost per missed busy hour/);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  assert.ok(await page.getByRole('button', {name:'Reset to $25 each'}).evaluate(el => el.matches(':focus-visible')));
+  await page.keyboard.press('Enter');
+  assert.equal(await miss.inputValue(), '25');
+  assert.equal(await alarm.inputValue(), '25');
+  assert.match(await summary.innerText(), /Random Forest.*\$7,475\.00/);
   await page.evaluate(() => document.documentElement.style.fontSize = '200%');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
@@ -83,9 +135,20 @@ test('bike counts and original Python downloads work without JavaScript', async 
     return route.continue();
   });
   await page.goto(local + '/bike-sharing.html');
-  assert.ok(await page.getByRole('table').isVisible());
+  assert.ok(await page.locator('#hourly').getByRole('table').isVisible());
+  assert.ok(await page.locator('#models').getByRole('table').isVisible());
+  assert.match(await page.locator('#cost-example').innerText(), /\$7,475/);
+  assert.equal(await page.getByRole('textbox').count(), 0);
+  const models = await page.locator('#models tbody tr').evaluateAll(rows =>
+    rows.map(row => [...row.cells].map(cell => cell.textContent)));
+  assert.deepEqual(models, [
+    ['Random Forest', '91.40%', '95.40%', '90.62%', '92.95%', '204', '95'],
+    ['K-Nearest Neighbors', '88.81%', '96.27%', '85.42%', '90.52%', '317', '72'],
+    ['Decision Tree', '89.84%', '91.90%', '91.86%', '91.88%', '177', '176'],
+    ['Logistic Regression', '90.22%', '89.32%', '95.81%', '92.45%', '91', '249'],
+  ]);
   assert.equal(await page.getByRole('radio').count(), 0);
-  const rows = await page.locator('tbody tr').evaluateAll(rows =>
+  const rows = await page.locator('#counts tbody tr').evaluateAll(rows =>
     rows.map(row => [...row.cells].slice(1).map(cell => Number(cell.textContent))));
   assert.equal(rows.length, 24);
   assert.deepEqual(rows[6], [144, 64, 33, 0]);

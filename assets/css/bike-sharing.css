@@ -119,3 +119,93 @@ main > .section.case-intro { padding-top: 2rem; }
   #counts td:nth-child(4)::before { content: "Missed" / ""; }
   #counts td:nth-child(5)::before { content: "False alarms" / ""; }
 }
+
+#models, #costs { container-type: inline-size; font-size: 1rem; }
+#models table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+#models caption {
+  caption-side: bottom;
+  padding-top: .75rem;
+  text-align: left;
+  color: var(--muted);
+  font-size: .925rem;
+}
+#models :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  padding: .75rem .5rem;
+  text-align: right;
+}
+#models thead { background: var(--blue-light); }
+#models th:first-child { text-align: left; }
+#models td strong { color: var(--blue); }
+@container (max-width: 55rem) {
+  #models thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  #models :is(table, caption, tbody, tr, th) { display: block; }
+  #models caption { padding: 0 0 .75rem; }
+  #models tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+  #models tbody th { background: var(--blue-light); }
+  #models td { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 .5em; padding: .35em .5em; }
+  #models td::before { text-align: left; }
+  #models td:nth-child(2)::before { content: "Accuracy" / ""; }
+  #models td:nth-child(3)::before { content: "Precision" / ""; }
+  #models td:nth-child(4)::before { content: "Recall" / ""; }
+  #models td:nth-child(5)::before { content: "F1" / ""; }
+  #models td:nth-child(6)::before { content: "Missed busy hours" / ""; }
+  #models td:nth-child(7)::before { content: "False alarms" / ""; }
+}
+#calculator:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-block: 1.5rem;
+}
+@container (min-width: 50rem) {
+  #calculator:not([hidden]) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 3rem;
+    align-items: start;
+  }
+}
+.cost-inputs label { display: block; font-weight: 650; }
+.cost-inputs :is(button, input) {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .5rem .75rem;
+  border: 1px solid var(--muted);
+  border-radius: .25rem;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+}
+.cost-inputs input { width: 15rem; margin-block: .3rem; font-variant-numeric: tabular-nums; }
+.cost-inputs input[aria-invalid="true"] { border: 2px dashed var(--ink); }
+.cost-inputs input + p { color: var(--muted); font-size: .95rem; }
+.cost-inputs button { cursor: pointer; font-weight: 600; color: var(--blue); border-color: currentColor; }
+.cost-inputs button:hover { background: var(--blue-light); }
+.cost-inputs :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.cost-results {
+  background: var(--navy);
+  color: white;
+  padding: clamp(1rem, 4cqi, 2.25rem);
+  font-variant-numeric: tabular-nums;
+}
+#cost-summary { font-size: clamp(1.2rem, 2.3cqi, 1.65rem); font-weight: 650; line-height: 1.3; letter-spacing: -.02em; }
+#cost-totals { margin: 0; }
+#cost-totals > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin-top: 1.25rem;
+}
+#cost-totals dd { margin: 0; font-weight: 650; }
+#cost-totals > div::after {
+  content: "";
+  flex: 0 0 100%;
+  height: .625rem;
+  background: linear-gradient(to right, var(--navy-link) var(--share), #40556a var(--share));
+}

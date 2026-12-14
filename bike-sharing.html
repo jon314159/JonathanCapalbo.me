@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bike-Sharing Demand Analysis | Python | Jonathan Capalbo</title>
-    <meta name="description" content="I used Python to identify high-demand hours in bike-sharing records. Compare missed demand and false alarms by hour and download my random forest script." />
+    <meta name="description" content="Compare four bike-sharing demand models on 3,476 test hours. Change the cost of a missed busy hour or a false alarm to see which model costs least." />
     <meta name="theme-color" content="#0b1f33" />
     <meta property="og:title" content="Bike-Sharing Demand Analysis | Jonathan Capalbo" />
     <meta property="og:description" content="My random forest identified 31 of 64 busy hours at 6 a.m. and 90 of 92 at 7 a.m. See the results for every hour." />
@@ -24,9 +24,9 @@
     <link rel="stylesheet" href="assets/css/style.css?v=70" />
     <link rel="stylesheet" href="assets/css/case-study.css?v=5" />
     <link rel="stylesheet" href="assets/css/case-opening.css?v=2" />
-    <link rel="stylesheet" href="assets/css/bike-sharing.css" />
+    <link rel="stylesheet" href="assets/css/bike-sharing.css?v=2" />
     <script src="assets/js/case-study.js?v=3" defer></script>
-    <script src="assets/js/bike-sharing.js" defer></script>
+    <script src="assets/js/bike-sharing.js?v=2" defer></script>
     <script src="/assets/js/analytics.js?v=3" defer></script>
   </head>
   <body class="case-study-page">
@@ -48,6 +48,8 @@
           <p class="case-lede">For my part of the project, I built a random forest to identify hours with more than 130 bike rentals across the system. It caught 90.6% of busy hours overall, but missed more than half of them at 6 a.m.</p>
           <div class="case-links">
             <a href="#hourly">Compare all 24 hours</a>
+            <a href="#models">Compare four models</a>
+            <a href="#costs">Try the cost calculator</a>
             <a href="#files">Get the Python files</a>
           </div>
         </div>
@@ -108,10 +110,52 @@
           </table>
         </details>
       </section>
+      <section class="section" id="models" data-read-label="Team comparison" aria-labelledby="models-title">
+        <h2 id="models-title">How our four models compared</h2>
+        <p>I built the Random Forest. My teammates built the other three models. We tested all four on the same 3,476 hours, including 2,174 with more than 130 rentals.</p>
+        <table>
+          <caption>Results from our NJIT report, <cite>Predicting Hourly Bike Rental Demand</cite>, Table 9 and the model error counts. Bold values mark the best result in each column.</caption>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">Missed busy hours</th><th scope="col">False alarms</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Random Forest</th><td><strong>91.40%</strong></td><td>95.40%</td><td>90.62%</td><td><strong>92.95%</strong></td><td>204</td><td>95</td></tr>
+            <tr><th scope="row">K-Nearest Neighbors</th><td>88.81%</td><td><strong>96.27%</strong></td><td>85.42%</td><td>90.52%</td><td>317</td><td><strong>72</strong></td></tr>
+            <tr><th scope="row">Decision Tree</th><td>89.84%</td><td>91.90%</td><td>91.86%</td><td>91.88%</td><td>177</td><td>176</td></tr>
+            <tr><th scope="row">Logistic Regression</th><td>90.22%</td><td>89.32%</td><td><strong>95.81%</strong></td><td>92.45%</td><td><strong>91</strong></td><td>249</td></tr>
+          </tbody>
+        </table>
+        <p>Precision tells us how often a busy-hour alert was right. Recall tells us what share of busy hours the model caught. F1 combines the two using their harmonic mean.</p>
+        <p>Our team recommended Random Forest as a starting point for planning. With 299 errors, it had the highest accuracy and F1. Logistic Regression caught <strong>113 more busy hours</strong> but raised <strong>154 more false alarms</strong>. Would catching those extra busy hours justify the cost of preparing for 154 quiet ones?</p>
+      </section>
+      <section class="section" id="costs" data-read-label="Cost calculator" aria-labelledby="cost-title">
+        <h2 id="cost-title">Which model costs the least?</h2>
+        <p>Our team didn’t have the operator’s actual costs. I added this calculator to show how the choice changes under different assumptions. The dollar amounts are hypothetical and cover all 3,476 test hours.</p>
+        <div id="cost-example">
+          <p>At $25 per mistake, Random Forest has the lowest total. Its 204 missed busy hours cost $5,100 and its 95 false alarms cost $2,375, for a total of <strong>$7,475</strong>. Enable JavaScript to try other amounts.</p>
+        </div>
+        <div id="calculator" hidden>
+          <div class="cost-inputs">
+            <p>Enter a dollar amount for each error. The totals update as you type.</p>
+            <label for="miss-cost">Cost per missed busy hour ($)</label>
+            <input id="miss-cost" type="text" inputmode="decimal" value="25" aria-describedby="miss-note" />
+            <p id="miss-note">For example, lost rentals when bikes run out.</p>
+            <label for="alarm-cost">Cost per false alarm ($)</label>
+            <input id="alarm-cost" type="text" inputmode="decimal" value="25" aria-describedby="alarm-note" />
+            <p id="alarm-note">For example, an unnecessary trip to move bikes.</p>
+            <button type="button">Reset to $25 each</button>
+          </div>
+          <div class="cost-results">
+            <p id="cost-summary" role="status" aria-atomic="true"></p>
+            <dl id="cost-totals" aria-label="Hypothetical total cost by model"></dl>
+          </div>
+        </div>
+        <p>Each total includes the cost of missed busy hours plus the cost of false alarms. Try raising the cost of a miss to $50 while keeping false alarms at $25. Logistic Regression’s 113 extra detections then outweigh its 154 extra false alarms.</p>
+      </section>
       <section class="section case-intro" id="planning" data-read-label="Planning limits">
         <h2>Would I rely on it for the morning rush?</h2>
         <div class="case-intro-copy">
-          <p>I’d check the 6 a.m. misses first. A crew preparing bikes for commuters could get too little warning on 33 mornings. At 7 a.m., the model missed only two busy hours, but eight false alarms could have sent a crew out unnecessarily.</p>
+          <p>I’d check my Random Forest’s 6 a.m. misses first. A crew preparing bikes for commuters could get too little warning on 33 mornings. At 7 a.m., the model missed only two busy hours, but eight false alarms could have sent a crew out unnecessarily.</p>
           <p>I used weather observations from the hour in question. To plan ahead, I’d test the model with forecasts available when the crew makes its decision. I’d also need station inventories and trip locations to say where to move bikes.</p>
         </div>
       </section>

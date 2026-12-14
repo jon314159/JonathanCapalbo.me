@@ -37,6 +37,23 @@ async function visit(t, file, {width = 1366, height = 840, intercept, javaScript
   return page;
 }
 
+test('bike opening shows the model result and observed rental peaks without JavaScript', async t => {
+  const page = await visit(t, 'bike-sharing.html', {javaScriptEnabled:false});
+  assert.match(await page.locator('.case-lede').innerText(), /91\.4% accuracy.*92\.95%/);
+  const plot = page.locator('.rental-plot');
+  const series = await plot.locator('polyline').evaluateAll(lines =>
+    lines.map(line => Array.from(line.points, point => [point.x, Math.round(point.y)])));
+  assert.deepEqual(series.map(line => line.length), [24, 24]);
+  assert.deepEqual(series[0][8], [8, 477]);
+  assert.deepEqual(series.map(line => line.reduce((a, b) => a[1] > b[1] ? a : b)), [[17, 525], [13, 373]]);
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({width, height:850});
+    assert.ok(await plot.locator('.tick').evaluateAll(ticks =>
+      ticks.every(tick => tick.clientHeight < 2 * parseFloat(getComputedStyle(tick).lineHeight))));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+});
+
 test('reporting path opens the hourly bike comparison and keyboard controls change the measure', async t => {
   const page = await visit(t, '', {width:390});
   await page.locator('.role-links a[href="#reporting-analyst"]').click();
@@ -44,17 +61,18 @@ test('reporting path opens the hourly bike comparison and keyboard controls chan
   await page.waitForURL('**/bike-sharing.html*#hourly');
   const bars = page.locator('#hour-bars li');
   assert.equal(await bars.count(), 24);
-  assert.match(await bars.nth(1).innerText(), /0\.0%/);
+  assert.match(await bars.nth(1).innerText(), /94\.4%/);
+  assert.match(await bars.nth(3).innerText(), /100\.0%/);
+  assert.match(await bars.nth(17).innerText(), /92\.5%/);
+  await page.getByRole('radio', {name:'Accuracy'}).press('ArrowRight');
+  assert.match(await page.locator('#hourly').getByRole('status').innerText(), /Precision/);
+  assert.match(await bars.nth(1).innerText(), /No alerts/);
+  assert.match(await bars.nth(17).innerText(), /93\.1%/);
+  await page.keyboard.press('ArrowRight');
   assert.match(await bars.nth(3).innerText(), /No busy hours/);
-  assert.match(await bars.nth(6).innerText(), /48\.4%/);
-  assert.match(await bars.nth(7).innerText(), /97\.8%/);
-  await page.getByRole('radio', {name:'Share caught'}).press('ArrowRight');
-  assert.match(await page.locator('#hourly').getByRole('status').innerText(), /Missed busy hours/);
-  assert.match(await bars.nth(6).innerText(), /33$/);
+  assert.match(await bars.nth(17).innerText(), /99\.3%/);
   await page.keyboard.press('ArrowRight');
-  assert.match(await bars.nth(19).innerText(), /12$/);
-  await page.keyboard.press('ArrowRight');
-  assert.match(await bars.nth(19).innerText(), /100\.0%/);
+  assert.match(await bars.nth(19).innerText(), /91\.8%/);
   await page.locator('#counts summary').click();
   assert.ok(await page.locator('#hourly').getByRole('table').isVisible());
   await page.evaluate(() => document.documentElement.style.fontSize = '200%');

@@ -24,7 +24,7 @@ Among [routine visits to high-risk restaurants](https://jonathancapalbo.me/chica
 
 ### Bike-sharing demand analysis
 
-For an NJIT team project, I trained a random forest in Python to identify busy hours across the bike-sharing system. It caught 90.6% of busy hours overall, but only 31 of 64 at 6 a.m. I used observed weather, so the results describe historical hours. Advance planning would require a separate test with weather forecasts.
+For an NJIT team project, I trained a Random Forest in Python to identify high-demand hours for Capital Bikeshare in Washington, D.C. It achieved 91.4% accuracy and the highest F1 score among the four models our team tested. The case study compares workday and weekend demand and lets you try different cost assumptions for all four models.
 
 [Compare results by hour](bike-sharing.html#hourly) · [Python script](downloads/bike_sharing_random_forest.py) · [Package versions](downloads/bike_requirements.txt) · [UCI Bike Sharing dataset](https://doi.org/10.24432/C5W894)
 

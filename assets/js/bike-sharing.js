@@ -4,22 +4,23 @@
   const bars = document.querySelector('#hour-bars');
   const measure = document.querySelector('#measure');
   const hours = [...counts.querySelectorAll('tbody tr')].map(row => {
-    const [time, , busy, missed, alarms] = [...row.cells].map(cell => cell.textContent);
+    const [time, total, busy, missed, alarms] = [...row.cells].map(cell => cell.textContent);
+    const identified = busy - missed;
+    const flagged = identified + Number(alarms);
     return {
       time,
-      recall: Number(busy) ? 100 * (busy - missed) / busy : null,
-      missed: Number(missed),
-      alarms: Number(alarms),
+      accuracy: 100 * (total - missed - alarms) / total,
+      precision: flagged ? 100 * identified / flagged : null,
+      recall: Number(busy) ? 100 * identified / busy : null,
     };
   });
 
   function draw() {
     const metric = comparison.querySelector('input:checked').value;
-    const scale = metric === 'recall' ? 100 : Math.max(...hours.map(hour => hour[metric]));
     const description = {
-      recall: 'Share of actual busy hours identified, from 0% to 100%.',
-      missed: `Missed busy hours, from 0 to ${scale}. The model missed the most at 6 a.m.`,
-      alarms: `False alarms, from 0 to ${scale}. The model raised the most at 7 p.m.`,
+      accuracy: 'Accuracy shows the share of all hours the model classified correctly.',
+      precision: 'Precision shows the share of busy-hour alerts that were correct.',
+      recall: 'Recall shows the share of actual busy hours the model identified.',
     };
     measure.textContent = description[metric];
     bars.replaceChildren(...hours.map(hour => {
@@ -29,15 +30,15 @@
       item.append(label);
       const value = hour[metric];
       if (value === null) {
-        item.append('No busy hours');
+        item.append(metric === 'precision' ? 'No alerts' : 'No busy hours');
         return item;
       }
       const track = document.createElement('span');
       track.setAttribute('aria-hidden', 'true');
       const fill = document.createElement('span');
-      fill.style.width = `${100 * value / scale}%`;
+      fill.style.width = `${value}%`;
       track.append(fill);
-      item.append(track, metric === 'recall' ? value.toFixed(1) + '%' : String(value));
+      item.append(track, value.toFixed(1) + '%');
       return item;
     }));
   }

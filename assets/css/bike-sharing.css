@@ -1,31 +1,89 @@
-.morning, #comparison, #counts { container-type: inline-size; }
-.morning {
+#comparison, #counts, .rental-pattern { container-type: inline-size; }
+.case-hero .case-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  column-gap: 1.75rem;
+}
+.rental-pattern {
   margin: 0;
-  padding: clamp(1.25rem, 3vw, 3rem);
-  background: var(--navy);
-  color: white;
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
   font-variant-numeric: tabular-nums;
 }
-.morning figcaption { font-size: 1.125rem; font-weight: 600; }
-.morning dl, .morning dd { margin: 0; }
-.morning dl > div {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-top: 1.5rem;
-  gap: .4rem 1rem;
+.rental-pattern figcaption { font-size: 1.35rem; font-weight: 700; letter-spacing: -.025em; }
+.pattern-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+  margin-top: .4rem;
+  font-size: .95rem;
 }
-.morning dt { font-size: 1.25rem; font-weight: 600; }
-.morning dt + dd {
-  color: var(--navy-link);
-  font-size: clamp(2rem, 3.3vw, 3.2rem);
+.pattern-key span { display: flex; gap: .5rem; align-items: center; }
+.pattern-key span::before { content: ""; width: 1.6rem; border-top: 3px solid var(--blue); }
+.pattern-key span + span::before { border-top: 3px dashed var(--muted); }
+.rental-plot {
+  position: relative;
+  margin: 2rem .2rem 3rem 2.5rem;
+  height: clamp(11rem, 40cqi, 16rem);
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.2;
+}
+.rental-plot .tick {
+  position: absolute;
+  width: 100%;
+  white-space: nowrap;
+  display: flex;
+  gap: .6rem;
+  justify-content: flex-end;
+  align-items: center;
+  transform: translateY(50%);
+}
+.rental-plot .tick::after { content: ""; flex: 0 0 100%; border-top: 1px solid #c4c8c8; }
+.rental-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rental-plot polyline {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 3.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.rental-plot .weekends { stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.rental-plot .peak {
+  position: absolute;
+  transform: translate(-50%, -.5rem);
+  color: var(--blue);
+  background: var(--paper);
+  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -.04em;
 }
-.morning .bar { grid-column: 1 / -1; height: 1rem; background: var(--navy-link); }
-.morning dd:last-child { grid-column: 1 / -1; color: var(--on-navy); }
+.rental-plot .peak::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + .5rem);
+  transform: translate(-50%, -50%);
+  width: .55rem;
+  height: .55rem;
+  background: var(--blue);
+  border-radius: 50%;
+}
+.times { position: absolute; inset: calc(100% + .6rem) 0 auto; }
+.times span { position: absolute; white-space: nowrap; }
+.times span:nth-child(2) { left: 34.783%; transform: translateX(-50%); }
+.times span:nth-child(3) { left: 73.913%; transform: translateX(-50%); }
+.times span:last-child { right: 0; }
+.rental-pattern p { color: var(--ink-soft); font-size: 1rem; }
+@container (max-width: 21rem) {
+  .times span:last-child { display: none; }
+}
+@container (max-width: 16rem) {
+  .times span:nth-child(2), .times span:nth-child(3), .rental-plot .peak { display: none; }
+  .times span:last-child { display: block; }
+}
+@media (max-width: 24rem) {
+  .case-hero .case-links { grid-template-columns: 1fr; }
+}
 
 main > .section { max-width: 72rem; overflow-wrap: anywhere; }
 .case-intro { align-items: start; border-top: 1px solid var(--line); }
@@ -100,9 +158,6 @@ main > .section.case-intro { padding-top: 2rem; }
   #comparison label { display: flex; width: fit-content; margin: 0; }
   #counts table { font-size: .875rem; }
   #counts :is(th, td) { padding-inline: .15em; }
-}
-@container (max-width: 13rem) {
-  .morning dl > div { grid-template-columns: 1fr; }
 }
 @container (max-width: 17rem) {
   #hour-bars li { grid-template-columns: 1fr auto; }

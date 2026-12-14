@@ -4,29 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bike-Sharing Demand Analysis | Python | Jonathan Capalbo</title>
-    <meta name="description" content="Compare four bike-sharing demand models on 3,476 test hours. Change the cost of a missed busy hour or a false alarm to see which model costs least." />
+    <meta name="description" content="My Random Forest achieved 91.4% accuracy on 3,476 hours of Capital Bikeshare data. See how demand varied by time of day and compare our four models." />
     <meta name="theme-color" content="#0b1f33" />
     <meta property="og:title" content="Bike-Sharing Demand Analysis | Jonathan Capalbo" />
-    <meta property="og:description" content="My random forest identified 31 of 64 busy hours at 6 a.m. and 90 of 92 at 7 a.m. See the results for every hour." />
+    <meta property="og:description" content="My Random Forest led our four models in accuracy and F1. Compare bike rental patterns on workdays, weekends and holidays in Washington, D.C." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://jonathancapalbo.me/bike-sharing.html" />
-    <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/bike-sharing.png" />
+    <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/bike-sharing.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The model identified 48.4% of busy hours at 6 a.m. and 97.8% at 7 a.m." />
+    <meta property="og:image:alt" content="My Random Forest reached 91.4% accuracy on 3,476 test hours, the highest accuracy among four models." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Bike-Sharing Demand Analysis | Jonathan Capalbo" />
-    <meta name="twitter:description" content="Compare the hours when my Python model missed high demand and when it raised false alarms." />
-    <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/bike-sharing.png" />
-    <meta name="twitter:image:alt" content="The model identified 48.4% of busy hours at 6 a.m. and 97.8% at 7 a.m." />
+    <meta name="twitter:description" content="I used Python to identify high demand for Capital Bikeshare. My Random Forest led our four models in accuracy and F1." />
+    <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/bike-sharing.png?v=2" />
+    <meta name="twitter:image:alt" content="My Random Forest reached 91.4% accuracy on 3,476 test hours, the highest accuracy among four models." />
     <link rel="canonical" href="https://jonathancapalbo.me/bike-sharing.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/style.css?v=70" />
     <link rel="stylesheet" href="assets/css/case-study.css?v=5" />
     <link rel="stylesheet" href="assets/css/case-opening.css?v=2" />
-    <link rel="stylesheet" href="assets/css/bike-sharing.css?v=2" />
+    <link rel="stylesheet" href="assets/css/bike-sharing.css?v=3" />
     <script src="assets/js/case-study.js?v=3" defer></script>
-    <script src="assets/js/bike-sharing.js?v=2" defer></script>
+    <script src="assets/js/bike-sharing.js?v=3" defer></script>
     <script src="/assets/js/analytics.js?v=3" defer></script>
   </head>
   <body class="case-study-page">
@@ -43,9 +43,9 @@
       </div>
       <div class="case-hero">
         <div class="case-hero-copy">
-          <p class="eyebrow">Bike sharing · NJIT team project · Python</p>
-          <h1>Which busy hours did the model miss?</h1>
-          <p class="case-lede">For my part of the project, I built a random forest to identify hours with more than 130 bike rentals across the system. It caught 90.6% of busy hours overall, but missed more than half of them at 6 a.m.</p>
+          <p class="eyebrow">NJIT team project · Python</p>
+          <h1>Bike-sharing demand in D.C.</h1>
+          <p class="case-lede">I built a Random Forest in Python to identify high-demand hours for Capital Bikeshare. It led the four models our team tested with <strong>91.4% accuracy</strong> and an F1 score of 92.95% across 3,476 test hours.</p>
           <div class="case-links">
             <a href="#hourly">Compare all 24 hours</a>
             <a href="#models">Compare four models</a>
@@ -53,25 +53,38 @@
             <a href="#files">Get the Python files</a>
           </div>
         </div>
-        <figure class="morning">
-          <figcaption>Share of busy hours the model identified</figcaption>
-          <dl>
-            <div><dt>6 a.m.</dt><dd>48.4%</dd><dd class="bar" style="width:48.4%" aria-hidden="true"></dd><dd>31 of 64 busy hours</dd></div>
-            <div><dt>7 a.m.</dt><dd>97.8%</dd><dd class="bar" style="width:97.8%" aria-hidden="true"></dd><dd>90 of 92 busy hours</dd></div>
-          </dl>
+        <figure class="rental-pattern">
+          <figcaption>Average rentals by hour</figcaption>
+          <div class="pattern-key"><span>Workdays</span><span>Weekends and holidays</span></div>
+          <div class="rental-plot" aria-hidden="true">
+            <span class="tick" style="bottom:100%">600</span>
+            <span class="tick" style="bottom:66.667%">400</span>
+            <span class="tick" style="bottom:33.333%">200</span>
+            <span class="tick" style="bottom:0">0</span>
+            <svg viewBox="0 0 23 600" preserveAspectRatio="none">
+              <g transform="translate(0 600) scale(1 -1)">
+                <polyline class="workdays" points="0,36.8 1,16.6 2,8.7 3,4.9 4,5.4 5,24.9 6,102.5 7,290.6 8,477 9,241.5 10,135.4 11,158.2 12,200.8 13,198.4 14,183.6 15,201.3 16,293.1 17,525.3 18,492.2 19,348.4 20,249.7 21,186.3 22,138.4 23,88.7" />
+                <polyline class="weekends" points="0,90.8 1,69.5 2,53.2 3,25.8 4,8.3 5,8.7 6,18.7 7,43.4 8,105.7 9,171.6 10,255.9 11,315.3 12,366.3 13,372.7 14,364.6 15,358.8 16,352.7 17,323.5 18,281.1 19,231.7 20,174.7 21,142.1 22,116.1 23,85.9" />
+              </g>
+            </svg>
+            <span class="peak" style="left:34.783%;bottom:79.5%">477</span>
+            <span class="peak" style="left:73.913%;bottom:87.55%">525</span>
+            <div class="times"><span>12 a.m.</span><span>8 a.m.</span><span>5 p.m.</span><span>11 p.m.</span></div>
+          </div>
+          <p>On workdays, rentals averaged <strong>477 at 8 a.m.</strong> and <strong>525 at 5 p.m.</strong> On weekends and holidays, demand peaked at 1 p.m. with 373 rentals.</p>
         </figure>
       </div>
     </header>
     <main id="case-content">
       <section class="section" id="hourly" data-read-label="Hourly results" aria-labelledby="hourly-title">
-        <h2 id="hourly-title">How often did the model catch a busy hour?</h2>
-        <p>Of the 2,174 busy hours in the test period, the model identified 1,970 and missed 204. It also raised 95 false alarms, flagging hours with 130 rentals or fewer as busy.</p>
+        <h2 id="hourly-title">How accurate was the model by hour?</h2>
+        <p>I defined a busy hour as more than 130 rentals across the system. My Random Forest correctly classified 3,177 test hours, including 1,970 busy hours. At 5 p.m., it identified 135 of the 136 busy hours.</p>
         <div id="comparison" hidden>
           <fieldset>
             <legend>Compare by hour</legend>
-            <label><input type="radio" name="metric" value="recall" checked /> Share caught</label>
-            <label><input type="radio" name="metric" value="missed" /> Missed busy hours</label>
-            <label><input type="radio" name="metric" value="alarms" /> False alarms</label>
+            <label><input type="radio" name="metric" value="accuracy" checked /> Accuracy</label>
+            <label><input type="radio" name="metric" value="precision" /> Precision</label>
+            <label><input type="radio" name="metric" value="recall" /> Recall</label>
           </fieldset>
           <p id="measure" role="status"></p>
           <ul id="hour-bars" aria-labelledby="measure"></ul>
@@ -126,7 +139,7 @@
           </tbody>
         </table>
         <p>Precision tells us how often a busy-hour alert was right. Recall tells us what share of busy hours the model caught. F1 combines the two using their harmonic mean.</p>
-        <p>Our team recommended Random Forest as a starting point for planning. With 299 errors, it had the highest accuracy and F1. Logistic Regression caught <strong>113 more busy hours</strong> but raised <strong>154 more false alarms</strong>. Would catching those extra busy hours justify the cost of preparing for 154 quiet ones?</p>
+        <p>Our team recommended Random Forest as a starting point for planning because it led in accuracy and F1. K-Nearest Neighbors had the highest precision, while Logistic Regression identified the largest share of busy hours.</p>
       </section>
       <section class="section" id="costs" data-read-label="Cost calculator" aria-labelledby="cost-title">
         <h2 id="cost-title">Which model costs the least?</h2>
@@ -150,13 +163,13 @@
             <dl id="cost-totals" aria-label="Hypothetical total cost by model"></dl>
           </div>
         </div>
-        <p>Each total includes the cost of missed busy hours plus the cost of false alarms. Try raising the cost of a miss to $50 while keeping false alarms at $25. Logistic Regression’s 113 extra detections then outweigh its 154 extra false alarms.</p>
+        <p>Each total combines both costs. Try $50 for a missed busy hour and $25 for a false alarm to see how the ranking changes.</p>
       </section>
-      <section class="section case-intro" id="planning" data-read-label="Planning limits">
-        <h2>Would I rely on it for the morning rush?</h2>
+      <section class="section case-intro" id="planning" data-read-label="Demand planning">
+        <h2>Planning for peak demand</h2>
         <div class="case-intro-copy">
-          <p>I’d check my Random Forest’s 6 a.m. misses first. A crew preparing bikes for commuters could get too little warning on 33 mornings. At 7 a.m., the model missed only two busy hours, but eight false alarms could have sent a crew out unnecessarily.</p>
-          <p>I used weather observations from the hour in question. To plan ahead, I’d test the model with forecasts available when the crew makes its decision. I’d also need station inventories and trip locations to say where to move bikes.</p>
+          <p>I compared hourly rentals across 2011 and 2012. The two workday peaks suggest checking bike availability before the morning and evening rushes. On weekends and holidays, I’d focus on the sustained demand around midday.</p>
+          <p>I tested the model with weather observations from each hour. For advance planning, I’d test it with forecasts available when crews make their decisions and use station inventories and trip locations to identify where to move bikes.</p>
         </div>
       </section>
       <section class="section case-intro" id="method" data-read-label="Model and test">
@@ -164,7 +177,7 @@
         <div class="case-intro-copy">
           <p>I used pandas to put 17,379 hourly records from 2011 and 2012 in time order. I trained on the first 13,903 and reserved the last 3,476 for testing. The training median was 130 rentals. I counted an hour as busy only if rentals exceeded that number.</p>
           <p>I used calendar and weather data in scikit-learn. I left out casual and registered rider counts because adding them together gives the answer.</p>
-          <p>I tested eight combinations of settings across three 60-day validation periods within the training data. I used the F2 score to give missed busy hours more weight than false alarms. The selected model used 400 trees.</p>
+          <p>I tested eight combinations of settings across three 60-day validation periods within the training data. I chose the F2 score to give recall more weight than precision. The selected model used 400 trees.</p>
           <p>On the final test, tuning raised accuracy from 91.23% to <strong>91.40%</strong>. Of the 2,065 hours the model flagged as busy, 1,970 actually were. That gives it <strong>95.4% precision</strong>.</p>
         </div>
       </section>

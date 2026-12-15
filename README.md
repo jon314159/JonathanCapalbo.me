@@ -4,17 +4,17 @@ I’m earning my master’s in Business and Information Systems at NJIT. My back
 
 [Visit my portfolio](https://jonathancapalbo.me/)
 
-At Comcast/Xfinity, I used Power Automate to filter daily sales and schedule adherence reports for my team of 10 and send the results by email or Microsoft Teams. You can try the filters on a fictional report.
+I used Power Automate to filter daily sales and schedule adherence reports for my team of 10 and send the results by email or Microsoft Teams. You can try the filters on a fictional report.
 
 [Preview a daily report](https://jonathancapalbo.me/report-distribution.html#example)
 
-I also found that my Excel tracker was skipping entire days of sales. I fixed the formulas at work and later built a [five-minute demo](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough) with fictional sales data.
+I also found that my Excel tracker was skipping entire days of sales. I fixed the formulas and later built a [five-minute demo](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough) with fictional sales data.
 
 ## Explore the projects
 
 ### Chicago Food Inspections
 
-I built four Tableau dashboards for an NJIT team project with Camerun Hannah, Mostafa Moawad and Yovanny Moscoso Huaman. We used City of Chicago inspection records from 2019 through 2025. The dashboards let you compare outcomes by facility, risk, inspection type and ZIP code, and follow trends by month or year.
+I built four Tableau dashboards using City of Chicago inspection records from 2019 through 2025. I worked with Camerun Hannah, Mostafa Moawad and Yovanny Moscoso Huaman. The dashboards let you compare outcomes by facility, risk, inspection type and ZIP code, and follow trends by month or year.
 
 [Read the case study](https://jonathancapalbo.me/chicago-food-inspections.html) · [Download the four-dashboard Tableau workbook](downloads/Chicago_Food_Inspections.twbx) · [Validation totals](downloads/Chicago_Food_Inspections_Validation.json) · [Four dashboards on Tableau Public](https://public.tableau.com/app/profile/jonathan.capalbo/viz/Chicago_Food_Inspections_17926114522930/3Geography)
 
@@ -24,7 +24,7 @@ Among [routine visits to high-risk restaurants](https://jonathancapalbo.me/chica
 
 ### Bike-sharing demand analysis
 
-For an NJIT team project, I trained a Random Forest in Python to identify high-demand hours for Capital Bikeshare in Washington, D.C. It achieved 91.4% accuracy and the highest F1 score among the four models our team tested. The case study compares workday and weekend demand and lets you try different cost assumptions for all four models.
+I trained a Random Forest in Python to identify high-demand hours for Capital Bikeshare in Washington, D.C. It achieved 91.4% accuracy and the highest F1 score among the four models our team tested. The case study compares workday and weekend demand and lets you try different cost assumptions for all four models.
 
 [Compare results by hour](bike-sharing.html#hourly) · [Python script](downloads/bike_sharing_random_forest.py) · [Package versions](downloads/bike_requirements.txt) · [UCI Bike Sharing dataset](https://doi.org/10.24432/C5W894)
 
@@ -42,9 +42,9 @@ I used AI to help build a Tableau dashboard and a React version for the browser.
 
 The browser view uses React and ReactDOM 18.3.1, served from `assets/vendor/react-18.3.1` with their MIT license. Serve the site over HTTP to load the JSON dataset. There’s no build step. Visitors can still read the totals, view the Tableau export and download the files if JavaScript or the dataset fails to load.
 
-### NJIT Registrar ServiceNow Portal
+### ServiceNow Registrar Portal
 
-In a ServiceNow lab at NJIT, I built a searchable portal and organized 42 articles into 12 categories. I rewrote the registration guide to explain common Banner errors, including who to contact about a hold.
+I built a searchable portal prototype and organized 42 articles into 12 categories. I rewrote the registration guide to explain common Banner errors, including who to contact about a hold.
 
 [Read the case study](https://jonathancapalbo.me/servicenow-njit-registrar.html)
 
@@ -58,7 +58,7 @@ The proposed refund policy allows staff to split an approved amount across entri
 
 ### Movie Rental Database
 
-For my undergraduate database final, I built an Oracle database that tracks each copy of a movie separately. A read-only SQL view lists the copies still on loan.
+I built an Oracle database that tracks each copy of a movie separately. A read-only SQL view lists the copies still on loan.
 
 The public copy uses fictional customer details. It passed 43 checks, but I could still open two rentals for the same copy at once or enter a return before checkout. I used AI to help write a separate script that blocks both cases. All 20 tests for the revision passed on Oracle AI Database 26ai Free (23.26.3.0.0). I tested one session at a time and didn’t measure performance.
 

@@ -47,46 +47,39 @@
     "chicago": {
       "name": "Chicago Food Inspections | Tableau",
       "url": "https://jonathancapalbo.me/chicago-food-inspections.html",
-      "scope": "Academic team project | Real-world public data",
       "description": "Built four Tableau dashboards to analyze 123,673 Chicago food inspections by year, facility type and ZIP code. The failure rate among evaluated inspections fell 3.8 percentage points from 2023 to 2025."
     },
     "bike-sharing": {
       "name": "Bike Sharing Demand Analysis | Python, pandas, scikit-learn",
       "url": "https://jonathancapalbo.me/bike-sharing.html",
-      "scope": "NJIT graduate team project",
       "description": "Built and tuned a random forest classifier using 17,379 hourly bike rental records. The model identified 90.6% of high-demand hours in the test set."
     },
     "job-search": {
-      "name": "Private Job-Search Operations System",
-      "scope": "Independent project | Customized private fork",
-      "description": "Customized a private Python-based workflow to check duplicate jobs, verify source evidence and resume versions, and record application status only after confirmation.",
+      "name": "Job Application Tracking | Python",
+      "description": "Adapted a Python workflow to flag duplicate job postings, check sources and resume versions, and confirm submissions before updating application records.",
       "url": "https://jonathancapalbo.me/job-search-operations.html"
     },
     "arcade": {
       "name": "Arcade Operations Ticketing Modernization",
       "url": "https://jonathancapalbo.me/arcade-ticketing-evidence.html",
-      "scope": "Self-directed planning study",
-      "description": "Wrote 10 requirements and drafted 14 acceptance tests for a proposed ticketing system. Flagged how the choice of time zone would affect daily counts for tickets closed at midnight."
+      "description": "Wrote 10 requirements and drafted 14 acceptance tests for a fictional arcade’s ticketing system. Flagged how the choice of time zone would affect daily counts for tickets closed at midnight."
     },
     "servicenow": {
-      "name": "NJIT Registrar ServiceNow Portal",
+      "name": "ServiceNow Registrar Portal",
       "url": "https://jonathancapalbo.me/servicenow-njit-registrar.html",
-      "scope": "NJIT coursework | ServiceNow lab",
-      "description": "Configured a searchable registrar portal and organized 42 articles into 12 categories. Rewrote the course registration guide to explain common errors and where students could get help."
+      "description": "Configured a searchable portal prototype and organized 42 articles into 12 categories. Rewrote the registration guide to explain common Banner errors and where students could get help."
     },
     "sql": {
       "name": "Movie Rental Database | Oracle SQL",
       "url": "https://jonathancapalbo.me/sql-movie-rental.html",
-      "scope": "Academic final project",
       "description": "Designed six related tables and wrote an Oracle SQL view to identify unreturned movie rentals."
     },
     "excel": {
-      "name": "Excel Activity Reporting",
+      "name": "Activity Reporting: Excel and Tableau",
       "url": "https://jonathancapalbo.me/sales-activity-tracker.html",
-      "scope": "Portfolio reconstruction | Fictional data",
       "description": {
-        "business-analysis": "Built a separate Excel workbook modeled on my workplace tracker and checked monthly totals against daily entries using 465 fictional records.",
-        "reporting-operations": "Rebuilt a workplace tracker with 465 fictional records, added input validation and checked monthly totals against daily entries."
+        "business-analysis": "Rebuilt an Excel sales tracker with 465 fictional records. Checked monthly totals against daily entries and verified the Tableau dashboard against the same records.",
+        "reporting-operations": "Rebuilt an Excel sales tracker with 465 fictional records, added input validation and checked monthly totals against daily entries."
       }
     }
   },
@@ -103,12 +96,12 @@
       "layout": "experience-first",
       "headline": "Business Systems Analysis | IT Project Coordination &amp; Application Support",
       "portfolio_fragment": "business-analyst",
-      "summary": "At Comcast, I used Power Automate to send daily sales and schedule adherence reports to a team of 10. I’m earning my master’s in Business and Information Systems at NJIT and looking for a full-time role in business analysis or systems support.",
+      "summary": "I used Power Automate to send daily sales and schedule adherence reports to a team of 10. I’m earning my master’s in Business and Information Systems at NJIT and looking for a full-time role in business analysis or systems support.",
       "skills": [
-        "<b>Business analysis projects</b> | Process mapping, requirements, user stories, acceptance criteria and test planning.",
-        "<b>Workplace tools</b> | Microsoft 365, SharePoint, OneNote, CSG, Power Automate and Excel.",
-        "<b>Project support</b> | Smartsheet escalation forms at work. Microsoft Project schedules and dependencies in coursework.",
-        "<b>Data and systems projects</b> | Oracle SQL joins and views, Tableau dashboards, ServiceNow Knowledge Management and Service Portal."
+        "<b>Business analysis</b> | Process mapping, requirements, user stories, acceptance criteria and test planning.",
+        "<b>Operations tools</b> | Microsoft 365, SharePoint, OneNote, CSG, Power Automate and Excel.",
+        "<b>Project support</b> | Smartsheet escalation forms, scheduling and task dependencies in Microsoft Project.",
+        "<b>Data and systems</b> | Oracle SQL joins and views, Tableau dashboards, ServiceNow Knowledge Management and Service Portal."
       ],
       "project_order": [
         "servicenow",
@@ -122,13 +115,12 @@
       "layout": "experience-first",
       "headline": "Reporting &amp; Operations Analysis | Excel, Tableau &amp; SQL",
       "portfolio_fragment": "reporting-analyst",
-      "summary": "At Comcast, I automated delivery of daily sales and schedule adherence reports for a team of 10. I’m earning my master’s in Business and Information Systems at NJIT and looking for a full-time role in reporting or operations analysis.",
+      "summary": "I automated delivery of daily sales and schedule adherence reports for a team of 10. I’m earning my master’s in Business and Information Systems at NJIT and looking for a full-time role in reporting or operations analysis.",
       "skills": [
-        "<b>Workplace Excel</b> | Advanced formulas, VBA macros and spreadsheet testing.",
-        "<b>Excel projects and coursework</b> | SUMIF/COUNTIF, cross-sheet formulas and input validation in portfolio work. PivotTables in coursework.",
-        "<b>SQL and Tableau (academic projects)</b> | Oracle joins, keys, constraints and views. Tableau dashboards, filters and trend analysis.",
-        "<b>Python (academic projects)</b> | pandas, scikit-learn, data validation, classification, hyperparameter tuning and model evaluation.",
-        "<b>Operations tools (workplace)</b> | Power Automate, Microsoft 365, SharePoint, Smartsheet forms, OneNote and CSG."
+        "<b>Excel</b> | Advanced formulas across worksheets, SUMIF, SUMIFS, COUNTIF, PivotTables, VBA macros, input validation and spreadsheet testing.",
+        "<b>SQL and Tableau</b> | Oracle joins, keys, constraints and views. Tableau dashboards, filters and trend analysis.",
+        "<b>Python</b> | pandas, scikit-learn, data validation, classification, hyperparameter tuning and model evaluation.",
+        "<b>Operations tools</b> | Power Automate, Microsoft 365, SharePoint, Smartsheet forms, OneNote and CSG."
       ],
       "project_order": [
         "chicago",
@@ -143,13 +135,12 @@
       "headline": "Data Analysis | Python, SQL, Tableau &amp; Excel",
       "portfolio_fragment": "reporting-analyst",
       "experience_variant": "reporting-operations",
-      "summary": "At Comcast, I automated daily reporting for a team of 10 and corrected Excel formulas that undercounted monthly results. In academic projects, I used Python to classify bike rental demand and built Tableau dashboards to analyze Chicago food inspections.",
+      "summary": "I used Python to classify bike rental demand and built Tableau dashboards to analyze Chicago food inspections. I also automated daily reporting for a team of 10 and corrected Excel formulas that undercounted monthly sales.",
       "skills": [
-        "<b>Python (academic projects)</b> | pandas, scikit-learn, data validation, classification, hyperparameter tuning and model evaluation.",
-        "<b>SQL and Tableau (academic projects)</b> | Oracle joins, keys, constraints and views. Tableau dashboards, filters and trend analysis.",
-        "<b>Workplace Excel</b> | Advanced formulas, VBA macros and spreadsheet testing.",
-        "<b>Excel projects and coursework</b> | SUMIF/COUNTIF, cross-sheet formulas and input validation in portfolio work. PivotTables in coursework.",
-        "<b>Operations tools (workplace)</b> | Power Automate, Microsoft 365, SharePoint, Smartsheet forms, OneNote and CSG."
+        "<b>Python</b> | pandas, scikit-learn, data validation, classification, hyperparameter tuning and model evaluation.",
+        "<b>SQL and Tableau</b> | Oracle joins, keys, constraints and views. Tableau dashboards, filters and trend analysis.",
+        "<b>Excel</b> | Advanced formulas across worksheets, SUMIF, SUMIFS, COUNTIF, PivotTables, VBA macros, input validation and spreadsheet testing.",
+        "<b>Operations tools</b> | Power Automate, Microsoft 365, SharePoint, Smartsheet forms, OneNote and CSG."
       ],
       "project_order": [
         "bike-sharing",

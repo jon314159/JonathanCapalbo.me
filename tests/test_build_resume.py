@@ -52,6 +52,9 @@ class ResumeBuildTests(unittest.TestCase):
             text = " ".join(page.extract_text().split())
             self.assertEqual(text, " ".join(pdf.pages[0].extract_text().split()))
             self.assertNotRegex(text, r"\d{3}[) .-]*\d{3}[ .-]*\d{4}")
+            self.assertNotRegex(text, r"(?i)\b(academic|coursework|workplace|self-directed|at work|at Comcast|team project|portfolio reconstruction)\b")
+            self.assertIn("Comcast / Xfinity", text)
+            self.assertIn("New Jersey Institute of Technology", text)
 
     def test_project_details_without_an_order(self):
         self.business.pop("project_order")
@@ -59,7 +62,7 @@ class ResumeBuildTests(unittest.TestCase):
         build_resume.build("business-analysis")
         text = PdfReader(self.output).pages[0].extract_text()
         self.assertIn("Arcade Operations Ticketing Modernization", text)
-        self.assertNotIn("NJIT Registrar ServiceNow Portal", text)
+        self.assertNotIn("ServiceNow Registrar Portal", text)
         self.assertEqual(self.other.read_bytes(), b"previous download")
 
     def test_second_variant_overflow_preserves_all_downloads(self):

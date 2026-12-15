@@ -2,9 +2,9 @@
 
 ## Why I built the demo
 
-At Comcast/Xfinity, I used Excel to track my sales goals. Some sales I’d already logged were missing from the monthly total. I traced the problem to formulas that skipped entire days and corrected them.
+Some sales I’d already logged in Excel were missing from the monthly total. I traced the problem to formulas that skipped entire days and corrected them.
 
-I rebuilt the tracker with fictional data for this portfolio. I also made a smaller workbook so you can try the fix without working through all 31 daily tabs.
+I rebuilt the tracker with fictional data. I also made a smaller workbook so you can try the fix without working through all 31 daily tabs.
 
 [Walk through the five-minute formula demo](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough) · [Download the formula demo (Excel)](../downloads/July_Formula_Demo.xlsx) · [Download the full tracker (Excel)](../downloads/Fictional_Sales_Activity_Tracker.xlsx)
 
@@ -14,7 +14,7 @@ Copy B9 into B8. The `SUMIFS` formula counts sales on or after July 1 and before
 
 ## Comparing the same records in Tableau and React
 
-I used AI to help build the Tableau workbook and the React browser version for this portfolio. I tested their filters and checked both against the 465 fictional records in Excel. My Chicago food inspections dashboards were a separate Tableau project for class.
+I used AI to help build a Tableau workbook and a React browser version of the demo. I tested their filters and checked both against the 465 fictional records in Excel.
 
 - [Packaged Tableau workbook](../downloads/Activity_Outcomes_Daily_Target_Review.twbx), with its fictional CSV included
 - [Native Tableau export](../assets/images/tableau-activity-review.png)
@@ -41,7 +41,7 @@ The [full workbook](../downloads/Fictional_Sales_Activity_Tracker.xlsx) has 35 s
 
 Start on the **Dashboard** to compare daily sales and monthly product totals with their goals. To check a figure, open **Monthly Summary** and find that day’s row. Each row links to a tab from **Day 01** through **Day 31**. Each daily tab holds up to 20 entries in a filterable table, with totals by product alongside it.
 
-The blue cells on **Settings** hold the month, product names, goals and points per unit. **Read Me** explains how to change the sample and lists the workplace information I left out.
+The blue cells on **Settings** hold the month, product names, goals and points per unit. **Read Me** explains how to change the sample and lists the information I left out.
 
 ### Changing the month and goals
 

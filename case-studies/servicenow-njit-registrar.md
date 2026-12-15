@@ -1,8 +1,8 @@
-# NJIT Registrar ServiceNow Portal
+# ServiceNow Registrar Portal
 
 ## The project
 
-For an NJIT course, I built a registrar home page in a temporary ServiceNow lab. I organized 42 articles into 12 categories and revised the guide to registering for classes in Banner. The lab has since closed. The [public case study](https://jonathancapalbo.me/servicenow-njit-registrar.html) includes a screenshot of the portal and a recreated excerpt from the guide.
+I built a prototype registrar portal in ServiceNow. I organized 42 articles into 12 categories and revised the guide to registering for classes in Banner. The [public case study](https://jonathancapalbo.me/servicenow-njit-registrar.html) includes a screenshot of the portal and a recreated excerpt from the guide.
 
 ## Finding an article
 
@@ -29,7 +29,7 @@ In version 3.0 of **How to Register for Classes Using Banner**, I put a checklis
 
 I recreated the checklist and two error messages for the case study. The excerpt leaves out the full registration procedure and the earlier version of the article.
 
-## Publishing in the lab
+## Managing article versions
 
 I drafted and published the guide in ServiceNow Knowledge Management. When I published version 3.0, I marked the previous version as outdated. ServiceNow kept the earlier version in its history while the portal displayed the new one.
 
@@ -37,4 +37,4 @@ I drafted and published the guide in ServiceNow Knowledge Management. When I pub
 
 The screenshot shows the search box, a link to all 42 articles and the office information. It contains no student records or production data. I left out internal user details and adapted some of the instructions for the public example. Check with NJIT’s registrar for current instructions.
 
-My lab work covered the portal and its articles. I didn’t build request forms or catalog items. I also didn’t deploy the portal, test it with students or measure whether the revised guide made it easier to register.
+The prototype covered the portal and its articles. I didn’t build request forms or catalog items. I also didn’t deploy the portal, test it with students or measure whether the revised guide made it easier to register.

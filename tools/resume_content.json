@@ -37,6 +37,13 @@
           "Created recurring calendar events and wrote a script to add event details from emails.",
           "Built Power Automate flows for a team of 10 to filter daily sales and adherence reports. Scheduled delivery by email and Microsoft Teams so coworkers spent less time finding reports.",
           "Tested an Excel activity tracker and fixed formulas that skipped days in monthly totals. Updated the tracker to handle missing values and malformed records."
+        ],
+        "recruiter-profile": [
+          "Built Power Automate flows to deliver filtered sales and schedule adherence reports by email and Microsoft Teams. Teammates spent less time finding their daily numbers.",
+          "Fixed Excel formulas that skipped days in monthly totals. Tested how sales counted toward goals and updated the tracker to handle missing values and malformed records.",
+          "Set up confirmation emails and checked dates and filters on report screenshots in Teams.",
+          "Investigated account and system issues by checking records against service policies and consulting internal support teams. Documented decisions and next steps in CSG for handoffs.",
+          "Created recurring calendar events and wrote a script to add event details from emails."
         ]
       }
     },
@@ -61,6 +68,10 @@
         "project-coordination": [
           "Prioritized and routed emails about state unemployment benefits. Recorded case details for handoffs and explained next steps.",
           "Wrote OneNote guides to fill gaps in team instructions. Documented task steps, where to find reference material and who could handle escalations."
+        ],
+        "recruiter-profile": [
+          "Wrote OneNote guides covering task steps, reference materials and escalation contacts.",
+          "Prioritized and routed emails about state unemployment benefits. Recorded case details for handoffs and explained next steps."
         ]
       }
     }
@@ -130,7 +141,6 @@
   "variants": {
     "business-analysis": {
       "output": "downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf",
-      "alias": "resume.pdf",
       "layout": "experience-first",
       "headline": "Business Systems Analysis | IT Project Coordination &amp; Application Support",
       "portfolio_fragment": "business-analyst",
@@ -205,6 +215,36 @@
         "<b>Documentation</b> | OneNote, CSG account records, SharePoint, Word and PowerPoint."
       ],
       "portfolio_fragment": "project-coordinator"
+    },
+    "recruiter-profile": {
+      "output": "resume.pdf",
+      "layout": "experience-first",
+      "headline": "Business Analysis &amp; Reporting Automation | Excel, SQL, Tableau &amp; Power Automate",
+      "portfolio_fragment": "projects",
+      "summary": "Automated daily report delivery for a Comcast team of 10 and corrected monthly sales totals in Excel. Used Tableau in a university study of Chicago food inspections by ZIP code and year.",
+      "skills": [
+        "<b>Business analysis</b> | Process mapping, requirements analysis, user stories, acceptance criteria, requirements traceability and test planning.",
+        "<b>Reporting</b> | Excel PivotTables, lookup formulas, VBA macros, Tableau calculated fields and filters.",
+        "<b>Data projects</b> | Built an Oracle SQL view that joined movie, copy and rental records to find unreturned copies. Used Python, pandas and scikit-learn to classify bike rental demand.",
+        "<b>Project coordination</b> | Used Microsoft 365, SharePoint and Smartsheet escalation forms. Tracked deadlines and dependencies in Microsoft Project exercises."
+      ],
+      "project_details": [
+        {
+          "name": "Chicago Food Inspections | Tableau",
+          "url": "https://jonathancapalbo.me/chicago-food-inspections.html",
+          "description": "Built four Tableau dashboards from 123,673 inspection records. Calculated failure rates using the 103,614 visits with a pass, conditional pass or fail result. The citywide failure rate fell 3.8 percentage points from 2023 to 2025."
+        },
+        {
+          "name": "Arcade Operations Ticketing Modernization",
+          "url": "https://jonathancapalbo.me/arcade-ticketing-evidence.html",
+          "description": "Mapped a fictional arcade’s repair process. Drafted 10 requirements and 14 user acceptance test cases, including a check that failed repairs go back to the same technician."
+        },
+        {
+          "name": "ServiceNow Registrar Portal",
+          "url": "https://jonathancapalbo.me/servicenow-njit-registrar.html",
+          "description": "Configured a searchable lab prototype with 42 registrar articles in 12 categories. Rewrote registration instructions to explain common Banner errors and where students could get help."
+        }
+      ]
     }
   }
 }

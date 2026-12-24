@@ -21,22 +21,33 @@ class ResumeBuildTests(unittest.TestCase):
         self.business = data["variants"]["business-analysis"]
         self.reporting = data["variants"]["reporting-operations"]
         self.output = self.root / self.business["output"]
-        self.alias = self.root / self.business["alias"]
+        self.profile = self.root / "resume.pdf"
         self.other = self.root / self.reporting["output"]
         self.analyst = self.root / data["variants"]["data-analyst"]["output"]
         self.project = self.root / "downloads/Jonathan_Capalbo_Project_Coordination_Resume.pdf"
-        self.downloads = (self.output, self.alias, self.other, self.analyst, self.project)
+        self.downloads = (self.output, self.profile, self.other, self.analyst, self.project)
         self.output.parent.mkdir(parents=True)
         for path in self.downloads:
             path.write_bytes(b"previous download")
 
-    def test_current_variants_and_alias(self):
+    def test_business_rebuild_preserves_recruiter_profile(self):
+        build_resume.build("business-analysis")
+        self.assertEqual(self.profile.read_bytes(), b"previous download")
+        self.assertIn("Comcast / Xfinity", PdfReader(self.output).pages[0].extract_text())
+
+    def test_recruiter_profile_rebuild_preserves_named_downloads(self):
+        build_resume.build("recruiter-profile")
+        self.assertIn("Business Analysis & Reporting Automation", PdfReader(self.profile).pages[0].extract_text())
+        for path in self.downloads:
+            if path != self.profile:
+                self.assertEqual(path.read_bytes(), b"previous download")
+
+    def test_current_variants(self):
         build_resume.build()
-        self.assertEqual(self.output.read_bytes(), self.alias.read_bytes())
         site = Path(__file__).resolve().parents[1]
-        self.assertEqual((site / self.business["output"]).read_bytes(), (site / self.business["alias"]).read_bytes())
         for path, fragment in (
             (self.output, "business-analyst"),
+            (self.profile, "projects"),
             (self.other, "reporting-analyst"),
             (self.analyst, "reporting-analyst"),
             (self.project, "project-coordinator"),
@@ -68,10 +79,25 @@ class ResumeBuildTests(unittest.TestCase):
             self.assertNotRegex(summary, r"(?i)\b(I|my|we|our|practiced)\b")
             experience, projects = rest.split(" SELECTED PROJECTS ")
             first = experience.split("Remote - ", 1)[1].split(" - ", 1)[0]
-            expected = {self.output: "account", self.other: "Power Automate", self.analyst: "Excel", self.project: "CSG"}
+            expected = {
+                self.output: "account",
+                self.profile: "Power Automate",
+                self.other: "Power Automate",
+                self.analyst: "Excel",
+                self.project: "CSG",
+            }
             self.assertIn(expected[path], first)
             self.assertNotIn("risk register", experience)
             self.assertEqual("risk register" in projects.split(" SKILLS ")[0], path == self.project)
+            if path == self.profile:
+                self.assertIn("Comcast team of 10", summary)
+                self.assertIn("university study", summary)
+                self.assertTrue(projects.startswith("Chicago Food Inspections"))
+                self.assertIn("103,614 visits", projects)
+                self.assertIn("fictional arcade", projects)
+                self.assertIn("14 user acceptance test cases", projects)
+                self.assertIn("lab prototype", projects)
+                self.assertNotIn("scikit-learn", experience)
             if path == self.project:
                 self.assertTrue(projects.startswith("Office Renovation"))
                 self.assertIn("simulated office renovation", projects)
@@ -102,9 +128,10 @@ class ResumeBuildTests(unittest.TestCase):
         for path in self.downloads:
             self.assertEqual(path.read_bytes(), b"previous download")
 
-    def test_missing_links_preserve_download_and_alias(self):
+    def test_missing_links_preserve_all_downloads(self):
         with patch.object(build_resume, "link", side_effect=lambda label, url: label):
-            with self.assertRaisesRegex(ValueError, "missing or unexpected links"):
-                build_resume.build("business-analysis")
-        self.assertEqual(self.output.read_bytes(), b"previous download")
-        self.assertEqual(self.alias.read_bytes(), b"previous download")
+            for variant in ("business-analysis", "recruiter-profile"):
+                with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, "missing or unexpected links"):
+                    build_resume.build(variant)
+        for path in self.downloads:
+            self.assertEqual(path.read_bytes(), b"previous download")

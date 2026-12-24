@@ -1,7 +1,7 @@
 const masthead = document.querySelector('.portfolio-header');
 const sectionLinks = [...document.querySelectorAll('.portfolio-header nav a[href^="#"]')];
 const sections = [...document.querySelectorAll('main [id]')].filter(section =>
-  sectionLinks.some(link => link.hash === `#${section.id}`)
+  section.id === 'resumes' || sectionLinks.some(link => link.hash === `#${section.id}`)
 );
 
 function headerOffset() {

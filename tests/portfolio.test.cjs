@@ -37,13 +37,90 @@ async function visit(t, file, {width = 1366, height = 840, intercept, javaScript
   return page;
 }
 
+const profileResume = origin + '/resume.pdf';
+const roleResumes = ['Business_Analyst', 'Reporting_Operations', 'Data_Analyst', 'Project_Coordination'].map(
+  role => origin + '/downloads/Jonathan_Capalbo_' + role + '_Resume.pdf');
+
+test('the homepage offers the main résumé first and four role choices without JavaScript', async t => {
+  const page = await visit(t, '', {width: 320, javaScriptEnabled: false});
+  const mainLinks = page.locator('.portfolio-header .nav-resume, .portrait-introduction a[download]');
+  assert.deepEqual(await mainLinks.allTextContents(), ['Résumé', 'Download résumé (PDF)']);
+  for (const link of await mainLinks.all()) {
+    assert.ok(await link.isVisible());
+    assert.equal(await link.evaluate(a => a.href), profileResume);
+    assert.equal(await link.getAttribute('download'), 'Jonathan_Capalbo_Resume.pdf');
+  }
+  await page.getByRole('link', {name: 'Résumés by role', exact: true}).click();
+  assert.equal(new URL(page.url()).hash, '#resumes');
+  const choices = page.locator('#resumes a[download]:visible');
+  assert.deepEqual(await choices.evaluateAll(links => links.map(a => a.href)), [profileResume, ...roleResumes]);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  for (const width of [320, 768, 1366]) {
+    await page.setViewportSize({width, height: 840});
+    const targets = page.locator('.portfolio-header .nav-resume, .resume-actions a, #resumes a');
+    assert.ok(await targets.evaluateAll(links => links.every(a => {
+      const box = a.getBoundingClientRect();
+      return box.left >= 0 && box.right <= innerWidth && box.width >= 44 && box.height >= 44 &&
+        a.scrollWidth <= a.clientWidth + 1;
+    })), 'Enlarged résumé links at ' + width);
+  }
+});
+
+test('the role link leads keyboard users to the résumé choices without marking Contact current', async t => {
+  const page = await visit(t, '', {height: 1080});
+  const jump = page.getByRole('link', {name: 'Résumés by role', exact: true});
+  await jump.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(origin + '/#resumes');
+  await page.keyboard.press('Tab');
+  const first = page.locator('#resumes a[download]').first();
+  assert.ok(await first.evaluate(a => a.matches(':focus-visible') && getComputedStyle(a).outlineStyle !== 'none'));
+  assert.ok((await first.boundingBox()).y >= (await page.locator('.portfolio-header').boundingBox()).height);
+  assert.equal(await page.locator('nav a[aria-current="location"]').count(), 0);
+  await page.getByRole('link', {name: 'Contact', exact: true}).click();
+  await page.locator('nav a[href="#contact"][aria-current="location"]').waitFor();
+});
+
+test('résumé clicks distinguish all five files and retain their source and role', async t => {
+  const page = await visit(t, '');
+  const actions = ['resume-consolidated', 'resume-business-systems', 'resume-reporting-operations',
+    'resume-data-analyst', 'resume-project-coordination'];
+  const choices = page.locator('#resumes a[download]');
+  const labels = await choices.evaluateAll(links => links.map(a => a.dataset.goatcounterClick));
+  assert.deepEqual(labels, actions.map(action => 'click/' + action + '/from/home'));
+  const titles = await choices.evaluateAll(links => links.map(a => a.dataset.goatcounterTitle));
+  assert.match(titles[0], /Consolidated/);
+  assert.match(titles[1], /Business systems/);
+  assert.equal(new Set(titles).size, 5);
+  for (const link of await page.locator('a[href="/resume.pdf"]').all()) {
+    assert.equal(await link.getAttribute('data-goatcounter-click'), labels[0]);
+    assert.equal(await link.getAttribute('data-goatcounter-no-session'), '1');
+  }
+  await page.locator('.role-links a[href="#business-analyst"]').click();
+  const suffix = '/from/home/role/business-analyst';
+  await page.locator('#business-analyst a[data-goatcounter-click="click/resume-business-systems' + suffix + '"]').waitFor();
+  assert.equal(await page.locator('.nav-resume').getAttribute('data-goatcounter-click'), 'click/resume-consolidated' + suffix);
+  assert.equal(await page.locator('.nav-resume').getAttribute('href'), '/resume.pdf');
+  await page.goto(origin + '/servicenow-njit-registrar.html?role=systems-operations');
+  assert.equal(await page.locator('.nav-resume').getAttribute('data-goatcounter-click'),
+    'click/resume-business-systems/from/servicenow-njit-registrar/role/systems-operations');
+});
+
 test('résumé downloads match the role choices and project pages', async t => {
-  const page = await visit(t, '', {width: 320});
-  const urls = ['Business_Analyst', 'Reporting_Operations', 'Data_Analyst', 'Project_Coordination'].map(
-    role => origin + '/downloads/Jonathan_Capalbo_' + role + '_Resume.pdf');
+  const page = await visit(t, '#resumes', {width: 320});
+  const urls = roleResumes;
   const destinations = selector => page.locator(selector).evaluateAll(links => links.map(link => link.href));
-  await page.locator('nav a[href="#resumes"]').click();
-  assert.deepEqual(await destinations('#resumes a[download]:visible'), urls);
+  assert.deepEqual(await destinations('#resumes a[download]:visible'), [profileResume, ...urls]);
+  // Browser-managed downloads bypass the offline route. Fetch the files inside the intercepted page.
+  const files = await page.locator('#resumes a[download]').evaluateAll(links => Promise.all(links.map(async link => {
+    const response = await fetch(link.href);
+    return {status: response.status, bytes: Array.from(new Uint8Array(await response.arrayBuffer()))};
+  })));
+  for (const [index, url] of [profileResume, ...urls].entries()) {
+    assert.equal(files[index].status, 200, url);
+    assert.deepEqual(Buffer.from(files[index].bytes), fs.readFileSync(path.join(root, new URL(url).pathname)), url);
+  }
   await page.locator('.role-links a[href="#reporting-analyst"]').click();
   assert.deepEqual(await destinations('#reporting-analyst a[download]:visible'), urls.slice(1, 3));
   const event = 'click/resume-data-analyst/from/home/role/reporting-analyst';
@@ -58,13 +135,6 @@ test('résumé downloads match the role choices and project pages', async t => {
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Tab');
   assert.ok(await project.evaluate(link => link.matches(':focus-visible')));
-  // Browser-managed downloads bypass the offline route. Fetch this link inside the intercepted page.
-  const payload = await project.evaluate(async link => {
-    const response = await fetch(link.href);
-    return {status: response.status, bytes: Array.from(new Uint8Array(await response.arrayBuffer()))};
-  });
-  assert.equal(payload.status, 200);
-  assert.deepEqual(Buffer.from(payload.bytes), fs.readFileSync(path.join(root, new URL(urls[3]).pathname)));
   for (const [name, nav] of [
     ['bike-sharing', 2], ['sql-movie-rental', 2], ['chicago-food-inspections', 1],
     ['report-distribution', 1], ['sales-activity-tracker', 1], ['job-search-operations', 1],

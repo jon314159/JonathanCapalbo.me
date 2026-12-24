@@ -30,9 +30,12 @@
       action = 'tableau-public';
       title = 'Tableau Public dashboard';
     } else if (['jonathancapalbo.me', 'www.jonathancapalbo.me'].includes(target.hostname)) {
-      if (['/resume.pdf', '/downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf'].includes(target.pathname)) {
-        action = 'resume-default';
-        title = 'Business analyst resume link';
+      if (target.pathname === '/resume.pdf') {
+        action = 'resume-consolidated';
+        title = 'Consolidated resume link';
+      } else if (target.pathname === '/downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf') {
+        action = 'resume-business-systems';
+        title = 'Business systems resume link';
       } else if (target.pathname === '/downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf') {
         action = 'resume-reporting-operations';
         title = 'Reporting / operations resume link';

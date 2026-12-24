@@ -8,7 +8,7 @@
     {% if page.case_study %}<meta name="robots" content="noindex,follow" />{% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=70" />
     <link rel="stylesheet" href="{{ '/assets/css/case-opening.css' | relative_url }}?v=2" />
-    <script src="{{ '/assets/js/analytics.js' | relative_url }}?v=3" defer></script>
+    <script src="{{ '/assets/js/analytics.js' | relative_url }}?v=5" defer></script>
   </head>
   <body class="case-study-page" id="top">
     <a class="skip-link" href="#notes">Skip to content</a>
@@ -19,7 +19,7 @@
           <a href="{{ '/#projects' | relative_url }}">Work</a>
           <a href="{{ '/#experience' | relative_url }}">Experience</a>
           <a href="{{ '/#contact' | relative_url }}">Contact</a>
-          <a class="nav-resume" href="{{ '/#resumes' | relative_url }}">Résumés</a>
+          <a class="nav-resume" href="{{ '/resume.pdf' | relative_url }}" download="Jonathan_Capalbo_Resume.pdf" aria-label="Résumé (PDF download)">Résumé</a>
         </nav>
       </div>
     </header>
@@ -29,6 +29,7 @@
       <a class="project-link" href="{{ page.case_study | relative_url }}">Read the full case study</a>
       {% endif %}
       {{ content }}
+      <a class="button button-secondary" href="{{ '/#resumes' | relative_url }}">Résumés by role</a>
     </main>
 
     <footer>

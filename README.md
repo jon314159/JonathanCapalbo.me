@@ -78,7 +78,11 @@ I adapted Mads Lorentzen’s AI Job Search to check job listings, tailor résum�
 
 ## Résumés
 
-- [Business analysis and business systems (default)](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf)
+[Download résumé (PDF)](https://jonathancapalbo.me/resume.pdf)
+
+### Role-specific versions
+
+- [Business analysis and business systems](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf)
 - [Reporting and operations](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf)
 - [Data analyst](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Data_Analyst_Resume.pdf)
 - [Project coordination](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Project_Coordination_Resume.pdf)

@@ -102,6 +102,41 @@
 .portrait-introduction a:hover { color: white; }
 .portrait-introduction a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.resume-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-page a.resume-download {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .7rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--blue-dark);
+  color: white;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-page a.resume-download:hover { text-decoration: underline; text-underline-offset: .18em; }
+.portrait-introduction a.resume-download { color: var(--navy); background: var(--navy-link); }
+
 .portrait-introduction .portrait-specialty {
   margin-bottom: .56em;
   color: var(--paper-bright);

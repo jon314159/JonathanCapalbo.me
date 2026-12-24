@@ -22,6 +22,7 @@ class Page(HTMLParser):
         self.urls = []
         self.robots = set()
         self.project_links = []
+        self.resume_links = []
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
@@ -34,6 +35,8 @@ class Page(HTMLParser):
             self.robots.update(v.strip() for v in attrs["content"].split(","))
         if tag == "a" and "project-link" in attrs.get("class", "").split():
             self.project_links.append(attrs["href"])
+        if tag == "a" and "nav-resume" in attrs.get("class", "").split():
+            self.resume_links.append((attrs["href"], attrs.get("download")))
         for key in ("href", "src"):
             if key in attrs:
                 self.urls.append(attrs[key])
@@ -48,6 +51,7 @@ def check_pages(build):
         assert {"nav", "main", "h2", "footer"} <= page.tags, f"Incomplete notes at {route}"
         assert page.robots == {"noindex", "follow"}, f"{route} has incorrect robots metadata"
         assert page.project_links == [case], f"{route} must link directly to {case}"
+        assert page.resume_links == [("/resume.pdf", "Jonathan_Capalbo_Resume.pdf")], route
         assert {"/#projects", "/#experience", "/#contact", "/#resumes"} <= set(page.urls), route
         for link in page.urls:
             url = urlsplit(urljoin(ORIGIN + route, link))
@@ -60,7 +64,7 @@ def check_pages(build):
             assert destination.is_file(), f"{route} links to missing {name} via {link}"
             if url.fragment:
                 assert unquote(url.fragment) in Page(destination).ids, f"{route} has broken link {link}"
-            if name.startswith("downloads/"):
+            if name == "resume.pdf" or name.startswith("downloads/"):
                 assert destination.read_bytes() == (ROOT / name).read_bytes(), f"Changed bytes in {name}"
     print(f"Verified {len(CASES)} generated notes, case study links, fragments and downloads.")
 

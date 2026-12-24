@@ -77,8 +77,8 @@
       "description": "Trained a random forest classifier on 13,903 hours of data using observed weather and time of day. Reserved 3,476 later hours for testing. The model identified 90.6% of high-demand hours."
     },
     "job-search": {
-      "name": "Job Application Tracking | Python",
-      "description": "Adapted a Python workflow to flag duplicate job postings, check sources and resume versions, and confirm submissions before updating application records.",
+      "name": "Job Search Data Quality | Python",
+      "description": "Adapted a Python job tracker to match posting IDs and parse JSON. In an offline test on 83 saved results, the revised code returned 27 usable job descriptions, up from 19.",
       "url": "https://jonathancapalbo.me/job-search-operations.html"
     },
     "arcade": {

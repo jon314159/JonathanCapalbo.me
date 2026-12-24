@@ -78,6 +78,18 @@ test('résumé downloads match the role choices and project pages', async t => {
   }
 });
 
+test('SQL sample tables fit a narrow screen with enlarged text', async t => {
+  const page = await visit(t, 'sql-movie-rental.html', {width: 320});
+  await page.addStyleTag({content: '.sql-results { font-size: 1.5rem; }'});
+  const tables = page.locator('.sql-results');
+  assert.equal(await tables.count(), 2);
+  for (const table of await tables.all()) {
+    assert.ok(await table.evaluate(el => el.offsetWidth <= el.parentElement.clientWidth));
+    assert.ok(await table.locator('th, td').evaluateAll(cells =>
+      cells.every(cell => cell.scrollWidth <= cell.clientWidth + 1)));
+  }
+});
+
 test('featured work puts bike sharing third and keeps Chicago reachable by keyboard', async t => {
   const page = await visit(t, '', {width:390});
   const tabs = page.getByRole('tablist', {name:'Featured projects'}).getByRole('tab');

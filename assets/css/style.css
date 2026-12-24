@@ -467,7 +467,7 @@ footer strong { color: var(--ink); }
 .worked-example-list .project-link { margin: 0 24px 0 0; }
 .sql-query { white-space: pre-wrap; overflow-wrap: anywhere; padding: 24px; background: #eef2ff; border-left: 4px solid var(--blue); font-size: 0.95rem; }
 .sql-results { width: 100%; border-collapse: collapse; margin: 24px 0; }
-.sql-results th, .sql-results td { padding: 14px; text-align: left; border-bottom: 1px solid var(--line); }
+.sql-results th, .sql-results td { padding: 14px; overflow-wrap: anywhere; text-align: left; border-bottom: 1px solid var(--line); }
 .sql-results caption { text-align: left; font-weight: 750; padding-bottom: 12px; }
 .sql-notes { max-width: 900px; }
 .sql-notes li { margin: 12px 0; }

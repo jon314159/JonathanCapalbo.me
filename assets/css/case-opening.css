@@ -150,6 +150,17 @@
 .job-operations-page .case-cover-excerpt p { color: var(--ink-soft); }
 .job-operations-page .case-cover-excerpt a { color: var(--blue-dark); }
 .job-operations-page .case-cover-excerpt a:focus-visible { outline-color: var(--blue-dark); }
+.job-comparison { margin: 24px 0; font-variant-numeric: tabular-nums; }
+.job-comparison > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; }
+.job-comparison > div + div { margin-top: 18px; }
+.job-comparison dd { margin: 0; font-weight: 750; }
+.job-comparison > div::after {
+  content: "";
+  width: 100%;
+  height: 14px;
+  background: linear-gradient(to right, var(--bar, var(--muted)) calc(100% * var(--count) / 83), var(--surface-blue) 0);
+}
+.job-comparison > div:last-child { --bar: var(--blue-dark); color: var(--blue-dark); }
 
 .report-distribution-page .case-header { background: var(--navy); }
 .report-distribution-page .case-header .nav-shell { color: white; border-color: #52677b; }

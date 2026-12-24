@@ -72,7 +72,7 @@ A separate [read-only overlap audit](downloads/Movie_Rental_Overlap_Audit.sql) f
 
 ### Tracking my job search with Python
 
-I adapted Mads Lorentzen’s AI Job Search to flag duplicate postings, check résumé versions, and track submissions. The case study uses a fictional application to show how I handle a timeout when the employer’s portal hasn’t confirmed receipt.
+I adapted Mads Lorentzen’s AI Job Search to check job listings, tailor résumés and track applications. I audited 21 remote job searches and tested my Python changes offline. The revised code returned 27 usable job descriptions from the same 83 saved results, up from 19.
 
 [Read the case study](https://jonathancapalbo.me/job-search-operations.html) · [Original upstream project](https://github.com/MadsLorentzen/ai-job-search)
 

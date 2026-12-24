@@ -39,20 +39,42 @@ async function visit(t, file, {width = 1366, height = 840, intercept, javaScript
 
 test('résumé downloads match the role choices and project pages', async t => {
   const page = await visit(t, '', {width: 320});
-  const urls = ['Business_Analyst', 'Reporting_Operations', 'Data_Analyst'].map(
+  const urls = ['Business_Analyst', 'Reporting_Operations', 'Data_Analyst', 'Project_Coordination'].map(
     role => origin + '/downloads/Jonathan_Capalbo_' + role + '_Resume.pdf');
   const destinations = selector => page.locator(selector).evaluateAll(links => links.map(link => link.href));
   await page.locator('nav a[href="#resumes"]').click();
   assert.deepEqual(await destinations('#resumes a[download]:visible'), urls);
   await page.locator('.role-links a[href="#reporting-analyst"]').click();
-  assert.deepEqual(await destinations('#reporting-analyst a[download]:visible'), urls.slice(1));
+  assert.deepEqual(await destinations('#reporting-analyst a[download]:visible'), urls.slice(1, 3));
   const event = 'click/resume-data-analyst/from/home/role/reporting-analyst';
   await page.locator(`#reporting-analyst a[href$="Data_Analyst_Resume.pdf"][data-goatcounter-click="${event}"]`).waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  for (const name of ['bike-sharing', 'sql-movie-rental', 'chicago-food-inspections']) {
+  await page.locator('.role-links a[href="#project-coordinator"]').click();
+  const project = page.locator('#project-coordinator a[download]:visible');
+  assert.deepEqual(await destinations('#project-coordinator a[download]:visible'), [urls[3]]);
+  assert.match(await project.innerText(), /Project coordination résumé/);
+  await page.locator('#project-coordinator a[data-goatcounter-click="click/resume-project-coordination/from/home/role/project-coordinator"]').waitFor();
+  await project.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  assert.ok(await project.evaluate(link => link.matches(':focus-visible')));
+  // Browser-managed downloads bypass the offline route. Fetch this link inside the intercepted page.
+  const payload = await project.evaluate(async link => {
+    const response = await fetch(link.href);
+    return {status: response.status, bytes: Array.from(new Uint8Array(await response.arrayBuffer()))};
+  });
+  assert.equal(payload.status, 200);
+  assert.deepEqual(Buffer.from(payload.bytes), fs.readFileSync(path.join(root, new URL(urls[3]).pathname)));
+  for (const [name, nav] of [
+    ['bike-sharing', 2], ['sql-movie-rental', 2], ['chicago-food-inspections', 1],
+    ['report-distribution', 1], ['sales-activity-tracker', 1], ['job-search-operations', 1],
+    ['arcade-ticketing-modernization', 0], ['servicenow-njit-registrar', 0], ['arcade-ticketing-evidence', null],
+  ]) {
     await page.goto(origin + '/' + name + '.html');
-    assert.deepEqual(await destinations('.contact-actions a[href$="_Resume.pdf"]:visible'), urls);
-    assert.deepEqual(await destinations('nav .nav-resume'), [name === 'chicago-food-inspections' ? urls[1] : urls[2]]);
+    const container = nav === null ? 'footer' : '.contact-actions';
+    assert.deepEqual(await destinations(container + ' a[href$="_Resume.pdf"]:visible'), urls, name);
+    if (nav !== null) assert.deepEqual(await destinations('nav .nav-resume'), [urls[nav]], name);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name);
   }
 });
 

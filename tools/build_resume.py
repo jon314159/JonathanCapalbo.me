@@ -25,11 +25,11 @@ pdfmetrics.registerFont(TTFont("ResumeVera-Bold", str(ROOT / "assets/fonts/VeraB
 pdfmetrics.registerFontFamily("ResumeVera", normal="ResumeVera", bold="ResumeVera-Bold")
 INK = "#17233A"
 ACCENT = "#2B5D7E"
-BODY = ParagraphStyle("Body", fontName="ResumeVera", fontSize=10, leading=12.5, spaceAfter=1.5)
+BODY = ParagraphStyle("Body", fontName="ResumeVera", fontSize=10, leading=11.5, spaceAfter=1.5)
 NAME = ParagraphStyle("Name", parent=BODY, fontName="ResumeVera-Bold", fontSize=20, leading=23, alignment=TA_CENTER, textColor=colors.HexColor(INK))
 HEADLINE = ParagraphStyle("Headline", parent=BODY, fontName="ResumeVera-Bold", fontSize=10.5, leading=13, alignment=TA_CENTER, textColor=colors.HexColor(ACCENT))
 CONTACT = ParagraphStyle("Contact", parent=BODY, fontSize=10, leading=12, alignment=TA_CENTER)
-SECTION = ParagraphStyle("Section", parent=BODY, fontName="ResumeVera-Bold", textColor=colors.HexColor(INK), spaceBefore=10, spaceAfter=2)
+SECTION = ParagraphStyle("Section", parent=BODY, fontName="ResumeVera-Bold", textColor=colors.HexColor(INK), spaceBefore=6, spaceAfter=2)
 TITLE = ParagraphStyle("Title", parent=BODY, fontName="ResumeVera-Bold", textColor=colors.HexColor(INK), spaceAfter=1)
 META = ParagraphStyle("Meta", parent=BODY, fontSize=9.5, leading=11, textColor=colors.HexColor("#4D5968"), spaceAfter=2)
 BULLET = ParagraphStyle("Bullet", parent=BODY, leftIndent=9, firstLineIndent=-9, spaceAfter=2)
@@ -102,7 +102,7 @@ def render(variant, output):
             text = text[variant]
         description = Paragraph("- " + text, BULLET) if experience_first else Paragraph(text, BODY)
         title = link(item["name"], item["url"]) if item.get("url") else item["name"]
-        story.append(KeepTogether([Paragraph(title, TITLE), description, Spacer(1, 5)]))
+        story.append(KeepTogether([Paragraph(title, TITLE), description, Spacer(1, 7)]))
     if experience_first:
         story.extend(section("SKILLS"))
         for item in selected["skills"]:

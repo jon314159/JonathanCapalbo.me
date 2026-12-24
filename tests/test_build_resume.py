@@ -24,7 +24,8 @@ class ResumeBuildTests(unittest.TestCase):
         self.alias = self.root / self.business["alias"]
         self.other = self.root / self.reporting["output"]
         self.analyst = self.root / data["variants"]["data-analyst"]["output"]
-        self.downloads = (self.output, self.alias, self.other, self.analyst)
+        self.project = self.root / "downloads/Jonathan_Capalbo_Project_Coordination_Resume.pdf"
+        self.downloads = (self.output, self.alias, self.other, self.analyst, self.project)
         self.output.parent.mkdir(parents=True)
         for path in self.downloads:
             path.write_bytes(b"previous download")
@@ -38,6 +39,7 @@ class ResumeBuildTests(unittest.TestCase):
             (self.output, "business-analyst"),
             (self.other, "reporting-analyst"),
             (self.analyst, "reporting-analyst"),
+            (self.project, "project-coordinator"),
         ):
             pdf = PdfReader(path)
             self.assertEqual(len(pdf.pages), 1)
@@ -55,6 +57,15 @@ class ResumeBuildTests(unittest.TestCase):
             self.assertNotRegex(text, r"(?i)\b(academic|coursework|workplace|self-directed|at work|at Comcast|team project|portfolio reconstruction)\b")
             self.assertIn("Comcast / Xfinity", text)
             self.assertIn("New Jersey Institute of Technology", text)
+            self.assertIn("Summa Cum Laude", text.split("B.S. Business Administration")[1])
+            self.assertNotRegex(text, r"(?i)\brank(?:ed|ing)?\b|\b1\s*(?:/|of)\s*99\b")
+            self.assertNotRegex(text, r"\b[A-Z]{2,6}[ -]?\d{3}\b")
+            self.assertEqual("Jupyter Notebook" in text, path == self.analyst)
+            self.assertEqual("risk register" in text, path == self.project)
+            if path == self.project:
+                self.assertIn("simulated office renovation", text)
+                self.assertIn("Our team", text)
+                self.assertIn("Microsoft Project", text)
 
     def test_project_details_without_an_order(self):
         self.business.pop("project_order")

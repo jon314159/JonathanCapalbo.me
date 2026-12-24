@@ -39,6 +39,9 @@
       } else if (target.pathname === '/downloads/Jonathan_Capalbo_Data_Analyst_Resume.pdf') {
         action = 'resume-data-analyst';
         title = 'Data analyst resume link';
+      } else if (target.pathname === '/downloads/Jonathan_Capalbo_Project_Coordination_Resume.pdf') {
+        action = 'resume-project-coordination';
+        title = 'Project coordination resume link';
       } else if (link.hasAttribute('download') || target.pathname.startsWith('/downloads/')) {
         action = `download/${target.pathname.split('/').pop()}`;
         title = `Download link: ${target.pathname.split('/').pop()}`;

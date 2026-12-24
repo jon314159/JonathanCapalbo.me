@@ -15,14 +15,22 @@
       "location": "Remote",
       "bullets": {
         "business-analysis": [
-          "Investigated discrepancies between daily sales activity and monthly totals in an Excel tracker, identified the underlying formula errors, and corrected the calculations.",
-          "Handled about 25 customer interactions a day, explaining options and troubleshooting account issues.",
-          "Checked customer records, reviewed procedures and consulted internal support teams to investigate account and system issues. Recorded decisions in CSG."
+          "Found that an Excel activity tracker left some days out of monthly totals. Tested and corrected the formulas to include those days and handle missing values and malformed records.",
+          "Built Power Automate flows to filter daily sales and team adherence reports for a team of 10. Delivered the reports by email and Microsoft Teams.",
+          "Checked for missing account details during service setup, guided customers through updates and confirmed that the issue was resolved.",
+          "Investigated account and system issues by checking records and procedures with internal support teams. Documented decisions and next steps in CSG for handoffs."
         ],
         "reporting-operations": [
-          "Built Power Automate workflows that filtered and delivered daily sales and team-adherence reports to a team of 10 through email and Microsoft Teams, reducing manual report searching and filtering.",
-          "Investigated discrepancies between daily sales activity and monthly totals in an Excel tracker, identified the underlying formula errors, and corrected the calculations.",
-          "Investigated account and system issues with internal support teams and documented decisions and follow-up in CSG."
+          "Built Power Automate flows to filter daily sales and team adherence reports for a team of 10. Scheduled delivery by email and Microsoft Teams and set up confirmation emails.",
+          "Tested an Excel activity tracker and corrected formulas that left some days out of monthly totals. Updated the formulas to handle missing values and malformed records.",
+          "Investigated account and system issues with internal support teams. Recorded decisions and next steps in CSG so teammates could pick up the case.",
+          "Checked for missing account details during service setup, sent customers links to update their records and confirmed that the issue was resolved."
+        ],
+        "data-analyst": [
+          "Built Power Automate flows to filter daily sales and team adherence reports for a team of 10. Scheduled delivery by email and Microsoft Teams and set up confirmation emails.",
+          "Tested an Excel activity tracker and corrected formulas that left some days out of monthly totals. Updated the formulas to handle missing values and malformed records.",
+          "Investigated account and system issues with internal support teams. Recorded decisions and next steps in CSG so teammates could pick up the case.",
+          "Checked report screenshots posted in the team chat for the correct date and filters."
         ]
       }
     },
@@ -34,11 +42,15 @@
       "bullets": {
         "business-analysis": [
           "Wrote OneNote guides so teammates could find task instructions, reference material and the right person to contact about an escalation.",
-          "Investigated state unemployment inquiries, prioritized incoming email and documented requests for follow-up."
+          "Prioritized and routed emails about state unemployment benefits. Recorded case details for handoffs and explained next steps."
         ],
         "reporting-operations": [
-          "Wrote OneNote guides so teammates could find instructions and escalation contacts.",
-          "Researched state unemployment questions, routed emails and recorded details for follow-up."
+          "Wrote OneNote guides that showed teammates how to complete tasks, where to find information and whom to contact for escalations.",
+          "Prioritized and routed emails about state unemployment benefits. Recorded case details for handoffs and explained next steps."
+        ],
+        "data-analyst": [
+          "Wrote OneNote guides that showed teammates how to complete tasks, where to find information and whom to contact for escalations.",
+          "Prioritized and routed emails about state unemployment benefits. Recorded case details for handoffs and explained next steps."
         ]
       }
     }
@@ -52,7 +64,7 @@
     "bike-sharing": {
       "name": "Bike Sharing Demand Analysis | Python, pandas, scikit-learn",
       "url": "https://jonathancapalbo.me/bike-sharing.html",
-      "description": "Built and tuned a random forest classifier using 17,379 hourly bike rental records. The model identified 90.6% of high-demand hours in the test set."
+      "description": "Trained and tuned a random forest classifier on 13,903 hourly records using observed weather and time of day. It identified 90.6% of high-demand hours in the 3,476 later records used for testing."
     },
     "job-search": {
       "name": "Job Application Tracking | Python",
@@ -62,7 +74,7 @@
     "arcade": {
       "name": "Arcade Operations Ticketing Modernization",
       "url": "https://jonathancapalbo.me/arcade-ticketing-evidence.html",
-      "description": "Wrote 10 requirements and drafted 14 acceptance tests for a fictional arcade’s ticketing system. Flagged how the choice of time zone would affect daily counts for tickets closed at midnight."
+      "description": "Wrote 10 requirements and drafted 14 acceptance tests for a fictional arcade. Defined how a failed repair would return to the same technician and how to count tickets closed at midnight."
     },
     "servicenow": {
       "name": "ServiceNow Registrar Portal",
@@ -72,21 +84,33 @@
     "sql": {
       "name": "Movie Rental Database | Oracle SQL",
       "url": "https://jonathancapalbo.me/sql-movie-rental.html",
-      "description": "Designed six related tables and wrote an Oracle SQL view to identify unreturned movie rentals."
+      "description": "Designed six related tables and wrote an Oracle SQL view that joined movie, copy and rental records to identify unreturned copies."
     },
     "excel": {
       "name": "Activity Reporting: Excel and Tableau",
       "url": "https://jonathancapalbo.me/sales-activity-tracker.html",
-      "description": {
-        "business-analysis": "Rebuilt an Excel sales tracker with 465 fictional records. Checked monthly totals against daily entries and verified the Tableau dashboard against the same records.",
-        "reporting-operations": "Rebuilt an Excel sales tracker with 465 fictional records, added input validation and checked monthly totals against daily entries."
-      }
+      "description": "Rebuilt an Excel sales tracker with 465 fictional records. Tested the Tableau filters and checked that sales across four products added up to the dashboard total."
+    },
+    "excel-reporting": {
+      "name": "Activity Reporting | Excel",
+      "url": "https://jonathancapalbo.me/sales-activity-tracker.html",
+      "description": "Rebuilt an Excel sales tracker with 465 fictional records. Combined 31 daily sheets and checked that sales across four products added up to the monthly dashboard total."
+    },
+    "arcade-coordination": {
+      "name": "Arcade Operations Ticketing Modernization",
+      "url": "https://jonathancapalbo.me/arcade-ticketing-evidence.html",
+      "description": "Mapped the repair process for a fictional arcade and drafted 14 acceptance tests. One test asks whether a ticket would return to the same technician if a repair failed verification."
+    },
+    "servicenow-coordination": {
+      "name": "ServiceNow Registrar Portal",
+      "url": "https://jonathancapalbo.me/servicenow-njit-registrar.html",
+      "description": "Configured a searchable portal prototype. Organized 42 registrar articles into 12 categories and rewrote registration instructions to explain common errors and next steps."
     }
   },
   "education": [
     "<b>New Jersey Institute of Technology</b> | Newark, NJ",
     "M.S. Business &amp; Information Systems | Expected December 2027 | Available for full-time work",
-    "B.S. Business Administration | 2024 | GPA: 3.97 | Dean's List, all semesters"
+    "B.S. Business Administration | 2024 | GPA: 3.97 | Summa Cum Laude"
   ],
   "training": "<b>ServiceNow training</b> | Administration Fundamentals and Knowledge Management Fundamentals",
   "variants": {
@@ -96,11 +120,11 @@
       "layout": "experience-first",
       "headline": "Business Systems Analysis | IT Project Coordination &amp; Application Support",
       "portfolio_fragment": "business-analyst",
-      "summary": "I used Power Automate to send daily sales and schedule adherence reports to a team of 10. I’m earning my master’s in Business and Information Systems at NJIT and looking for a full-time role in business analysis or systems support.",
+      "summary": "I investigated account issues and automated daily reporting for my Comcast team. I also configured a ServiceNow prototype to help students resolve registration errors.",
       "skills": [
-        "<b>Business analysis</b> | Process mapping, requirements, user stories, acceptance criteria and test planning.",
-        "<b>Operations tools</b> | Microsoft 365, SharePoint, OneNote, CSG, Power Automate and Excel.",
-        "<b>Project support</b> | Smartsheet escalation forms, scheduling and task dependencies in Microsoft Project.",
+        "<b>Business analysis</b> | Process mapping, requirements, user stories, acceptance criteria, requirements traceability and test planning.",
+        "<b>Tools</b> | Microsoft 365, SharePoint, OneNote, CSG, Power Automate and Excel.",
+        "<b>Project support</b> | Used Smartsheet forms for escalations. Practiced tracking deadlines and dependencies in Microsoft Project.",
         "<b>Data and systems</b> | Oracle SQL joins and views, Tableau dashboards, ServiceNow Knowledge Management and Service Portal."
       ],
       "project_order": [
@@ -115,16 +139,17 @@
       "layout": "experience-first",
       "headline": "Reporting &amp; Operations Analysis | Excel, Tableau &amp; SQL",
       "portfolio_fragment": "reporting-analyst",
-      "summary": "I automated delivery of daily sales and schedule adherence reports for a team of 10. I’m earning my master’s in Business and Information Systems at NJIT and looking for a full-time role in reporting or operations analysis.",
+      "summary": "My Comcast team spent less time finding and filtering reports after I automated daily delivery. I also fixed an Excel tracker that left some days out of monthly totals.",
       "skills": [
-        "<b>Excel</b> | Advanced formulas across worksheets, SUMIF, SUMIFS, COUNTIF, PivotTables, VBA macros, input validation and spreadsheet testing.",
-        "<b>SQL and Tableau</b> | Oracle joins, keys, constraints and views. Tableau dashboards, filters and trend analysis.",
-        "<b>Python</b> | pandas, scikit-learn, data validation, classification, hyperparameter tuning and model evaluation.",
+        "<b>Excel</b> | PivotTables, VBA macros, advanced formulas, cross-sheet references, SUMIF, COUNTIF, input validation and spreadsheet testing.",
+        "<b>Tableau</b> | Dashboards, calculated fields, filters and trend analysis.",
+        "<b>Oracle SQL</b> | Joins, subqueries, GROUP BY, primary and foreign keys, constraints and views.",
+        "<b>Python</b> | pandas, scikit-learn, data validation, classification, hyperparameter tuning and evaluation.",
         "<b>Operations tools</b> | Power Automate, Microsoft 365, SharePoint, Smartsheet forms, OneNote and CSG."
       ],
       "project_order": [
         "chicago",
-        "bike-sharing",
+        "excel-reporting",
         "sql"
       ],
       "coursework": ""
@@ -134,12 +159,13 @@
       "layout": "experience-first",
       "headline": "Data Analysis | Python, SQL, Tableau &amp; Excel",
       "portfolio_fragment": "reporting-analyst",
-      "experience_variant": "reporting-operations",
-      "summary": "I used Python to classify bike rental demand and built Tableau dashboards to analyze Chicago food inspections. I also automated daily reporting for a team of 10 and corrected Excel formulas that undercounted monthly sales.",
+      "summary": "I automated daily sales reporting for my Comcast team and fixed gaps in an Excel tracker. My projects include classifying bike rental demand in Python and analyzing inspection trends in Tableau.",
       "skills": [
-        "<b>Python</b> | pandas, scikit-learn, data validation, classification, hyperparameter tuning and model evaluation.",
-        "<b>SQL and Tableau</b> | Oracle joins, keys, constraints and views. Tableau dashboards, filters and trend analysis.",
-        "<b>Excel</b> | Advanced formulas across worksheets, SUMIF, SUMIFS, COUNTIF, PivotTables, VBA macros, input validation and spreadsheet testing.",
+        "<b>Python</b> | pandas, scikit-learn, data validation, classification, hyperparameter tuning and evaluation.",
+        "<b>Oracle SQL</b> | Joins, subqueries, GROUP BY, primary and foreign keys, constraints and views.",
+        "<b>Tableau</b> | Dashboards, calculated fields, filters and trend analysis.",
+        "<b>Excel</b> | PivotTables, VBA macros, advanced formulas, cross-sheet references, SUMIF, COUNTIF, input validation and spreadsheet testing.",
+        "<b>Analysis tools</b> | Jupyter Notebook, JMP and SPSS.",
         "<b>Operations tools</b> | Power Automate, Microsoft 365, SharePoint, Smartsheet forms, OneNote and CSG."
       ],
       "project_order": [
@@ -147,6 +173,26 @@
         "chicago",
         "sql"
       ]
+    },
+    "project-coordination": {
+      "output": "downloads/Jonathan_Capalbo_Project_Coordination_Resume.pdf",
+      "layout": "experience-first",
+      "experience_variant": "reporting-operations",
+      "project_order": [
+        "arcade-coordination",
+        "servicenow-coordination",
+        "excel-reporting"
+      ],
+      "headline": "Project Coordination | Reporting &amp; Documentation",
+      "summary": "I automated reporting for my Comcast team and documented next steps for account handoffs. I also practiced tracking deadlines, dependencies and follow-up tasks in Microsoft Project.",
+      "skills": [
+        "<b>Project support</b> | Used Smartsheet forms for escalations.",
+        "<b>Planning</b> | Practiced critical path analysis, calculated task float and tracked costs and budgets in scheduling exercises.",
+        "<b>Scope and risk</b> | Our team used a work breakdown structure to plan a simulated office renovation and a risk register to rate the likelihood and impact of cost overruns.",
+        "<b>Reporting</b> | Excel formulas, VBA macros, Power Automate and Microsoft Teams.",
+        "<b>Documentation</b> | OneNote, CSG account records, SharePoint, Word and PowerPoint."
+      ],
+      "portfolio_fragment": "project-coordinator"
     }
   }
 }

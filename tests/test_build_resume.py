@@ -45,7 +45,10 @@ class ResumeBuildTests(unittest.TestCase):
             self.assertEqual(len(pdf.pages), 1)
             links = [ref.get_object()["/A"]["/URI"] for ref in pdf.pages[0]["/Annots"]]
             self.assertIn(f"https://jonathancapalbo.me/#{fragment}", links)
-            self.assertEqual(len(links), 6)
+            self.assertEqual(len(links), 5 if path == self.project else 6)
+            if path == self.project:
+                for project in ("arcade-ticketing-evidence", "servicenow-njit-registrar"):
+                    self.assertIn(f"https://jonathancapalbo.me/{project}.html", links)
             public = PdfReader(site / path.relative_to(self.root))
             self.assertEqual(len(public.pages), 1)
             page = public.pages[0]
@@ -61,11 +64,27 @@ class ResumeBuildTests(unittest.TestCase):
             self.assertNotRegex(text, r"(?i)\brank(?:ed|ing)?\b|\b1\s*(?:/|of)\s*99\b")
             self.assertNotRegex(text, r"\b[A-Z]{2,6}[ -]?\d{3}\b")
             self.assertEqual("Jupyter Notebook" in text, path == self.analyst)
-            self.assertEqual("risk register" in text, path == self.project)
+            summary, rest = text.split(" SUMMARY ")[1].split(" PROFESSIONAL EXPERIENCE ")
+            self.assertNotRegex(summary, r"(?i)\b(I|my|we|our|practiced)\b")
+            experience, projects = rest.split(" SELECTED PROJECTS ")
+            first = experience.split("Remote - ", 1)[1].split(" - ", 1)[0]
+            expected = {self.output: "account", self.other: "Power Automate", self.analyst: "Excel", self.project: "CSG"}
+            self.assertIn(expected[path], first)
+            self.assertNotIn("risk register", experience)
+            self.assertEqual("risk register" in projects.split(" SKILLS ")[0], path == self.project)
             if path == self.project:
-                self.assertIn("simulated office renovation", text)
-                self.assertIn("Our team", text)
+                self.assertTrue(projects.startswith("Office Renovation"))
+                self.assertIn("simulated office renovation", projects)
+                self.assertIn("work breakdown structure", projects)
+                self.assertIn("scope change", projects)
                 self.assertIn("Microsoft Project", text)
+                self.assertNotIn("Microsoft Project", experience)
+            if path in (self.other, self.analyst):
+                self.assertIn("103,614 evaluated", projects)
+                self.assertIn("123,673", projects)
+            if path == self.analyst:
+                self.assertIn("3,476 later", projects)
+                self.assertIn("90.6% of high-demand hours", projects)
 
     def test_project_details_without_an_order(self):
         self.business.pop("project_order")

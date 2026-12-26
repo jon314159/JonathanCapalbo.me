@@ -818,7 +818,7 @@ footer strong { color: var(--ink); }
 }
 
 @media (forced-colors: active) {
-  .sales-dashboard-crop:focus-visible { outline: 3px solid Highlight; outline-offset: -6px; }
+  .sales-dashboard-crop:focus-visible { outline: 3px solid CanvasText; outline-offset: -6px; }
   .sales-dashboard-crop:focus-visible::after { border: 3px solid Canvas; }
 }
 

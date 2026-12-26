@@ -63,6 +63,9 @@ def validate_resume(path, expected_links):
 
 
 def render(variant, output):
+    def variant_text(value):
+        return value[variant] if isinstance(value, dict) else value
+
     selected = DATA["variants"][variant]
     experience_first = selected.get("layout") == "experience-first"
     contact = DATA["contact"]
@@ -74,10 +77,9 @@ def render(variant, output):
     story.append(Paragraph(link(portfolio_label, portfolio_url) + " | " + link(linkedin_label, contact["linkedin"]), CONTACT))
     story.extend(section("SUMMARY"))
     story.append(Paragraph(selected["summary"], BODY))
+    skills = section("SKILLS") + [Paragraph(item, BODY) for item in selected["skills"]]
     if not experience_first:
-        story.extend(section("SKILLS"))
-        for item in selected["skills"]:
-            story.append(Paragraph(item, BODY))
+        story.extend(skills)
     story.extend(section("PROFESSIONAL EXPERIENCE" if experience_first else "EXPERIENCE"))
     for role in selected.get("experience", DATA["experience"]):
         block = [Paragraph(f'{role["title"]} | {role["company"]}', TITLE), Paragraph(f'{role["dates"]} | {role["location"]}', META)]
@@ -86,9 +88,7 @@ def render(variant, output):
             bullets = bullets[selected.get("experience_variant", variant)]
         bullet_order = selected.get("experience_bullet_order", {}).get(role["company"], range(len(bullets)))
         for index in bullet_order:
-            bullet = bullets[index]
-            text = bullet[variant] if isinstance(bullet, dict) else bullet
-            block.append(Paragraph("- " + text, BULLET))
+            block.append(Paragraph("- " + variant_text(bullets[index]), BULLET))
         block.append(Spacer(1, 3))
         story.append(KeepTogether(block))
     story.extend(section("SELECTED PROJECTS"))
@@ -97,16 +97,12 @@ def render(variant, output):
     else:
         projects = [DATA["projects"][key] for key in selected["project_order"]]
     for item in projects:
-        text = item["description"]
-        if isinstance(text, dict):
-            text = text[variant]
+        text = variant_text(item["description"])
         description = Paragraph("- " + text, BULLET) if experience_first else Paragraph(text, BODY)
         title = link(item["name"], item["url"]) if item.get("url") else item["name"]
         story.append(KeepTogether([Paragraph(title, TITLE), description, Spacer(1, 7)]))
     if experience_first:
-        story.extend(section("SKILLS"))
-        for item in selected["skills"]:
-            story.append(Paragraph(item, BODY))
+        story.extend(skills)
     story.extend(section("EDUCATION"))
     for line in DATA["education"]:
         story.append(Paragraph(line, BODY))

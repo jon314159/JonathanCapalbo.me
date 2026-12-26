@@ -9,6 +9,9 @@ from pathlib import Path
 from zipfile import ZipFile
 
 
+if not __debug__:
+    raise RuntimeError("Run the data checks with Python assertions enabled (omit -O and -OO).")
+
 ROOT = Path(__file__).resolve().parents[1]
 DOWNLOADS = ROOT / "downloads"
 

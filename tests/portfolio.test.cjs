@@ -109,26 +109,33 @@ test('résumé clicks distinguish all five files and retain their source and rol
 
 test('résumé downloads match the role choices and project pages', async t => {
   const page = await visit(t, '#resumes', {width: 320});
-  const urls = roleResumes;
   const destinations = selector => page.locator(selector).evaluateAll(links => links.map(link => link.href));
-  assert.deepEqual(await destinations('#resumes a[download]:visible'), [profileResume, ...urls]);
-  // Browser-managed downloads bypass the offline route. Fetch the files inside the intercepted page.
-  const files = await page.locator('#resumes a[download]').evaluateAll(links => Promise.all(links.map(async link => {
-    const response = await fetch(link.href);
-    return {status: response.status, bytes: Array.from(new Uint8Array(await response.arrayBuffer()))};
-  })));
-  for (const [index, url] of [profileResume, ...urls].entries()) {
-    assert.equal(files[index].status, 200, url);
-    assert.deepEqual(Buffer.from(files[index].bytes), fs.readFileSync(path.join(root, new URL(url).pathname)), url);
+  assert.deepEqual(await destinations('#resumes a[download]:visible'), [profileResume, ...roleResumes]);
+  const files = [profileResume, ...roleResumes].map(url => new URL(url).pathname);
+  const local = await downloadPage(t, 'index.html', files);
+  for (const [index, file] of files.entries()) {
+    const expected = fs.readFileSync(path.join(root, file));
+    const [response] = await Promise.all([
+      page.waitForResponse(origin + file),
+      page.evaluate(async path => { await (await fetch(path)).arrayBuffer(); }, file),
+    ]);
+    assert.equal(response.status(), 200, file);
+    assert.ok((await response.body()).equals(expected), 'Unexpected response bytes for ' + file);
+    const link = local.locator('#resumes a[download]').nth(index);
+    assert.equal(await link.evaluate(a => a.href), new URL(file, local.url()).href);
+    const [download] = await Promise.all([local.waitForEvent('download'), link.click()]);
+    assert.equal(download.suggestedFilename(), index === 0 ? 'Jonathan_Capalbo_Resume.pdf' : path.basename(file));
+    const bytes = fs.readFileSync(await download.path());
+    assert.ok(bytes.equals(expected), 'Unexpected download bytes for ' + file);
   }
   await page.locator('.role-links a[href="#reporting-analyst"]').click();
-  assert.deepEqual(await destinations('#reporting-analyst a[download]:visible'), urls.slice(1, 3));
+  assert.deepEqual(await destinations('#reporting-analyst a[download]:visible'), roleResumes.slice(1, 3));
   const event = 'click/resume-data-analyst/from/home/role/reporting-analyst';
   await page.locator(`#reporting-analyst a[href$="Data_Analyst_Resume.pdf"][data-goatcounter-click="${event}"]`).waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.locator('.role-links a[href="#project-coordinator"]').click();
   const project = page.locator('#project-coordinator a[download]:visible');
-  assert.deepEqual(await destinations('#project-coordinator a[download]:visible'), [urls[3]]);
+  assert.deepEqual(await destinations('#project-coordinator a[download]:visible'), [roleResumes[3]]);
   assert.match(await project.innerText(), /Project coordination résumé/);
   await page.locator('#project-coordinator a[data-goatcounter-click="click/resume-project-coordination/from/home/role/project-coordinator"]').waitFor();
   await project.focus();
@@ -142,8 +149,8 @@ test('résumé downloads match the role choices and project pages', async t => {
   ]) {
     await page.goto(origin + '/' + name + '.html');
     const container = nav === null ? 'footer' : '.contact-actions';
-    assert.deepEqual(await destinations(container + ' a[href$="_Resume.pdf"]:visible'), urls, name);
-    if (nav !== null) assert.deepEqual(await destinations('nav .nav-resume'), [urls[nav]], name);
+    assert.deepEqual(await destinations(container + ' a[href$="_Resume.pdf"]:visible'), roleResumes, name);
+    if (nav !== null) assert.deepEqual(await destinations('nav .nav-resume'), [roleResumes[nav]], name);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name);
   }
 });
@@ -151,12 +158,20 @@ test('résumé downloads match the role choices and project pages', async t => {
 test('SQL sample tables fit a narrow screen with enlarged text', async t => {
   const page = await visit(t, 'sql-movie-rental.html', {width: 320});
   await page.addStyleTag({content: '.sql-results { font-size: 1.5rem; }'});
-  const tables = page.locator('.sql-results');
+  const tables = page.locator('.sql-results:visible');
   assert.equal(await tables.count(), 2);
+  const samples = tables.first();
+  assert.deepEqual(await samples.getByRole('columnheader').allInnerTexts(), ['Table', 'Purpose', 'Rows']);
+  assert.deepEqual(await samples.getByRole('rowheader').allInnerTexts(),
+    ['Customers', 'Movies', 'Media', 'Actors', 'Star billings', 'Rental history']);
+  assert.equal(await samples.getByRole('cell').count(), 12);
+  assert.deepEqual(await samples.locator('tbody td:nth-child(3)').allInnerTexts(), ['6', '6', '8', '4', '4', '4']);
+  assert.deepEqual(await tables.last().getByRole('columnheader').allInnerTexts(), ['Title', 'Copy ID']);
+  assert.deepEqual(await tables.last().getByRole('cell').allInnerTexts(), ['The Shawshank Redemption', '94']);
   for (const table of await tables.all()) {
     assert.ok(await table.evaluate(el => el.offsetWidth <= el.parentElement.clientWidth));
     assert.ok(await table.locator('th, td').evaluateAll(cells =>
-      cells.every(cell => cell.scrollWidth <= cell.clientWidth + 1)));
+      cells.every(cell => cell.clientWidth > 0 && cell.scrollWidth <= cell.clientWidth + 1)));
   }
 });
 
@@ -183,11 +198,10 @@ test('featured work puts bike sharing third and keeps Chicago reachable by keybo
 
 test('all four featured projects remain readable without scripts', async t => {
   const page = await visit(t, '', {javaScriptEnabled:false, width:320});
-  const links = page.locator('.gallery-panel h3 a');
+  const links = page.locator('.gallery-panel h3 a:visible');
   assert.deepEqual(await links.evaluateAll(nodes => nodes.map(link => link.getAttribute('href'))),
     ['sales-activity-tracker.html', 'report-distribution.html', 'bike-sharing.html', 'chicago-food-inspections.html']);
   assert.equal(await page.locator('.gallery-list a[href="bike-sharing.html"]').count(), 0);
-  assert.ok(await links.nth(2).isVisible());
   await page.evaluate(() => document.documentElement.style.fontSize = '200%');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
@@ -203,7 +217,9 @@ test('bike opening shows the model result and observed rental peaks without Java
   assert.deepEqual(series.map(line => line.reduce((a, b) => a[1] > b[1] ? a : b)), [[17, 525], [13, 373]]);
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({width, height:850});
-    assert.ok(await plot.locator('.tick').evaluateAll(ticks =>
+    const ticks = plot.locator('.tick:visible');
+    assert.deepEqual(await ticks.allInnerTexts(), ['600', '400', '200', '0']);
+    assert.ok(await ticks.evaluateAll(ticks =>
       ticks.every(tick => tick.clientHeight < 2 * parseFloat(getComputedStyle(tick).lineHeight))));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
@@ -286,15 +302,13 @@ test('bike costs recover from invalid amounts and reset by keyboard on a narrow 
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
 
-test('bike counts and original Python downloads work without JavaScript', async t => {
+async function downloadPage(t, file, downloads) {
   // Chromium can hand downloads to the network stack outside Playwright's page routes.
   const server = require('node:http').createServer((request, response) => {
-    const file = request.url.slice(1);
-    if (!['bike-sharing.html', 'downloads/bike_sharing_random_forest.py', 'downloads/bike_requirements.txt'].includes(file)) {
-      return response.writeHead(404).end();
-    }
-    response.setHeader('Content-Type', file.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain');
-    response.end(fs.readFileSync(path.join(root, file)));
+    if (request.url !== '/' + file && !downloads.includes(request.url)) return response.writeHead(404).end();
+    const type = request.url.endsWith('.pdf') ? 'application/pdf' : 'text/plain';
+    response.setHeader('Content-Type', request.url.endsWith('.html') ? 'text/html; charset=utf-8' : type);
+    response.end(fs.readFileSync(path.join(root, request.url)));
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => server.close());
@@ -307,7 +321,13 @@ test('bike counts and original Python downloads work without JavaScript', async 
     if (url.pathname.startsWith('/assets/css/')) return route.fulfill({path:path.join(root, url.pathname)});
     return route.continue();
   });
-  await page.goto(local + '/bike-sharing.html');
+  await page.goto(local + '/' + file);
+  return page;
+}
+
+test('bike counts and original Python downloads work without JavaScript', async t => {
+  const page = await downloadPage(t, 'bike-sharing.html',
+    ['/downloads/bike_sharing_random_forest.py', '/downloads/bike_requirements.txt']);
   assert.ok(await page.locator('#hourly').getByRole('table').isVisible());
   assert.ok(await page.locator('#models').getByRole('table').isVisible());
   assert.match(await page.locator('#cost-example').innerText(), /\$7,475/);
@@ -453,6 +473,124 @@ test('role attribution ends when the panel closes and preserves the original fra
   assert.match(await download.getAttribute('data-goatcounter-click'), /\/role\/reporting-analyst$/);
 });
 
+test('Escape with no chart selection keeps the current records page and focused details', async t => {
+  const page = await visit(t, activity + '?page=2#activity-records-title');
+  const details = page.locator('.activity-record-table summary').first();
+  await details.press('Enter');
+  assert.ok(await page.getByRole('button', {name:'Clear chart selection'}).isDisabled());
+  const url = page.url();
+  await page.keyboard.press('Escape');
+  assert.match(await page.locator('.activity-record-table caption').innerText(), /Records 11.*20 of 465/);
+  assert.equal(page.url(), url);
+  assert.ok(await details.evaluate(el => el.matches(':focus')));
+});
+
+test('Escape clears a day or count while keeping filters and a usable focus target', async t => {
+  const page = await visit(t, activity + '?product=Core+Package&outcome=Follow-up&day=2026-07-01');
+  await page.getByRole('button', {name:'Clear day and count'}).press('Escape');
+  assert.match(await page.getByTestId('record-count').innerText(), /^22 matching/);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'activity-records-title');
+  assert.equal(await page.locator('#activity-day').inputValue(), 'All days');
+  assert.equal(await page.locator('#activity-product').inputValue(), 'Core Package');
+  assert.equal(await page.locator('#activity-outcome').inputValue(), 'Follow-up');
+
+  const count = page.getByRole('button', {name:/Inspect Core Follow-up/});
+  await count.press('Enter');
+  assert.equal(await count.getAttribute('aria-pressed'), 'true');
+  await page.keyboard.press('Escape');
+  assert.equal(await count.getAttribute('aria-pressed'), 'false');
+  assert.ok(await count.evaluate(el => el.matches(':focus')));
+});
+
+test('Escape keeps surviving records in view and redirects focus if a control vanishes or becomes disabled', async t => {
+  const page = await visit(t, activity + '?countProduct=Plus+Package&countOutcome=No+sale#activity-records-title',
+    {width:320, height:680});
+  const details = page.getByLabel('Details for FAKE-01-009');
+  await details.press('Enter');
+  await page.keyboard.press('Escape');
+  assert.match(await page.getByTestId('record-count').innerText(), /^465 matching/);
+  assert.ok(await details.evaluate(el => el.matches('details[open] > summary:focus')));
+  const box = await details.boundingBox();
+  assert.ok(box.y >= 7 && box.y + box.height + 7 <= page.viewportSize().height);
+
+  await page.locator('#activity-day').selectOption('2026-07-03');
+  await page.locator('.activity-record-table summary').first().press('Escape');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'activity-records-title');
+
+  await page.getByRole('button', {name:/Inspect Core Follow-up/}).click();
+  await page.getByRole('button', {name:'Next records'}).click();
+  const previous = page.getByRole('button', {name:'Previous records'});
+  await previous.press('Escape');
+  assert.ok(await previous.isDisabled());
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'activity-records-title');
+});
+
+test('walkthrough keeps keyboard focus at both ends with and without reduced motion', async t => {
+  const page = await visit(t, activity);
+  const next = page.getByRole('button', {name:'Next step'});
+  const previous = page.getByRole('button', {name:'Previous step'});
+  for (const reducedMotion of ['reduce', 'no-preference']) {
+    await page.emulateMedia({reducedMotion});
+    for (const [control, reverse, end] of [[next, previous, 3], [previous, next, 1]]) {
+      await control.press('Enter');
+      assert.match(await page.locator('.walkthrough-status').innerText(), /^Step 2 of 3/);
+      await page.keyboard.press('Enter');
+      assert.ok((await page.locator('.walkthrough-status').innerText()).startsWith(`Step ${end} of 3`));
+      assert.ok(await control.isDisabled());
+      assert.ok(await reverse.evaluate(el => el.matches(':enabled:focus-visible')));
+    }
+  }
+});
+
+function contrastRatio(first, second) {
+  function luminance(rgb) {
+    assert.match(rgb, /^rgb\(\d+, \d+, \d+\)$/, 'Expected an opaque color');
+    const [r, g, b] = rgb.match(/\d+/g).map(channel => {
+      const c = Number(channel) / 255;
+      return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+    });
+    return .2126 * r + .7152 * g + .0722 * b;
+  }
+  const a = luminance(first);
+  const b = luminance(second);
+  return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+}
+
+test('forced colors leave a visible inset keyboard outline on the dashboard link', async t => {
+  const page = await visit(t, activity);
+  const dashboard = page.locator('.sales-dashboard-crop');
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({forcedColors:'active', colorScheme});
+    await dashboard.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    const ring = await dashboard.evaluate(el => {
+      const style = getComputedStyle(el);
+      const edge = getComputedStyle(el, '::after');
+      return {focused:el.matches(':focus-visible'), width:parseFloat(style.outlineWidth),
+        offset:parseFloat(style.outlineOffset),
+        edge:edge.content === 'none' || edge.display === 'none' ? 0 : parseFloat(edge.borderTopWidth),
+        colors:[style.outlineColor, edge.borderTopColor]};
+    });
+    assert.ok(ring.focused);
+    assert.ok(ring.width >= 2 && ring.edge >= 2 && ring.offset === -(ring.width + ring.edge));
+    assert.ok(contrastRatio(...ring.colors) >= 3, colorScheme);
+  }
+});
+
+test('the reporting résumé link stays legible on hover', async t => {
+  const page = await visit(t, routing);
+  const resume = page.locator('.nav-resume');
+  await resume.hover();
+  const colors = await resume.evaluate(link => {
+    let background = link;
+    while (getComputedStyle(background).backgroundColor === 'rgba(0, 0, 0, 0)') background = background.parentElement;
+    return [getComputedStyle(link).color, getComputedStyle(background).backgroundColor];
+  });
+  const contrast = contrastRatio(...colors);
+  assert.ok(contrast >= 4.5, `Hover contrast was ${contrast}:1`);
+});
+
 test('count selection, conflicting filters, daily scope, pagination and reset', async t => {
   const page = await visit(t, activity, {width:320, height:820});
   const summary = page.getByTestId('month-summary');
@@ -591,7 +729,12 @@ test('mobile day selection and empty-state recovery keep the results in view', a
 
 test('workflow steps fit at 200% text and project navigation has full-size targets', async t => {
   const page = await visit(t, 'arcade-ticketing-modernization.html', {width:390});
-  for (const link of await page.locator('.nav-shell a').all()) {
+  const links = page.locator('.nav-shell a:visible');
+  assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.href)), [
+    origin + '/index.html', origin + '/index.html#projects', origin + '/index.html#experience',
+    origin + '/index.html#contact', roleResumes[0],
+  ]);
+  for (const link of await links.all()) {
     const box = await link.boundingBox();
     assert.ok(box.width >= 44 && box.height >= 44);
   }
@@ -632,31 +775,48 @@ test('the project comparisons show the rates from the data checks', async t => {
   ]);
 });
 
-for (const damage of ['missing day', 'inconsistent outcome', 'non-string date', 'moved entry']) {
+const malformedActivities = {
+  'missing day'(rows) {
+    let last = rows.filter(row => row.Date === '2026-07-02').length;
+    for (const row of rows) {
+      if (row.Date !== '2026-07-01') continue;
+      last++;
+      row.Date = '2026-07-02';
+      row['Interaction ID'] = 'FAKE-02-' + String(last).padStart(3, '0');
+      row['Original row'] = `Day 02!A${last + 9}:H${last + 9}`;
+    }
+  },
+  'inconsistent outcome'(rows) {
+    // Transfer one Plus unit between completed entries so all monthly totals still agree.
+    Object.assign(rows.find(row => row['Interaction ID'] === 'FAKE-01-001'), {Units:0, Points:0});
+    Object.assign(rows.find(row => row['Interaction ID'] === 'FAKE-01-005'), {Units:2, Points:3});
+  },
+  'non-string time'([row]) { row.Time = [row.Time]; },
+  'moved entry'([row]) {
+    row.Date = '2026-07-02';
+    row['Original row'] = 'Day 02!A25:H25';
+  },
+  'wrong source day'([row]) { row['Original row'] = 'Day 02!A25:H25'; },
+};
+
+for (const [damage, corrupt] of Object.entries(malformedActivities)) {
   test('malformed data recovers on retry: ' + damage, async t => {
     let broken = true;
     const page = await visit(t, activity, {intercept:async (route, name) => {
       if (!broken || name !== dataset) return false;
       const data = JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
-      if (damage === 'missing day') {
-        for (const row of data.rows) if (row.Date === '2026-07-01') row.Date = '2026-07-02';
-      } else if (damage === 'non-string date') {
-        data.rows[0].Date = [data.rows[0].Date];
-      } else if (damage === 'moved entry') {
-        data.rows[0].Date = '2026-07-02';
-      } else {
-        const other = data.rows.find(row => row.Outcome === 'No sale');
-        other.Outcome = 'Completed';
-        data.rows[0].Outcome = 'No sale';
-      }
+      corrupt(data.rows);
       await route.fulfill({json:data});
       return true;
     }});
-    await page.locator('#activity-explorer-retry').waitFor();
+    const retry = page.getByRole('button', {name:'Retry browser view'});
+    await retry.or(page.getByTestId('month-summary')).waitFor();
+    assert.ok(await retry.isVisible(), 'Expected rejection of ' + damage);
     assert.ok(await page.locator('#activity-explorer-fallback').isVisible());
     broken = false;
-    await page.locator('#activity-explorer-retry').click();
+    await retry.click();
     await page.getByTestId('month-summary').waitFor();
+    assert.match(await page.getByTestId('record-count').innerText(), /^465 matching/);
   });
 }
 

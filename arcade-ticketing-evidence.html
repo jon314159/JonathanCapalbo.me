@@ -38,7 +38,7 @@
     a:focus-visible { outline: 3px solid #2147be; outline-offset: 4px; }
     .skip { position: absolute; left: 1rem; top: -5rem; background: white; padding: .6rem; }
     .skip:focus { top: 0; }
-    .meta { font-weight: 650; }
+    .meta, .status { font-weight: 650; }
     .disclosure { background: #dce6ef; color: #0b1f33; padding: 1.2rem 1.5rem; border-left: 3px solid #2147be; }
     nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
     nav a, .utility a { display: inline-block; min-height: 44px; padding: .5rem 0; }
@@ -53,7 +53,6 @@
     .register td:first-of-type { min-width: 15rem; }
     .test-list { padding-left: 1.4rem; }
     .test-list li { padding: .5rem 0; scroll-margin-top: 1rem; }
-    .status { font-weight: 650; }
     #traceability td a { display: inline-block; min-width: 44px; min-height: 44px; padding: .5rem .2rem; }
     footer { border-top: 1px solid #a3abb0; }
     @media (max-width: 760px) {
@@ -62,14 +61,11 @@
       nav li { margin: .3rem 0; }
     }
     @container evidence (max-width: 45rem) {
-      table, tbody, tr, td, tbody th { display: block; width: 100%; }
-      caption { display: block; width: 100%; }
+      table, caption, tbody, tr, td, tbody th { display: block; width: 100%; }
       thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
       thead th { padding: 0; font-size: 1px; }
       tbody tr { padding: .6rem 0; border-bottom: 2px solid #0b1f33; }
       tbody th { min-width: 0; background: #0b1f33; color: white; }
-      tbody th a { color: white; }
-      tbody th a:focus-visible { outline-color: white; }
       td::before { content: attr(data-label); display: block; font-weight: 700; margin-bottom: .3rem; }
       td { border: 0; padding: .6rem; }
       .register td:first-of-type { min-width: 0; }

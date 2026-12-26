@@ -17,7 +17,6 @@
 .report-evidence-note { max-width: 68ch; margin: 16px 0 0; color: var(--muted); font-size: .92rem; }
 .report-notes { display: grid; align-items: start; gap: 16px; }
 .report-notes p { max-width: 68ch; margin: 0; }
-.report-notes p + p { margin-top: 12px; }
 .report-notes .case-inline-link { margin: 0 0 4px; }
 @media (min-width: 62rem) {
   .report-distribution-page #example, .report-notes {

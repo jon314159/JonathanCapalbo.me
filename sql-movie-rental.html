@@ -81,17 +81,15 @@
           <img src="assets/diagrams/movie-rental-schema.svg" width="900" height="650" loading="lazy" decoding="async" alt="Keys and relationships in the published movie rental schema. The complete text equivalent follows." />
           <figcaption>PK means primary key and FK means foreign key. Read 1 as exactly one and 0..* as zero or more. <a href="assets/diagrams/movie-rental-schema.svg">Open full-size schema (SVG)</a></figcaption>
         </figure>
-        <div class="schema-text">
-          <h3>How the tables connect</h3>
-          <dl class="schema-key-list">
-            <div><dt><code>actors</code></dt><dd>PK: <code>actor_id</code>. One actor can have zero or more <code>star_billings</code>.</dd></div>
-            <div><dt><code>customers</code></dt><dd>PK: <code>customer_id</code>. One customer can have zero or more <code>rental_history</code> records.</dd></div>
-            <div><dt><code>star_billings</code></dt><dd>Composite PK: <code>(title_id, actor_id)</code>. Both are required FKs, linking each row to exactly one movie and one actor.</dd></div>
-            <div><dt><code>rental_history</code></dt><dd>Composite PK: <code>(media_id, rental_date)</code>. Required FKs: <code>media_id</code> and <code>customer_id</code>, linking each rental to exactly one copy and one customer.</dd></div>
-            <div><dt><code>movies</code></dt><dd>PK: <code>title_id</code>. One movie can have zero or more <code>media</code> copies and zero or more <code>star_billings</code>.</dd></div>
-            <div><dt><code>media</code></dt><dd>PK: <code>media_id</code>. Required FK: <code>title_id</code>, linking each copy to exactly one movie. A copy can have zero or more <code>rental_history</code> records.</dd></div>
-          </dl>
-        </div>
+        <h3>How the tables connect</h3>
+        <dl class="schema-key-list">
+          <div><dt><code>actors</code></dt><dd>PK: <code>actor_id</code>. One actor can have zero or more <code>star_billings</code>.</dd></div>
+          <div><dt><code>customers</code></dt><dd>PK: <code>customer_id</code>. One customer can have zero or more <code>rental_history</code> records.</dd></div>
+          <div><dt><code>star_billings</code></dt><dd>Composite PK: <code>(title_id, actor_id)</code>. Both are required FKs, linking each row to exactly one movie and one actor.</dd></div>
+          <div><dt><code>rental_history</code></dt><dd>Composite PK: <code>(media_id, rental_date)</code>. Required FKs: <code>media_id</code> and <code>customer_id</code>, linking each rental to exactly one copy and one customer.</dd></div>
+          <div><dt><code>movies</code></dt><dd>PK: <code>title_id</code>. One movie can have zero or more <code>media</code> copies and zero or more <code>star_billings</code>.</dd></div>
+          <div><dt><code>media</code></dt><dd>PK: <code>media_id</code>. Required FK: <code>title_id</code>, linking each copy to exactly one movie. A copy can have zero or more <code>rental_history</code> records.</dd></div>
+        </dl>
         <p class="sql-notes">All five foreign keys are <code>NOT NULL</code>. Every rental needs a customer, but you can add a customer before they rent anything. A separate script limits each copy to <a href="#revision">one open rental</a>.</p>
       </section>
       <section class="section case-methods" aria-labelledby="tables-title">

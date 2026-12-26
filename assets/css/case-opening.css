@@ -165,7 +165,7 @@
 .report-distribution-page .case-header { background: var(--navy); }
 .report-distribution-page .case-header .nav-shell { color: white; border-color: #52677b; }
 .report-distribution-page .nav-shell nav a { color: white; }
-.report-distribution-page .nav-shell nav .nav-resume { color: var(--navy-link); }
+.report-distribution-page .nav-shell nav .nav-resume { color: var(--navy-link); background: transparent; }
 .report-distribution-page .case-header :focus-visible { outline-color: white; }
 .case-header .report-intro {
   display: grid;

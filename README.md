@@ -106,4 +106,4 @@ The workflow also builds the site with GitHub Pages and runs `python tests/check
 
 ## Refresh the link previews
 
-Edit `tools/preview-sheets.html` and run `node tools/render_previews.cjs` with Playwright installed. Check the seven PNGs in `assets/previews` against the project pages and update the corresponding image descriptions. The homepage, Excel and ServiceNow pages use the original portrait, dashboard and portal images.
+Edit `tools/preview-sheets.html` and run `node tools/render_previews.cjs` with Playwright installed. Check each PNG in `assets/previews` against its project page and update the corresponding image description. The homepage, Excel and ServiceNow pages use the original portrait, dashboard and portal images.

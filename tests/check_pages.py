@@ -5,6 +5,9 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 
+if not __debug__:
+    raise RuntimeError("Run the Pages checks with Python assertions enabled (omit -O and -OO).")
+
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://jonathancapalbo.me"
 CASES = {

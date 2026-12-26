@@ -114,19 +114,19 @@
       element.focus({preventScroll:true});
       element.scrollIntoView({block:'start'});
     }
+    const focusHeading = () => focusResults(heading.current);
     React.useLayoutEffect(() => {
-      if (location.hash === '#activity-records-title') focusResults(heading.current);
+      if (location.hash === '#activity-records-title') focusHeading();
     }, []);
     React.useLayoutEffect(() => {
       saveView({...view, page:currentPage});
       // Wait for the new record count before exposing the focused link to a screen reader.
-      const destination = focusAfterUpdate.current;
+      const restoreFocus = focusAfterUpdate.current;
       focusAfterUpdate.current = null;
-      if (destination === recordLink) recordLink.current.focus();
-      else if (destination?.current) focusResults(destination.current);
+      restoreFocus?.();
     }, [view, currentPage]);
     function goToPage(next) {
-      focusAfterUpdate.current = caption;
+      focusAfterUpdate.current = () => focusResults(caption.current);
       update({page:next});
     }
     const met = daily.filter(item => item.units >= target).length;
@@ -136,8 +136,18 @@
       const conflict = mark?.[field] && value !== defaults[field] && value !== mark[field];
       update({[field]:value, page:0, mark:conflict ? null : mark});
     };
+    const hasSelection = day !== defaults.day || mark !== null;
     const clear = () => {
-      if (document.activeElement === clearButton.current) focusAfterUpdate.current = recordLink;
+      if (!hasSelection) return;
+      const focused = document.activeElement;
+      if (focused === clearButton.current) {
+        focusAfterUpdate.current = () => recordLink.current.focus();
+      } else if (focused.closest('.activity-records')) {
+        focusAfterUpdate.current = () => {
+          if (!focused.isConnected || focused.matches(':disabled')) focusHeading();
+          else focused.scrollIntoView({block:'nearest', behavior:'instant'});
+        };
+      }
       update({day:defaults.day, mark:null, page:0});
     };
     const reset = () => setView(defaults);
@@ -192,7 +202,7 @@
         h('div', {className:'activity-selection'},
           h('span', null, scope),
           h('a', {href:'#activity-records-title', ref:recordLink}, `View ${records.length} ${records.length === 1 ? 'record' : 'records'}`),
-          button('Clear chart selection', clear, {ref:clearButton, disabled:day === defaults.day && !mark}))),
+          button('Clear chart selection', clear, {ref:clearButton, disabled:!hasSelection}))),
       h(Chart, {title:'Daily completed units', measure:'units', maximum:Math.max(20, target), format:value => String(value), bar:true, reference:true}),
       h('div', {className:'activity-diagnostics'},
         h(Chart, {title:'Daily activity volume', measure:'activities', maximum:20, format:value => String(value), bar:true}),
@@ -202,7 +212,7 @@
         h('table', null, h('caption', null, 'Daily results for all products and outcomes in July 2026. Status uses the selected daily target.'),
           h('thead', null, h('tr', null, ...['Day', 'Activities', 'Completed', 'Units', 'Status', 'Completion rate', 'Units per sale'].map(value => h('th', {scope:'col', key:value}, value)))),
           h('tbody', null, daily.map(item => h('tr', {key:item.date}, h('th', {scope:'row'}, button(dateLabel(item.date), () => {
-            focusAfterUpdate.current = heading;
+            focusAfterUpdate.current = focusHeading;
             update({day:item.date, page:0});
           }, {'aria-label':`Inspect records for ${dateLabel(item.date)}`, 'aria-pressed':day === item.date})),
             ...[['Activities', item.activities], ['Completed', item.completed], ['Units', item.units], ['Status', item.units >= target ? 'Met' : 'Below'], ['Completion rate', pct(item.share)], ['Units per sale', item.per.toFixed(2)]].map(([label, value]) => h('td', {key:label, 'data-label':label}, value))))))),
@@ -213,7 +223,7 @@
         records.length === 0 ? h('div', {className:'activity-empty'},
           h('p', null, subset.length ? 'No records match this selection. Clear the day and count to keep your product and outcome filters.' : 'No records match these filters.'),
           button(subset.length ? 'Clear day and count' : 'Show all records', () => {
-            focusAfterUpdate.current = heading;
+            focusAfterUpdate.current = focusHeading;
             if (subset.length) clear();
             else reset();
           })) :

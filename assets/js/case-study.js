@@ -119,21 +119,6 @@
     let playing = false;
     const buttons = panels.map((panel, step) => {
       panel.id = `workbook-step-${step + 1}`;
-      const image = panel.querySelector('img');
-      if (image) {
-        const imageStatus = document.createElement('p');
-        imageStatus.className = 'walkthrough-image-status';
-        imageStatus.setAttribute('role', 'status');
-        function updateImageStatus() {
-          imageStatus.textContent = !image.complete ? 'Loading workbook screenshot…'
-            : image.naturalWidth ? '' : 'Screenshot could not load. Use the full-size image link to try again.';
-          imageStatus.hidden = !imageStatus.textContent;
-        }
-        image.before(imageStatus);
-        image.addEventListener('load', updateImageStatus);
-        image.addEventListener('error', updateImageStatus);
-        updateImageStatus();
-      }
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = `${step + 1}. ${labels[step]}`;
@@ -177,8 +162,11 @@
       index = Math.max(0, Math.min(panels.length - 1, step));
       panels.forEach((panel, stepIndex) => { panel.hidden = stepIndex !== index; });
       buttons.forEach((button, stepIndex) => button.setAttribute('aria-pressed', String(stepIndex === index)));
+      const focused = document.activeElement;
       previous.disabled = index === 0;
       next.disabled = index === panels.length - 1;
+      if (focused === previous && previous.disabled) next.focus();
+      if (focused === next && next.disabled) previous.focus();
       status.textContent = `Step ${index + 1} of ${panels.length}: ${labels[index]}.`;
       if (!playing) pause();
     }

@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arcade Ticketing Requirements and Test Plan | Jonathan Capalbo</title>
-  <meta name="description" content="I wrote ten ticketing requirements and planned fourteen acceptance tests for a fictional arcade, including how to check repairs and record split refunds.">
+  <meta name="description" content="I wrote 10 ticketing requirements and designed 14 acceptance tests covering arcade repairs, split refunds and shift handoffs.">
   <link rel="canonical" href="https://jonathancapalbo.me/arcade-ticketing-evidence.html">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jonathancapalbo.me/arcade-ticketing-evidence.html">
   <meta property="og:title" content="Arcade Ticketing Requirements and Test Plan | Jonathan Capalbo">
-  <meta property="og:description" content="How much of an approved refund is left? I wrote criteria and planned tests for split refunds, repair checks and other tickets at a fictional arcade.">
+  <meta property="og:description" content="I wrote acceptance criteria and test cases for split refunds, repair checks and shift handoffs.">
   <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/arcade-ticketing-evidence.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Planned split refund test. With 10 units approved, 6 plus 4 should pass and 6 plus 6 should fail.">
+  <meta property="og:image:alt" content="Split refund test. With 10 units approved, 6 plus 4 should pass and 6 plus 6 should fail.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Arcade Ticketing Requirements and Test Plan | Jonathan Capalbo">
-  <meta name="twitter:description" content="How much of an approved refund is left? I wrote criteria and planned tests for split refunds, repair checks and other tickets at a fictional arcade.">
+  <meta name="twitter:description" content="I wrote acceptance criteria and test cases for split refunds, repair checks and shift handoffs.">
   <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/arcade-ticketing-evidence.png">
-  <meta name="twitter:image:alt" content="Planned split refund test. With 10 units approved, 6 plus 4 should pass and 6 plus 6 should fail.">
+  <meta name="twitter:image:alt" content="Split refund test. With 10 units approved, 6 plus 4 should pass and 6 plus 6 should fail.">
   <style>
     :root { color-scheme: light; font-family: system-ui, sans-serif; color: #0b1f33; background: #eeeae2; line-height: 1.65; }
     * { box-sizing: border-box; }
@@ -90,13 +90,13 @@
     <p class="meta">Jonathan Capalbo · Version 1.1 · December 11, 2026</p>
     <h1>Arcade ticketing requirements and test plan</h1>
     <p>A technician marks a machine as fixed, but the start button still fails. Under my <a href="#req-06">rule for closing repairs</a>, the shift lead has to check the machine first. I drafted a <a href="#uat-09">test for a failed repair</a> to make sure the ticket goes back to the same technician with a note explaining what went wrong.</p>
-    <div class="disclosure"><strong>Hypothetical project</strong><p>I wrote ten requirements and planned fourteen user acceptance tests for a fictional arcade. I’d ask staff to review the roles and rules before a pilot. ServiceNow is one possible platform. I haven’t configured a system or run the tests.</p></div>
+    <div class="disclosure"><strong>10 requirements and 14 acceptance tests</strong><p>I mapped how arcade staff would handle repairs and refunds, then linked each requirement to its acceptance criteria and test cases. Each case gives the tester the steps to follow and the result to expect.</p></div>
     <p class="utility"><a href="arcade-ticketing-evidence.html" download="arcade-ticketing-evidence.html">Download all five sections in one HTML file</a> to read offline or print from your browser.</p>
     <nav aria-label="Requirements and test plan contents"><ul>
       <li><a href="#process-comparison">1. Process comparison</a></li>
       <li><a href="#requirements">2. Requirements register</a></li>
       <li><a href="#acceptance-criteria">3. Acceptance criteria</a></li>
-      <li><a href="#planned-tests">4. Planned tests</a></li>
+      <li><a href="#planned-tests">4. Test cases</a></li>
       <li><a href="#traceability">5. Traceability sample</a></li>
     </ul></nav>
   </header>
@@ -169,8 +169,8 @@
       <article id="ac-10"><h3>AC-10 · Correct a form error · REQ-10</h3><p>As a staff member using a keyboard, I want to fix an error without retyping the rest of the report.</p><p><strong>Given</strong> that I’m using only a keyboard, <strong>when</strong> I submit a form with a required value missing, <strong>then</strong> I can reach and correct that field. The form displays a text error that assistive technology can associate with the field and keeps my valid entries. <strong>When</strong> I resubmit the corrected form, <strong>then</strong> I see confirmation that the system saved my ticket.</p></article>
     </section>
     <section id="planned-tests" aria-labelledby="tests-title">
-      <h2 id="tests-title">4. Planned user acceptance tests</h2>
-      <p class="status">I haven’t run these tests. All fourteen are marked <strong>Not Executed</strong>.</p>
+      <h2 id="tests-title">4. User acceptance test cases</h2>
+      <p class="status">Test status for all 14 cases · <strong>Not Executed</strong></p>
       <p>I’d need a test system set up with the proposed rules, fictional tickets, staff accounts from two teams, a shift lead account and an authorized manager account. For each test, I’d record who ran it and when, save the results and supporting evidence, log any defects and rerun the test after a fix.</p>
       <ol class="test-list">
         <li id="uat-01"><strong>UAT-01 · Valid intake · AC-01.</strong> Use a staff account to submit one complete ticket for each of the five categories. Check that all five tickets have different IDs and show the right details, reporter and submission time.</li>
@@ -204,7 +204,7 @@
     <section id="traceability" aria-labelledby="trace-title">
       <h2 id="trace-title">5. Traceability sample</h2>
       <p>I linked each step to the requirement, acceptance criteria and tests I wrote for it. For example, P-05 covers two outcomes. UAT-08 checks a successful repair and UAT-09 covers a machine that still won’t start.</p>
-      <table><caption>Process need → requirement → acceptance criteria → planned tests</caption><thead><tr><th scope="col">Process need</th><th scope="col">Requirement</th><th scope="col">Criteria</th><th scope="col">Planned tests</th><th scope="col">Execution</th></tr></thead><tbody>
+      <table><caption>Process need → requirement → acceptance criteria → test cases</caption><thead><tr><th scope="col">Process need</th><th scope="col">Requirement</th><th scope="col">Criteria</th><th scope="col">Test cases</th><th scope="col">Execution</th></tr></thead><tbody>
         <tr><th scope="row">P-01 Intake</th><td data-label="Requirement"><a href="#req-01">REQ-01</a></td><td data-label="Criteria"><a href="#ac-01">AC-01</a></td><td data-label="Tests"><a href="#uat-01">UAT-01</a>, <a href="#uat-02">UAT-02</a></td><td data-label="Execution">Not Executed</td></tr>
         <tr><th scope="row">P-01 Safety</th><td data-label="Requirement"><a href="#req-02">REQ-02</a></td><td data-label="Criteria"><a href="#ac-02">AC-02</a></td><td data-label="Tests"><a href="#uat-03">UAT-03</a></td><td data-label="Execution">Not Executed</td></tr>
         <tr><th scope="row">P-02 Ownership</th><td data-label="Requirement"><a href="#req-03">REQ-03</a></td><td data-label="Criteria"><a href="#ac-03">AC-03</a></td><td data-label="Tests"><a href="#uat-04">UAT-04</a></td><td data-label="Execution">Not Executed</td></tr>

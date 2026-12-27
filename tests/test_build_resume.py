@@ -82,6 +82,8 @@ class ResumeBuildTests(unittest.TestCase):
             self.assertEqual("Jupyter Notebook" in text, path == self.analyst)
             summary, rest = text.split(" SUMMARY ")[1].split(" PROFESSIONAL EXPERIENCE ")
             self.assertNotRegex(summary, r"(?i)\b(I|my|we|our|practiced)\b")
+            for term in ("Comcast", "team of 10", "Excel"):
+                self.assertIn(term, summary)
             experience, projects = rest.split(" SELECTED PROJECTS ")
             qualification = "Role Qualification Analysis | Python, SQLite"
             qualification_url = "https://jonathancapalbo.me/qualification-analysis.html"
@@ -105,7 +107,7 @@ class ResumeBuildTests(unittest.TestCase):
             self.assertEqual("risk register" in projects.split(" SKILLS ")[0], path == self.project)
             if path == self.profile:
                 self.assertIn("Comcast team of 10", summary)
-                self.assertIn("university study", summary)
+                self.assertIn("four Tableau dashboards", summary)
                 self.assertTrue(projects.startswith("Chicago Food Inspections"))
                 self.assertIn("103,614 visits", projects)
                 self.assertIn("fictional arcade", projects)

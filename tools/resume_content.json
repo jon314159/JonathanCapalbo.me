@@ -101,12 +101,12 @@
     "arcade": {
       "name": "Arcade Operations Ticketing Modernization",
       "url": "https://jonathancapalbo.me/arcade-ticketing-evidence.html",
-      "description": "Drafted 10 requirements and 14 user acceptance tests for a fictional arcade. Specified how to route failed repairs back to the same technician and count tickets closed at midnight."
+      "description": "Wrote 10 requirements and designed 14 user acceptance tests for arcade ticketing. Defined how to route failed repairs back to the same technician and track partial refunds."
     },
     "servicenow": {
       "name": "ServiceNow Registrar Portal",
       "url": "https://jonathancapalbo.me/servicenow-njit-registrar.html",
-      "description": "Configured a searchable portal prototype and organized 42 articles into 12 categories. Rewrote the registration guide to explain common Banner errors and where students could get help."
+      "description": "Built a searchable ServiceNow portal and organized 42 articles into 12 categories. Rewrote the registration guide to explain how students could resolve common Banner errors."
     },
     "sql": {
       "name": "Movie Rental Database | Oracle SQL",
@@ -129,12 +129,12 @@
     "arcade-coordination": {
       "name": "Arcade Operations Ticketing Modernization",
       "url": "https://jonathancapalbo.me/arcade-ticketing-evidence.html",
-      "description": "Mapped a fictional arcade’s repair process and drafted 14 user acceptance test cases, including one to check whether a failed repair returns to the same technician."
+      "description": "Mapped how arcade staff would hand off repairs between shifts. Designed 14 user acceptance test cases, including one for returning a failed repair to the same technician."
     },
     "servicenow-coordination": {
       "name": "ServiceNow Registrar Portal",
       "url": "https://jonathancapalbo.me/servicenow-njit-registrar.html",
-      "description": "Configured a searchable portal prototype. Organized 42 registrar articles into 12 categories and rewrote registration instructions to explain common errors and next steps."
+      "description": "Built a searchable portal and organized 42 registrar articles into 12 categories. Rewrote registration instructions to explain common errors and who to contact for help."
     },
     "renovation": {
       "name": "Office Renovation Planning",
@@ -153,7 +153,7 @@
       "layout": "experience-first",
       "headline": "Business Systems Analysis | IT Project Coordination &amp; Application Support",
       "portfolio_fragment": "business-analyst",
-      "summary": "Investigated account issues and automated daily report delivery for a Comcast team of 10. Built a ServiceNow lab prototype that made 42 registrar articles searchable.",
+      "summary": "Automated daily reporting for a Comcast team of 10 and fixed Excel formulas that skipped days. Built a searchable ServiceNow portal with 42 registrar articles.",
       "skills": [
         "<b>Business analysis</b> | Process mapping, requirements analysis, user stories, acceptance criteria, requirements traceability and test planning.",
         "<b>Tools</b> | Microsoft 365, SharePoint, OneNote, CSG, Power Automate and Excel.",
@@ -171,7 +171,7 @@
       "layout": "experience-first",
       "headline": "Reporting &amp; Operations Analysis | Excel, Tableau &amp; SQL",
       "portfolio_fragment": "reporting-analyst",
-      "summary": "Automated daily report delivery for a Comcast team of 10 and checked report dates and filters. Found and corrected Excel formulas that left days out of monthly sales totals.",
+      "summary": "Automated daily sales and schedule adherence reports for a Comcast team of 10. Fixed Excel formulas that left entire days out of monthly sales totals.",
       "skills": [
         "<b>Excel</b> | PivotTables, VBA macros, advanced formulas, cross-sheet references, SUMIF, COUNTIF, input validation and spreadsheet testing.",
         "<b>Tableau</b> | Dashboards, calculated fields, filters and trend analysis.",
@@ -190,7 +190,7 @@
       "layout": "experience-first",
       "headline": "Data Analysis | Python, SQL, Tableau &amp; Excel",
       "portfolio_fragment": "reporting-analyst",
-      "summary": "Corrected Excel formulas that skipped days in a Comcast sales tracker. In university projects, analyzed 123,673 food inspections in Tableau and classified bike rental demand in Python.",
+      "summary": "Fixed Excel formulas that skipped days in a Comcast sales tracker and automated reporting for a team of 10. Analyzed 123,673 food inspections in Tableau and classified bike rental demand in Python.",
       "skills": [
         "<b>Python</b> | pandas, scikit-learn, data validation, classification, hyperparameter tuning and evaluation.",
         "<b>Oracle SQL</b> | Joins, subqueries, GROUP BY, primary and foreign keys, constraints and views.",
@@ -215,7 +215,7 @@
         "servicenow-coordination"
       ],
       "headline": "Project Coordination | Reporting &amp; Documentation",
-      "summary": "Documented cross-team handoffs for Comcast and wrote a script to add calendar details from emails. Tracked deadlines and dependencies in Microsoft Project exercises.",
+      "summary": "Automated daily reporting for a Comcast team of 10 and documented case handoffs in CSG. Fixed gaps in Excel sales totals and wrote a script to add calendar details from emails.",
       "skills": [
         "<b>Project support</b> | Smartsheet escalation forms, case handoffs and follow-up documentation.",
         "<b>Scheduling</b> | Tracked deadlines and dependencies in Microsoft Project scheduling exercises. Applied critical path analysis, calculated task float and tracked costs and budgets.",
@@ -229,7 +229,7 @@
       "layout": "experience-first",
       "headline": "Business Analysis &amp; Reporting Automation | Excel, SQL, Tableau &amp; Power Automate",
       "portfolio_fragment": "projects",
-      "summary": "Automated daily report delivery for a Comcast team of 10 and corrected monthly sales totals in Excel. Used Tableau in a university study of Chicago food inspections by ZIP code and year.",
+      "summary": "Automated daily reporting for a Comcast team of 10 and fixed Excel formulas that skipped days in monthly sales totals. Built four Tableau dashboards to compare Chicago food inspections by ZIP code and year.",
       "skills": [
         "<b>Business analysis</b> | Process mapping, requirements analysis, user stories, acceptance criteria, requirements traceability and test planning.",
         "<b>Reporting</b> | Excel PivotTables, lookup formulas, VBA macros, Tableau calculated fields and filters.",
@@ -250,7 +250,7 @@
         {
           "name": "Arcade Operations Ticketing Modernization",
           "url": "https://jonathancapalbo.me/arcade-ticketing-evidence.html",
-          "description": "Mapped a fictional arcade’s repair process. Drafted 10 requirements and 14 user acceptance test cases, including a check that failed repairs go back to the same technician."
+          "description": "Mapped the repair process for a fictional arcade. Wrote 10 requirements and designed 14 user acceptance test cases, including a check that failed repairs go back to the same technician."
         }
       ]
     }

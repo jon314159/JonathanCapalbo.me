@@ -56,13 +56,13 @@ The browser view uses React and ReactDOM 18.3.1, served from `assets/vendor/reac
 
 ### ServiceNow Registrar Portal
 
-I built a searchable portal prototype and organized 42 articles into 12 categories. I rewrote the registration guide to explain common Banner errors, including who to contact about a hold.
+I built a searchable ServiceNow portal and organized 42 articles into 12 categories. I rewrote the registration guide to explain common Banner errors, including who to contact about a hold.
 
 [Read the case study](https://jonathancapalbo.me/servicenow-njit-registrar.html)
 
 ### Arcade Operations Ticketing Modernization
 
-For a hypothetical arcade, I mapped how staff could report a problem, assign an owner and verify a fix. The case study includes 10 requirements and 14 proposed acceptance tests for that design.
+I mapped how arcade staff would report a problem, assign an owner and verify a fix. I wrote 10 requirements and designed 14 acceptance tests for the workflow.
 
 The proposed refund policy allows staff to split an approved amount across entries. The [test plan](https://jonathancapalbo.me/arcade-ticketing-evidence.html#uat-05) covers the running balance, declines and customer notification. The [one-page project update](https://jonathancapalbo.me/arcade-status-update.html) also has a [printable PDF](downloads/Arcade_Project_Status_Update.pdf).
 

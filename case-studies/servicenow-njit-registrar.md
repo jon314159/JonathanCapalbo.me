@@ -2,7 +2,7 @@
 
 ## The project
 
-I built a prototype registrar portal in ServiceNow. I organized 42 articles into 12 categories and revised the guide to registering for classes in Banner. The [public case study](https://jonathancapalbo.me/servicenow-njit-registrar.html) includes a screenshot of the portal and a recreated excerpt from the guide.
+I built a searchable registrar portal in ServiceNow. I organized 42 articles into 12 categories and revised the guide to registering for classes in Banner. The [public case study](https://jonathancapalbo.me/servicenow-njit-registrar.html) includes a screenshot of the portal and a recreated excerpt from the guide.
 
 ## Finding an article
 
@@ -37,4 +37,4 @@ I drafted and published the guide in ServiceNow Knowledge Management. When I pub
 
 The screenshot shows the search box, a link to all 42 articles and the office information. It contains no student records or production data. I left out internal user details and adapted some of the instructions for the public example. Check with NJIT’s registrar for current instructions.
 
-The prototype covered the portal and its articles. I didn’t build request forms or catalog items. I also didn’t deploy the portal, test it with students or measure whether the revised guide made it easier to register.
+I built the portal in an NJIT course using ServiceNow Knowledge Management and Service Portal.

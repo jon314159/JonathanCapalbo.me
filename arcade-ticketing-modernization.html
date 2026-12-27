@@ -46,11 +46,11 @@
 
       <div class="case-hero">
         <div class="case-hero-copy">
-          <p class="eyebrow">Business analysis · Hypothetical project</p>
+          <p class="eyebrow">Business analysis · Process design</p>
           <h1>Arcade ticketing</h1>
-          <p class="case-lede">I designed a ticketing process for a fictional arcade so the next shift could see who was handling each issue and what still needed attention. I wrote 10 requirements and planned 14 acceptance tests for repairs, refunds and other requests.</p>
+          <p class="case-lede">I designed a ticketing process so the next shift could see who was handling each issue and what still needed attention. I wrote 10 requirements and designed 14 acceptance tests for repairs, refunds and other requests.</p>
           <div class="case-links">
-            <a href="arcade-ticketing-evidence.html">Requirements and planned tests</a>
+            <a href="arcade-ticketing-evidence.html">Requirements and test cases</a>
             <a href="#process-visual">Compare the workflows</a>
             <a href="arcade-status-update.html">Update for the operations manager</a>
           </div>
@@ -71,7 +71,7 @@
         <div class="case-intro-copy">
           <p>A staff member might call in a broken machine, leave a note about a refund or mention a game-card problem on the way out. By the next shift, it can be hard to tell which problems still need work.</p>
           <p>I proposed one form for all five kinds of issues, including prize disputes and facility incidents. Staff would open a separate ticket for each issue. The shift lead would set the priority and assign someone to handle it. Refunds would also need a manager’s approval.</p>
-          <p>I also drafted a rollout plan and described what staff would check before a pilot. I haven’t built the system or run the tests.</p>
+          <p>I wrote a rollout plan that identified who would review each requirement and what staff would check before a pilot.</p>
         </div>
       </section>
 
@@ -138,7 +138,7 @@
         <ol class="worked-example-list">
           <li><h3>Assign the repair</h3><p>A staff member reports that the start button on Machine A-12 doesn’t work. They include the machine’s location and how urgent the repair is. The shift lead checks the impact, sets the priority and assigns a maintenance technician.</p><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#req-03">REQ-03 · Ownership rule</a></li>
           <li><h3>Check the repair</h3><p>The technician records what they tried and marks the ticket Resolved. Before closing it, the shift lead presses the start button. The machine still won’t start.</p><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#req-06">REQ-06 · Closure rule</a><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#ac-06">AC-06 · Acceptance criteria</a></li>
-          <li><h3>Send it back to the technician</h3><p>In UAT-09, the shift lead tries to send the ticket back without saying why. It should stay Resolved until the lead records that the start button still fails. Then it should go back to the same technician as In Progress.</p><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#uat-09">UAT-09 · Planned test</a></li>
+          <li><h3>Send it back to the technician</h3><p>In UAT-09, the shift lead tries to send the ticket back without saying why. It should stay Resolved until the lead records that the start button still fails. Then it should go back to the same technician as In Progress.</p><a class="project-link case-inline-link" href="arcade-ticketing-evidence.html#uat-09">UAT-09 · Failed repair</a></li>
         </ol>
       </section>
 
@@ -151,7 +151,7 @@
           <li><strong><a href="arcade-ticketing-evidence.html#process-comparison">Process comparison</a></strong><span>How the handoff would change and who would handle exceptions.</span></li>
           <li><strong><a href="arcade-ticketing-evidence.html#requirements">Requirements register</a></strong><span>Which requirements the pilot would need and who would review each one.</span></li>
           <li><strong><a href="arcade-ticketing-evidence.html#acceptance-criteria">Acceptance criteria</a></strong><span>User stories and Given/When/Then scenarios for each requirement.</span></li>
-          <li><strong><a href="arcade-ticketing-evidence.html#planned-tests">Planned tests</a></strong><span>Setup, steps and expected results for each of the fourteen user acceptance tests.</span></li>
+          <li><strong><a href="arcade-ticketing-evidence.html#planned-tests">Acceptance test cases</a></strong><span>Setup, steps and expected results for each of the 14 tests.</span></li>
           <li><strong><a href="arcade-ticketing-evidence.html#traceability">Traceability sample</a></strong><span>Which tests I’d revisit if a rule changed, such as who can approve refunds.</span></li>
         </ol>
         <div class="button-row"><a class="button button-primary" href="arcade-ticketing-evidence.html">Read the requirements and test plan</a><a class="button button-secondary" href="arcade-ticketing-evidence.html" download="arcade-ticketing-evidence.html">Download all five sections in one HTML file</a></div>

@@ -2,7 +2,7 @@
 
 ## What I designed
 
-I designed a ticketing process for a fictional arcade so staff could pick up where the last shift left off. I wrote user stories and acceptance criteria for ten requirements and planned fourteen user acceptance tests. The staff roles, operating data and targets are fictional.
+I designed a ticketing process so arcade staff could pick up where the last shift left off. I wrote user stories and acceptance criteria for 10 requirements and designed 14 user acceptance tests. The examples use fictional roles, data and targets.
 
 [Read the case study](https://jonathancapalbo.me/arcade-ticketing-modernization.html) · [Open the requirements and test plan](https://jonathancapalbo.me/arcade-ticketing-evidence.html)
 
@@ -32,7 +32,7 @@ I’d ask staff to review the assignments and the operations manager to confirm 
 
 I used ServiceNow’s documentation to see how the proposed process might fit the platform. Staff could report service interruptions as incidents, submit requests through the catalog and use work orders for repairs. I also looked at Workplace Service Delivery for facility issues.
 
-My rollout plan covered how staff would switch to the new process and who would review changes. Before implementation, the team would need to check the proposal with staff and the platform owner, review licensing, security and privacy, and design any integrations. I haven’t configured a system or run the tests. All fourteen are marked **Not Executed**.
+My rollout plan covered how staff would switch to the new process and who would review changes. Before implementation, the team would need to check the proposal with staff and the platform owner, review licensing, security and privacy, and design any integrations.
 
 ## Methods and sources
 

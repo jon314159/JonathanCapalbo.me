@@ -94,7 +94,7 @@
       "name": "Role Qualification Analysis | Python, SQLite",
       "description": {
         "business-analysis": "Translated job requirements into rules that distinguish missing evidence from unmet criteria. Traced 12 additional matches to simulated follow-up answers from seven fictional candidates.",
-        "data-analyst": "Tested two title filters on 620 pairs of fictional profiles and job postings. Including related titles raised shortlist entries from 6 to 36. All 4,480 requirement findings stayed the same."
+        "data-analyst": "Tested two job title filters across 620 candidate–job pairs using fictional profiles. Including related titles raised matches from 6 to 36. Verified that all 4,480 qualification results were unchanged."
       },
       "url": "https://jonathancapalbo.me/qualification-analysis.html"
     },
@@ -245,7 +245,7 @@
         {
           "name": "Role Qualification Analysis | Python, SQLite",
           "url": "https://jonathancapalbo.me/qualification-analysis.html",
-          "description": "Built a tool to check job qualifications. Reviewing related titles across 31 selected postings raised the number of fictional candidates with a shortlisted job from 4 to 17 out of 20."
+          "description": "Built a tool to match résumés to job requirements. In a test of 31 postings, reviewing related titles revealed matches for 17 of 20 fictional candidates, up from 4."
         },
         {
           "name": "Arcade Operations Ticketing Modernization",

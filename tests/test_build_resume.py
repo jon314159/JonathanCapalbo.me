@@ -106,8 +106,8 @@ class ResumeBuildTests(unittest.TestCase):
                 self.assertIn("fictional arcade", projects)
                 self.assertIn("14 user acceptance test cases", projects)
                 self.assertLess(projects.index(qualification), projects.index("Arcade Operations Ticketing Modernization"))
-                self.assertIn("related titles across 31 selected postings", projects)
-                self.assertIn("fictional candidates with a shortlisted job from 4 to 17 out of 20", projects)
+                self.assertIn("Built a tool to match résumés to job requirements.", projects)
+                self.assertIn("In a test of 31 postings, reviewing related titles revealed matches for 17 of 20 fictional candidates, up from 4.", projects)
                 self.assertNotIn("scikit-learn", experience)
             if path == self.project:
                 self.assertTrue(projects.startswith("Office Renovation"))
@@ -122,9 +122,9 @@ class ResumeBuildTests(unittest.TestCase):
             if path == self.analyst:
                 self.assertIn("3,476 later", projects)
                 self.assertIn("90.6% of high-demand hours", projects)
-                self.assertIn("620 pairs of fictional profiles and job postings", projects)
-                self.assertIn("shortlist entries from 6 to 36", projects)
-                self.assertIn("4,480 requirement findings stayed the same", projects)
+                self.assertIn("Tested two job title filters across 620 candidate–job pairs using fictional profiles.", projects)
+                self.assertIn("Including related titles raised matches from 6 to 36.", projects)
+                self.assertIn("Verified that all 4,480 qualification results were unchanged.", projects)
                 for case in ("bike-sharing", "chicago-food-inspections", "sql-movie-rental"):
                     self.assertIn(f"https://jonathancapalbo.me/{case}.html", links)
 

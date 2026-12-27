@@ -185,6 +185,7 @@ test('featured work puts Job matching second and cycles through all five tabs by
   const qualifications = page.getByRole('tabpanel', {name:'Job matching'});
   assert.ok(await qualifications.isVisible());
   assert.equal(await qualifications.getAttribute('id'), 'gallery-qualifications');
+  assert.match(await qualifications.innerText(), /Across 20 fictional candidates and 165 job postings, simulated follow-up answers uncovered 12 additional matches\./);
   assert.deepEqual(await qualifications.locator('dt, dd').allTextContents(),
     ['Before follow-up', '23', 'With simulated answers', '35']);
   await page.keyboard.press('ArrowRight');
@@ -215,9 +216,10 @@ test('the homepage lists all eight projects and links to the qualification demo 
     ['servicenow-njit-registrar.html', 'arcade-ticketing-modernization.html', 'sql-movie-rental.html']);
   await page.evaluate(() => document.documentElement.style.fontSize = '200%');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await page.getByRole('link', {name:'Try the analyst trainee demo'}).click();
+  await page.getByRole('link', {name:'See how one answer changes a shortlist', exact:true}).click();
   assert.equal(page.url(), origin + '/qualification-analysis.html#demo');
   assert.ok(await page.locator('#demo').isVisible());
+  assert.match(await page.locator('.case-lede').innerText(), /distinguishes missing evidence from unmet job requirements/);
 });
 
 test('the business analyst path opens the qualification demo with its role intact', async t => {

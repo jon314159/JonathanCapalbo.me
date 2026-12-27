@@ -47,7 +47,7 @@
         <div class="case-hero-copy">
           <p class="eyebrow">Business analysis · Python and SQLite</p>
           <h1>Role Qualification Analysis</h1>
-          <p class="case-lede">I built a tool that shows job seekers how their experience lines up with a role. When a résumé leaves a requirement unclear, the tool flags the question that could resolve it.</p>
+          <p class="case-lede">I translated job requirements into Python rules that evaluate education, experience and job duties. I built a prototype that flags missing evidence and tested how follow-up questions changed the results.</p>
           <div class="case-links">
             <a href="#demo">Try a follow-up question</a>
             <a href="#study">See how I tested it</a>
@@ -59,14 +59,15 @@
             <div><dt>Before follow-up</dt><dd>23</dd></div>
             <div><dt>With simulated answers</dt><dd>35</dd></div>
           </dl>
-          <figcaption>Seven of the 20 fictional candidates gained at least one additional match.</figcaption>
+          <figcaption>12 of 81 simulated answers each added one match. Ten supplied evidence for minimum requirements. Two showed how candidates had performed the job duties. Seven of the 20 fictional candidates gained at least one match.</figcaption>
         </figure>
       </div>
     </header>
     <main id="case-content">
       <section class="section" id="demo" data-read-label="Demo" aria-labelledby="demo-heading">
         <h2 id="demo-heading">What changes with one answer?</h2>
-        <p>Compare three fictional candidates against the same three New Jersey analyst trainee openings. Open a candidate’s answer to see how the evidence changes their shortlist.</p>
+        <p>This demo replays three fictional candidates’ results for the same New Jersey analyst trainee jobs. Include or remove an answer to see how it affects the shortlist.</p>
+        <p>I prepared the questions and interpreted the simulated replies. The tool checked the evidence against each employer’s minimum requirements. For my shortlist, I also looked for examples of the candidate doing the work described in the posting.</p>
         <div class="example-choices" role="group" aria-label="Fictional candidate" hidden></div>
         <div class="examples">
           <article class="candidate" id="luz" aria-labelledby="luz-name">
@@ -77,7 +78,7 @@
               <p class="prompt">What did you change after finding the missing pages? Did you also audit financial records?</p>
               <details class="answer">
                 <summary><span class="original">Include Luz’s answer</span><span class="answered">Remove Luz’s answer</span></summary>
-                <p>Luz spent two years reviewing how her team handled records. She traced the fault to a scanner feeder and changed the checks to catch missing pages before release. Her reviews covered document quality only.</p>
+                <p>For two years, Luz reviewed how her team handled records. She checked monthly query results against the original folder inventories. She traced the missing pages to a scanner feeder and changed the checks before release. Her reviews covered document quality only.</p>
               </details>
             </div>
             <div class="job-results" aria-live="polite" aria-atomic="true">
@@ -95,7 +96,7 @@
                 <div>
                   <dt>Fiscal Policy and Planning</dt>
                   <dd class="original"><strong>Question</strong> Did the records reviews include financial analysis?</dd>
-                  <dd class="answered"><strong>Evidence gap</strong> Luz confirmed that her work covered document quality. This role calls for fiscal analysis.</dd>
+                  <dd class="answered"><strong>Evidence gap</strong> Luz reviewed document quality. I still needed evidence of financial analysis to include this role.</dd>
                 </div>
               </dl>
             </div>
@@ -125,8 +126,8 @@
                 </div>
                 <div>
                   <dt>Fiscal Policy and Planning</dt>
-                  <dd class="original"><strong>Question</strong> Did Priya’s work include reconciling financial statements?</dd>
-                  <dd class="answered"><strong>Evidence gap</strong> Priya checked row counts and rejected keys. The fiscal role calls for a financial reporting example.</dd>
+                  <dd class="original"><strong>Question</strong> Priya’s degree meets the minimum. Did she prepare financial reports or reconcile financial statements?</dd>
+                  <dd class="answered"><strong>Evidence gap</strong> Priya’s degree meets the minimum. She checked row counts and rejected keys. For my shortlist, I still needed an example of financial reporting.</dd>
                 </div>
               </dl>
             </div>
@@ -148,16 +149,16 @@
                 <div>
                   <dt>Employer Accounts</dt>
                   <dd class="original"><strong>Question</strong> Did Evan evaluate and improve operating procedures?</dd>
-                  <dd class="answered"><strong>Evidence gap</strong> The notice reviews establish legislative research. The experience route requires four years of relevant process review and improvement.</dd>
+                  <dd class="answered"><strong>Evidence gap</strong> Evan’s work shows legislative research. His noncredit workshops and hearing reviews leave him short of the four years of qualifying experience.</dd>
                 </div>
                 <div>
                   <dt>Revenue and Enterprise Services</dt>
-                  <dd><strong>Evidence gap</strong> The bill tracker alone falls short of the records management or transaction audit requirement.</dd>
+                  <dd><strong>Minimum not met</strong> Evan had no qualifying degree or college credits. Tracking bills didn’t count as records management or transaction auditing.</dd>
                 </div>
                 <div>
                   <dt>Fiscal Policy and Planning</dt>
-                  <dd class="original"><strong>Question</strong> Did his analysis of billing legislation include financial reporting?</dd>
-                  <dd class="answered"><strong>Evidence gap</strong> Evan analyzed proposed laws. The role calls for experience with financial reports or reconciliations.</dd>
+                  <dd class="original"><strong>Question</strong> Did Evan prepare or reconcile financial reports?</dd>
+                  <dd class="answered"><strong>Evidence gap</strong> Evan analyzed proposed laws. His answer confirmed that he had no financial reporting duties.</dd>
                 </div>
               </dl>
             </div>
@@ -180,14 +181,14 @@
           <div>
             <h2 id="study-heading">How I tested the rules</h2>
             <p>I started with a problem I found in <a href="job-search-operations.html#contribution">an earlier data quality audit</a>. My scripts had ruled out five roles based on the titles alone. I wanted to see which duties and qualifications would change a decision.</p>
-            <p>I stored job records in SQLite and translated each posting’s requirements into rules in Python. I counted overlapping employment dates once and checked alternative ways to meet a requirement, such as combining college credits with experience.</p>
+            <p>I kept each fictional profile in a separate SQLite database. My Python rules counted overlapping months of employment once and checked alternative ways to meet a requirement, such as combining college credits with experience.</p>
+            <p>For example, Luz’s résumé left her role in improving a process unclear. I asked what she changed after finding missing pages. Her simulated reply described the new checks, so I could count her two years of process review alongside her 60 college credits.</p>
           </div>
           <div>
             <h3>3,300 comparisons</h3>
-            <p>I checked 20 fictional profiles against 165 U.S. postings, then repeated the comparison with 81 simulated answers. I kept the requirements, candidate preferences and five-role shortlist limit fixed.</p>
-            <p>I counted a strong match when a role made a candidate’s shortlist. Each match needed evidence for the minimum requirements and the work the role involved.</p>
+            <p>I checked 20 fictional profiles against 165 U.S. postings, then repeated the comparison with 81 simulated answers. I kept the requirements, candidate preferences and five-role shortlist limit fixed. Each strong match counts one job on one candidate’s shortlist.</p>
             <h3>12 additional matches</h3>
-            <p>I removed one answer at a time to check which detail changed each result. Ten answers supplied evidence for a minimum requirement. Two connected the candidate’s experience to the actual duties of the role.</p>
+            <p>I left out one answer at a time and recalculated each candidate’s shortlist. Each of the 12 additional matches disappeared when I removed the answer that supported it.</p>
             <p>The 35 matches covered 29 distinct opportunities. Public agencies accounted for 31 matches, so I’d test more private-sector roles next.</p>
           </div>
         </div>
@@ -200,7 +201,7 @@
         </div>
         <div>
           <h3>What one extra payment was worth</h3>
-          <p>In one scenario, 175 people started a trial each month at a cost of $10 each. I assumed 30% went on to pay $39 a month.</p>
+          <p>I assumed 175 new trials per month at an acquisition cost of $10 each. In this scenario, 30% of trial users went on to pay $39 a month.</p>
           <dl class="scenario">
             <div><dt>Two paid months on average</dt><dd>$1,522 loss</dd></div>
             <div><dt>Three paid months on average</dt><dd>$238 profit</dd></div>

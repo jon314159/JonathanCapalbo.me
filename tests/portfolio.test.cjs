@@ -176,14 +176,15 @@ test('SQL sample tables fit a narrow screen with enlarged text', async t => {
   }
 });
 
-test('featured work puts Qualifications second and cycles through all five tabs by keyboard', async t => {
+test('featured work puts Job matching second and cycles through all five tabs by keyboard', async t => {
   const page = await visit(t, '', {width:390});
   const tabs = page.getByRole('tablist', {name:'Featured projects'}).getByRole('tab');
   assert.deepEqual(await tabs.allTextContents(),
-    ['Excel tracker', 'Qualifications', 'Report routing', 'Bike sharing', 'Chicago inspections']);
+    ['Excel tracker', 'Job matching', 'Report routing', 'Bike sharing', 'Chicago inspections']);
   await tabs.first().press('ArrowRight');
-  const qualifications = page.getByRole('tabpanel', {name:'Qualifications'});
+  const qualifications = page.getByRole('tabpanel', {name:'Job matching'});
   assert.ok(await qualifications.isVisible());
+  assert.equal(await qualifications.getAttribute('id'), 'gallery-qualifications');
   assert.deepEqual(await qualifications.locator('dt, dd').allTextContents(),
     ['Before follow-up', '23', 'With simulated answers', '35']);
   await page.keyboard.press('ArrowRight');
@@ -942,7 +943,7 @@ test('the qualification demo shows the effect of each simulated answer and resto
   for (const [name, before, after, finding] of [
     ['Luz Rivera', ['Question', 'Match', 'Question'], ['Added', 'Match', 'Evidence gap'], /60 credits/],
     ['Priya Sethi', ['Match', 'Question', 'Question'], ['Match', 'Added', 'Evidence gap'], /licensing team/],
-    ['Evan Mercer', ['Question', 'Evidence gap', 'Question'], ['Evidence gap', 'Evidence gap', 'Evidence gap'], /legislative research/],
+    ['Evan Mercer', ['Question', 'Minimum not met', 'Question'], ['Evidence gap', 'Minimum not met', 'Evidence gap'], /legislative research/],
   ]) {
     const button = buttons.getByRole('button', {name});
     await button.press('Enter');
@@ -977,4 +978,18 @@ test('all three candidate examples work without scripts at double text size', as
     assert.ok(await panel.locator('h4 .answered').isVisible());
   }
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test('the study separates minimum requirements from evidence of job duties', async t => {
+  const page = await visit(t, 'qualification-analysis.html#demo', {javaScriptEnabled:false});
+  const finding = await page.locator('.match-figure figcaption').innerText();
+  assert.match(finding, /12 of 81 simulated answers/);
+  assert.match(finding, /[Tt]en .*minimum requirements/);
+  assert.match(finding, /[Tt]wo .*duties/);
+  const fiscal = page.locator('#priya .job-results dl > div').filter({hasText:'Fiscal Policy and Planning'});
+  assert.match(await fiscal.innerText(), /degree meets the minimum/);
+  await page.locator('#priya summary').click();
+  assert.match(await fiscal.innerText(), /degree meets the minimum/);
+  assert.match(await fiscal.innerText(), /my shortlist.*financial reporting/i);
+  assert.match(await page.locator('#evan .job-results').innerText(), /Did Evan prepare or reconcile financial reports\?/);
 });

@@ -83,11 +83,10 @@ class ResumeBuildTests(unittest.TestCase):
             featured = path in (self.output, self.profile)
             self.assertEqual(qualification in projects, featured)
             self.assertEqual(qualification_url in links, featured)
-            if featured:
-                self.assertRegex(projects, r"20 fictional profiles against 165 (?:job )?postings")
             if path == self.output:
                 self.assertTrue(projects.startswith(qualification))
-                self.assertIn("12 additional matches", projects)
+                self.assertIn("missing evidence from unmet criteria", projects)
+                self.assertIn("12 additional matches to simulated follow-up answers from seven fictional candidates", projects)
             first = experience.split("Remote - ", 1)[1].split(" - ", 1)[0]
             expected = {
                 self.output: "account",
@@ -106,8 +105,9 @@ class ResumeBuildTests(unittest.TestCase):
                 self.assertIn("103,614 visits", projects)
                 self.assertIn("fictional arcade", projects)
                 self.assertIn("14 user acceptance test cases", projects)
-                self.assertIn("81 simulated", projects)
-                self.assertIn("35 strong matches, up from 23", projects)
+                self.assertLess(projects.index(qualification), projects.index("Arcade Operations Ticketing Modernization"))
+                self.assertIn("20 fictional profiles against 165 postings", projects)
+                self.assertIn("12 more matches after simulated follow-up questions", projects)
                 self.assertNotIn("scikit-learn", experience)
             if path == self.project:
                 self.assertTrue(projects.startswith("Office Renovation"))

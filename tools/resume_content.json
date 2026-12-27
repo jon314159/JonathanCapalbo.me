@@ -89,7 +89,7 @@
     },
     "qualification-analysis": {
       "name": "Role Qualification Analysis | Python, SQLite",
-      "description": "Built a tool to show how experience meets job requirements. Tested 20 fictional profiles against 165 postings. Simulated follow-up answers revealed 12 additional matches.",
+      "description": "Translated job requirements into rules that distinguish missing evidence from unmet criteria. Traced 12 additional matches to simulated follow-up answers from seven fictional candidates.",
       "url": "https://jonathancapalbo.me/qualification-analysis.html"
     },
     "arcade": {
@@ -235,7 +235,7 @@
         {
           "name": "Role Qualification Analysis | Python, SQLite",
           "url": "https://jonathancapalbo.me/qualification-analysis.html",
-          "description": "Built rules to check 20 fictional profiles against 165 job postings. Tested the same rules with 81 simulated follow-up answers and found 35 strong matches, up from 23."
+          "description": "Built a tool to show job seekers which requirements their résumés left unclear. Tested 20 fictional profiles against 165 postings and identified 12 more matches after simulated follow-up questions."
         },
         {
           "name": "Arcade Operations Ticketing Modernization",

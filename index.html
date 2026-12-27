@@ -23,7 +23,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/style.css?v=70" />
     <link rel="stylesheet" href="assets/css/portfolio.css?v=4" />
-    <link rel="stylesheet" href="assets/css/work-gallery.css?v=5" />
+    <link rel="stylesheet" href="assets/css/work-gallery.css?v=6" />
     <link rel="stylesheet" href="assets/css/background.css?v=4" />
     <script src="assets/js/portfolio.js?v=6" defer></script>
     <script src="assets/js/work-gallery.js?v=2" defer></script>
@@ -94,6 +94,7 @@
               <section class="role-work" id="business-analyst" tabindex="-1" aria-labelledby="business-role-title">
                 <h4 id="business-role-title">Business analyst work samples</h4>
                 <ul>
+                  <li><a href="qualification-analysis.html#demo">Check qualifications for New Jersey analyst trainee jobs</a></li>
                   <li><a href="arcade-ticketing-modernization.html">How I designed a ticketing process for a fictional arcade</a></li>
                   <li><a href="arcade-ticketing-evidence.html#requirements">Requirements register</a></li>
                   <li><a href="arcade-ticketing-evidence.html#planned-tests">Planned acceptance tests</a></li>
@@ -125,6 +126,7 @@
           <div class="gallery-header">
             <div class="gallery-picker" role="tablist" aria-label="Featured projects" hidden>
               <button type="button" id="pick-workbook" role="tab" aria-controls="gallery-workbook">Excel tracker</button>
+              <button type="button" id="pick-qualifications" role="tab" aria-controls="gallery-qualifications">Qualifications</button>
               <button type="button" id="pick-routing" role="tab" aria-controls="gallery-routing">Report routing</button>
               <button type="button" id="pick-bike" role="tab" aria-controls="gallery-bike">Bike sharing</button>
               <button type="button" id="pick-inspections" role="tab" aria-controls="gallery-inspections">Chicago inspections</button>
@@ -148,6 +150,28 @@
                 <a class="gallery-link" href="sales-activity-tracker.html#browser-explorer">Explore July records in your browser</a>
                 <a class="gallery-link gallery-download" href="downloads/Fictional_Sales_Activity_Tracker.xlsx" download>Download the full Excel tracker</a>
               </div>
+            </div>
+          </article>
+
+          <article class="gallery-panel" id="gallery-qualifications" aria-labelledby="qualifications-title">
+            <figure class="gallery-figure">
+              <div class="gallery-visual qualification-visual">
+                <div class="match-comparison">
+                  <p>Strong matches across 20 fictional applicants</p>
+                  <dl>
+                    <div style="--matches: 23"><dt>Before follow-up</dt><dd>23</dd></div>
+                    <div style="--matches: 35"><dt>With simulated answers</dt><dd>35</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <figcaption>Each match pairs one applicant with one job.</figcaption>
+            </figure>
+            <div class="gallery-story">
+              <p class="gallery-origin">Python · SQLite</p>
+              <h3 id="qualifications-title"><a href="qualification-analysis.html">Role Qualification Analysis</a></h3>
+              <p>I built an offline tool to compare résumés with job requirements. I tested it on 20 fictional applicants and 165 U.S. postings, then ran the same checks with 81 simulated answers.</p>
+              <p class="gallery-finding"><strong>Seven applicants</strong> gained at least one match. In the demo, add one answer to see which New Jersey analyst trainee jobs make the shortlist.</p>
+              <a class="gallery-link" href="qualification-analysis.html#demo">Try the analyst trainee demo</a>
             </div>
           </article>
 
@@ -244,10 +268,6 @@
               <div>
                 <dt><a href="sql-movie-rental.html">Movie rental database in Oracle SQL</a></dt>
                 <dd>My SQL view shows which copies are still on loan. I added a rule to prevent two open rentals for the same copy and a query to flag overlapping rentals.</dd>
-              </div>
-              <div>
-                <dt><a href="job-search-operations.html">Tracking my job search</a></dt>
-                <dd>I audited 21 job searches and changed how my Python scripts read job postings. On the same 83 saved results, the scripts returned 27 usable descriptions, up from 19.</dd>
               </div>
             </dl>
           </section>

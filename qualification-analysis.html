@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Role Qualification Analysis | Jonathan Capalbo</title>
+    <meta name="description" content="See how one follow-up answer changes a job shortlist in a Python and SQLite study of 20 fictional candidates and 165 job postings." />
+    <meta name="theme-color" content="#0b1f33" />
+    <meta property="og:title" content="Role Qualification Analysis | Jonathan Capalbo" />
+    <meta property="og:description" content="See how one follow-up answer changes a job shortlist in a Python and SQLite study of 20 fictional candidates and 165 job postings." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jonathancapalbo.me/qualification-analysis.html" />
+    <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/qualification-analysis.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Role Qualification Analysis. An offline study found 23 strong matches before simulated follow-up questions and 35 after." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/qualification-analysis.png" />
+    <meta name="twitter:image:alt" content="Role Qualification Analysis. An offline study found 23 strong matches before simulated follow-up questions and 35 after." />
+    <meta name="twitter:title" content="Role Qualification Analysis | Jonathan Capalbo" />
+    <meta name="twitter:description" content="See how one follow-up answer changes a job shortlist in a Python and SQLite study of 20 fictional candidates and 165 job postings." />
+    <link rel="canonical" href="https://jonathancapalbo.me/qualification-analysis.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/style.css?v=71" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=5" />
+    <link rel="stylesheet" href="assets/css/case-opening.css?v=3" />
+    <link rel="stylesheet" href="assets/css/qualification-analysis.css?v=1" />
+    <script src="assets/js/qualification-analysis.js?v=1" defer></script>
+    <script src="assets/js/case-study.js?v=3" defer></script>
+    <script src="/assets/js/analytics.js?v=5" defer></script>
+  </head>
+  <body class="case-study-page qualification-page">
+    <a class="skip-link" href="#case-content">Skip to content</a>
+    <header class="case-header" id="top">
+      <div class="nav-shell">
+        <a class="brand" href="index.html" aria-label="Jonathan Capalbo, portfolio home">
+          Jonathan Capalbo
+        </a>
+        <nav aria-label="Case study navigation">
+          <a href="index.html#projects">Work</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#contact">Contact</a>
+          <a class="nav-resume" href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf" aria-label="Business systems résumé (PDF)">Business systems résumé</a>
+        </nav>
+      </div>
+      <div class="case-hero">
+        <div class="case-hero-copy">
+          <p class="eyebrow">Business analysis · Python and SQLite</p>
+          <h1>Role Qualification Analysis</h1>
+          <p class="case-lede">I built a tool that shows job seekers how their experience lines up with a role. When a résumé leaves a requirement unclear, the tool flags the question that could resolve it.</p>
+          <div class="case-links">
+            <a href="#demo">Try a follow-up question</a>
+            <a href="#study">See how I tested it</a>
+          </div>
+        </div>
+        <figure class="case-cover-excerpt match-figure" aria-labelledby="matches-title">
+          <h2 id="matches-title">Strong matches in the study</h2>
+          <dl>
+            <div><dt>Before follow-up</dt><dd>23</dd></div>
+            <div><dt>With simulated answers</dt><dd>35</dd></div>
+          </dl>
+          <figcaption>Seven of the 20 fictional candidates gained at least one additional match.</figcaption>
+        </figure>
+      </div>
+    </header>
+    <main id="case-content">
+      <section class="section" id="demo" data-read-label="Demo" aria-labelledby="demo-heading">
+        <h2 id="demo-heading">What changes with one answer?</h2>
+        <p>Compare three fictional candidates against the same three New Jersey analyst trainee openings. Open a candidate’s answer to see how the evidence changes their shortlist.</p>
+        <div class="example-choices" role="group" aria-label="Fictional candidate" hidden></div>
+        <div class="examples">
+          <article class="candidate" id="luz" aria-labelledby="luz-name">
+            <div class="candidate-notes">
+              <h3 id="luz-name">Luz Rivera</h3>
+              <p class="occupation">Records analyst</p>
+              <p>Luz earned 60 college credits and spent two years reviewing records for nine clients. Her résumé mentions a sample of 250 scans that exposed missing pages.</p>
+              <p class="prompt">What did you change after finding the missing pages? Did you also audit financial records?</p>
+              <details class="answer">
+                <summary><span class="original">Include Luz’s answer</span><span class="answered">Remove Luz’s answer</span></summary>
+                <p>Luz spent two years reviewing how her team handled records. She traced the fault to a scanner feeder and changed the checks to catch missing pages before release. Her reviews covered document quality only.</p>
+              </details>
+            </div>
+            <div class="job-results" aria-live="polite" aria-atomic="true">
+              <h4>Shortlist <span class="original">1 match</span><span class="answered">2 matches</span></h4>
+              <dl>
+                <div>
+                  <dt>Employer Accounts</dt>
+                  <dd class="original"><strong>Question</strong> The 60 credits cover two of four years. Did Luz also improve a process during her two years of records work?</dd>
+                  <dd class="answered"><strong class="positive">Added</strong> Two years improving review methods plus 60 credits satisfy the combined route.</dd>
+                </div>
+                <div>
+                  <dt>Revenue and Enterprise Services</dt>
+                  <dd><strong class="positive">Match</strong> Her records reviews and completed credits support the records management assignment.</dd>
+                </div>
+                <div>
+                  <dt>Fiscal Policy and Planning</dt>
+                  <dd class="original"><strong>Question</strong> Did the records reviews include financial analysis?</dd>
+                  <dd class="answered"><strong>Evidence gap</strong> Luz confirmed that her work covered document quality. This role calls for fiscal analysis.</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+          <article class="candidate" id="priya" aria-labelledby="priya-name">
+            <div class="candidate-notes">
+              <h3 id="priya-name">Priya Sethi</h3>
+              <p class="occupation">Data integration developer</p>
+              <p>Priya has a bachelor’s degree in information systems. She built reporting tools and worked with six report owners to track address changes.</p>
+              <p class="prompt">Who used the address history? What did you reconcile?</p>
+              <details class="answer">
+                <summary><span class="original">Include Priya’s answer</span><span class="answered">Remove Priya’s answer</span></summary>
+                <p>Priya helped the licensing team verify addresses on transaction dates and correct old records. She limited her reconciliation work to checking row counts and rejected keys in the database.</p>
+              </details>
+            </div>
+            <div class="job-results" aria-live="polite" aria-atomic="true">
+              <h4>Shortlist <span class="original">1 match</span><span class="answered">2 matches</span></h4>
+              <dl>
+                <div>
+                  <dt>Employer Accounts</dt>
+                  <dd><strong class="positive">Match</strong> Her degree meets the minimum and her database work shows how she improved data processing.</dd>
+                </div>
+                <div>
+                  <dt>Revenue and Enterprise Services</dt>
+                  <dd class="original"><strong>Question</strong> Her degree meets the minimum. How did her database work support records management?</dd>
+                  <dd class="answered"><strong class="positive">Added</strong> The address lookup helped the licensing team maintain accurate records. That connects her work to the assignment.</dd>
+                </div>
+                <div>
+                  <dt>Fiscal Policy and Planning</dt>
+                  <dd class="original"><strong>Question</strong> Did Priya’s work include reconciling financial statements?</dd>
+                  <dd class="answered"><strong>Evidence gap</strong> Priya checked row counts and rejected keys. The fiscal role calls for a financial reporting example.</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+          <article class="candidate" id="evan" aria-labelledby="evan-name">
+            <div class="candidate-notes">
+              <h3 id="evan-name">Evan Mercer</h3>
+              <p class="occupation">Legislative research aide</p>
+              <p>Evan tracked 180 bills, compared amendments and prepared a weekly digest of hearings. He also attended workshops on legislative procedures.</p>
+              <p class="prompt">Which duties involved reviewing operations or preparing financial reports?</p>
+              <details class="answer">
+                <summary><span class="original">Include Evan’s answer</span><span class="answered">Remove Evan’s answer</span></summary>
+                <p>Evan compared bills and checked hearing notices. He confirmed that process reviews and financial reporting fell outside his duties. His workshops were noncredit courses.</p>
+              </details>
+            </div>
+            <div class="job-results" aria-live="polite" aria-atomic="true">
+              <h4>Shortlist <span class="original">0 matches</span><span class="answered">0 matches</span></h4>
+              <dl>
+                <div>
+                  <dt>Employer Accounts</dt>
+                  <dd class="original"><strong>Question</strong> Did Evan evaluate and improve operating procedures?</dd>
+                  <dd class="answered"><strong>Evidence gap</strong> The notice reviews establish legislative research. The experience route requires four years of relevant process review and improvement.</dd>
+                </div>
+                <div>
+                  <dt>Revenue and Enterprise Services</dt>
+                  <dd><strong>Evidence gap</strong> The bill tracker alone falls short of the records management or transaction audit requirement.</dd>
+                </div>
+                <div>
+                  <dt>Fiscal Policy and Planning</dt>
+                  <dd class="original"><strong>Question</strong> Did his analysis of billing legislation include financial reporting?</dd>
+                  <dd class="answered"><strong>Evidence gap</strong> Evan analyzed proposed laws. The role calls for experience with financial reports or reconciliations.</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </div>
+        <details class="criteria">
+          <summary>How I interpreted the three postings</summary>
+          <dl>
+            <dt>Employer Accounts · NJ Department of Labor</dt>
+            <dd>The posting accepts a bachelor’s degree, four years of qualifying work or a combination. Each 30 semester credits counts for one year. For the experience route, I checked for responsibility for reviewing and improving work methods. <a href="https://www.nj.gov/labor/assets/PDFs/Human%20Capital%20Strategies/2026/2026-267.pdf">Labor notice 2026-267 (PDF)</a></dd>
+            <dt>Revenue and Enterprise Services · NJ Treasury</dt>
+            <dd>I checked the degree, experience and combined routes separately. For a strong match, I also looked for work with records management or transaction audits. <a href="https://www.nj.gov/treasury/administration/job-op/postings/2026/2026-148-P%20Analyst%20Trainee.pdf">Treasury notice 2026-148-P (PDF)</a></dd>
+            <dt>Fiscal Policy and Planning · NJ Department of Education</dt>
+            <dd>For the assignment, I looked for an example of financial reporting or fiscal analysis. Checking database rows and reconciling financial statements require different evidence. <a href="https://newjerseydepartmentofeducation.applytojob.com/apply/AYXeHUYARK/DOE04126-Analyst-Trainee">Education notice DOE-041-26</a></dd>
+          </dl>
+        </details>
+      </section>
+      <section class="case-band" id="study" data-read-label="Study" aria-labelledby="study-heading">
+        <div class="section research-grid">
+          <div>
+            <h2 id="study-heading">How I tested the rules</h2>
+            <p>I started with a problem I found in <a href="job-search-operations.html#contribution">an earlier data quality audit</a>. My scripts had ruled out five roles based on the titles alone. I wanted to see which duties and qualifications would change a decision.</p>
+            <p>I stored job records in SQLite and translated each posting’s requirements into rules in Python. I counted overlapping employment dates once and checked alternative ways to meet a requirement, such as combining college credits with experience.</p>
+          </div>
+          <div>
+            <h3>3,300 comparisons</h3>
+            <p>I checked 20 fictional profiles against 165 U.S. postings, then repeated the comparison with 81 simulated answers. I kept the requirements, candidate preferences and five-role shortlist limit fixed.</p>
+            <p>I counted a strong match when a role made a candidate’s shortlist. Each match needed evidence for the minimum requirements and the work the role involved.</p>
+            <h3>12 additional matches</h3>
+            <p>I removed one answer at a time to check which detail changed each result. Ten answers supplied evidence for a minimum requirement. Two connected the candidate’s experience to the actual duties of the role.</p>
+            <p>The 35 matches covered 29 distinct opportunities. Public agencies accounted for 31 matches, so I’d test more private-sector roles next.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section research-grid" id="decision" data-read-label="Business case" aria-labelledby="decision-heading">
+        <div>
+          <h2 id="decision-heading">Would a subscription cover costs?</h2>
+            <p>I modeled the cost of attracting and supporting customers, processing payments and maintaining the software. I then varied how long customers would keep paying.</p>
+            <p>Even with three paid months per customer, five extra hours of maintenance would cost $250 and erase the projected monthly profit. I decided to keep the tool as a research prototype.</p>
+        </div>
+        <div>
+          <h3>What one extra payment was worth</h3>
+          <p>In one scenario, 175 people started a trial each month at a cost of $10 each. I assumed 30% went on to pay $39 a month.</p>
+          <dl class="scenario">
+            <div><dt>Two paid months on average</dt><dd>$1,522 loss</dd></div>
+            <div><dt>Three paid months on average</dt><dd>$238 profit</dd></div>
+          </dl>
+          <p class="study-note">Monthly projections at steady volume, including 30 hours of my time at $50 an hour.</p>
+          <details class="criteria">
+            <summary>How I calculated the monthly result</summary>
+            <p>I allowed $0.97 to serve each trial. For each $39 payment, I deducted 6.6% plus $2.89 for service, support, billing fees and a refund allowance. I used the full $33.536 per payment in the calculation and budgeted $3,123.80 a month for overhead, my time and the cost of setup and development spread over two years.</p>
+          </details>
+        </div>
+      </section>
+      <aside class="section study-sources" aria-label="Study sources">
+        <p>I used New Jersey agency notices for the demo. The full December 2026 study also includes job data from <a href="https://headcountlabs.com/">Headcount Labs</a> under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. Job descriptions belong to their employers. Location data from <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Company data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and <a href="https://overturemaps.org/">Overture Maps</a>.</p>
+      </aside>
+      <section class="contact-section case-contact">
+        <div class="contact-copy">
+          <h2>Contact Jonathan</h2>
+          <p>I’m looking for permanent, full-time work. I’m based in New Jersey and open to remote roles in the U.S., hybrid work, and relocation.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="button contact-primary" href="mailto:jonathancapalbo1@gmail.com">Email Jonathan</a>
+          <div>
+            <a href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf">Business analysis / systems résumé (PDF)</a>
+            <a href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf">Reporting / operations résumé (PDF)</a>
+            <a href="downloads/Jonathan_Capalbo_Data_Analyst_Resume.pdf">Data analyst résumé (PDF)</a>
+            <a href="downloads/Jonathan_Capalbo_Project_Coordination_Resume.pdf">Project coordination résumé (PDF)</a>
+            <a href="sales-activity-tracker.html">Activity Reporting: Excel and Tableau</a>
+            <a href="servicenow-njit-registrar.html">ServiceNow case study</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p><strong>Jonathan Capalbo</strong><span>Business analysis · Reporting · Operations · Systems</span></p>
+      <p>© 2026 Jonathan Capalbo.</p>
+    </footer>
+  </body>
+</html>

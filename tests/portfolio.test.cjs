@@ -145,6 +145,7 @@ test('résumé downloads match the role choices and project pages', async t => {
   for (const [name, nav] of [
     ['bike-sharing', 2], ['sql-movie-rental', 2], ['chicago-food-inspections', 1],
     ['report-distribution', 1], ['sales-activity-tracker', 1], ['job-search-operations', 1],
+    ['qualification-analysis', 0],
     ['arcade-ticketing-modernization', 0], ['servicenow-njit-registrar', 0], ['arcade-ticketing-evidence', null],
   ]) {
     await page.goto(origin + '/' + name + '.html');
@@ -175,11 +176,18 @@ test('SQL sample tables fit a narrow screen with enlarged text', async t => {
   }
 });
 
-test('featured work puts bike sharing third and keeps Chicago reachable by keyboard', async t => {
+test('featured work puts Qualifications second and cycles through all five tabs by keyboard', async t => {
   const page = await visit(t, '', {width:390});
   const tabs = page.getByRole('tablist', {name:'Featured projects'}).getByRole('tab');
-  assert.deepEqual(await tabs.allTextContents(), ['Excel tracker', 'Report routing', 'Bike sharing', 'Chicago inspections']);
-  await tabs.nth(1).click();
+  assert.deepEqual(await tabs.allTextContents(),
+    ['Excel tracker', 'Qualifications', 'Report routing', 'Bike sharing', 'Chicago inspections']);
+  await tabs.first().press('ArrowRight');
+  const qualifications = page.getByRole('tabpanel', {name:'Qualifications'});
+  assert.ok(await qualifications.isVisible());
+  assert.deepEqual(await qualifications.locator('dt, dd').allTextContents(),
+    ['Before follow-up', '23', 'With simulated answers', '35']);
+  await page.keyboard.press('ArrowRight');
+  assert.ok(await page.getByRole('tabpanel', {name:'Report routing'}).isVisible());
   await page.keyboard.press('ArrowRight');
   const bike = page.getByRole('tabpanel', {name:'Bike sharing'});
   assert.ok(await bike.isVisible());
@@ -196,14 +204,27 @@ test('featured work puts bike sharing third and keeps Chicago reachable by keybo
   assert.ok(await page.getByLabel('Cost per missed busy hour').isVisible());
 });
 
-test('all four featured projects remain readable without scripts', async t => {
+test('the homepage lists all eight projects and links to the qualification demo without scripts', async t => {
   const page = await visit(t, '', {javaScriptEnabled:false, width:320});
-  const links = page.locator('.gallery-panel h3 a:visible');
-  assert.deepEqual(await links.evaluateAll(nodes => nodes.map(link => link.getAttribute('href'))),
-    ['sales-activity-tracker.html', 'report-distribution.html', 'bike-sharing.html', 'chicago-food-inspections.html']);
-  assert.equal(await page.locator('.gallery-list a[href="bike-sharing.html"]').count(), 0);
+  const destinations = selector => page.locator(selector).evaluateAll(links => links.map(link => link.getAttribute('href')));
+  assert.deepEqual(await destinations('.gallery-panel h3 a:visible'),
+    ['sales-activity-tracker.html', 'qualification-analysis.html', 'report-distribution.html',
+      'bike-sharing.html', 'chicago-food-inspections.html']);
+  assert.deepEqual(await destinations('.gallery-list a:visible'),
+    ['servicenow-njit-registrar.html', 'arcade-ticketing-modernization.html', 'sql-movie-rental.html']);
   await page.evaluate(() => document.documentElement.style.fontSize = '200%');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByRole('link', {name:'Try the analyst trainee demo'}).click();
+  assert.equal(page.url(), origin + '/qualification-analysis.html#demo');
+  assert.ok(await page.locator('#demo').isVisible());
+});
+
+test('the business analyst path opens the qualification demo with its role intact', async t => {
+  const page = await visit(t, '', {width:390});
+  await page.getByRole('link', {name:'Business analyst', exact:true}).click();
+  await page.locator('#business-analyst').getByRole('link', {name:/analyst trainee/}).click();
+  assert.equal(page.url(), origin + '/qualification-analysis.html?role=business-analyst#demo');
+  assert.ok(await page.locator('#demo').isVisible());
 });
 
 test('bike opening shows the model result and observed rental peaks without JavaScript', async t => {
@@ -911,4 +932,49 @@ test('the static report still makes sense if its script fails', async t => {
   assert.equal(await page.locator('#route-controls').isVisible(), false);
   assert.match(await page.locator('.report-example-intro').innerText(), /Cedar/);
   assert.doesNotMatch(await page.locator('.report-example-intro').innerText(), /Choose a team/);
+});
+
+test('the qualification demo shows the effect of each simulated answer and restores the original evidence', async t => {
+  const page = await visit(t, 'qualification-analysis.html#demo');
+  const buttons = page.getByRole('group', {name:'Fictional candidate'});
+  const card = page.locator('.candidate:visible');
+  const states = () => card.locator('.job-results dd:visible strong').allTextContents();
+  for (const [name, before, after, finding] of [
+    ['Luz Rivera', ['Question', 'Match', 'Question'], ['Added', 'Match', 'Evidence gap'], /60 credits/],
+    ['Priya Sethi', ['Match', 'Question', 'Question'], ['Match', 'Added', 'Evidence gap'], /licensing team/],
+    ['Evan Mercer', ['Question', 'Evidence gap', 'Question'], ['Evidence gap', 'Evidence gap', 'Evidence gap'], /legislative research/],
+  ]) {
+    const button = buttons.getByRole('button', {name});
+    await button.press('Enter');
+    assert.equal(await button.getAttribute('aria-pressed'), 'true');
+    await button.hover();
+    const colors = await button.evaluate(el => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]);
+    const contrast = contrastRatio(...colors);
+    assert.ok(contrast >= 4.5, `${name} has ${contrast}:1 contrast on hover`);
+    assert.equal(await card.locator('h3').innerText(), name);
+    assert.deepEqual(await states(), before);
+    const answer = card.locator('summary');
+    await answer.press('Space');
+    assert.ok(await card.locator('.answer p').isVisible());
+    assert.deepEqual(await states(), after);
+    assert.match(await card.locator('.job-results dl').innerText(), finding);
+    assert.match(await card.locator('h4').innerText(), name === 'Evan Mercer' ? /0 matches/ : /2 matches/);
+    await answer.press('Enter');
+    assert.deepEqual(await states(), before);
+    assert.ok(await card.locator('.answer p').isHidden());
+  }
+});
+
+test('all three candidate examples work without scripts at double text size', async t => {
+  const page = await visit(t, 'qualification-analysis.html#demo', {javaScriptEnabled:false, width:320});
+  await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  assert.equal(await page.locator('.candidate:visible').count(), 3);
+  assert.ok(await page.locator('.example-choices').isHidden());
+  for (const panel of await page.locator('.candidate').all()) {
+    await panel.locator('summary').click();
+    assert.ok(await panel.locator('.answer p').isVisible());
+    assert.equal(await panel.locator('dd:visible').count(), 3);
+    assert.ok(await panel.locator('h4 .answered').isVisible());
+  }
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });

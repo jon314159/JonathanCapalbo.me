@@ -78,6 +78,16 @@ class ResumeBuildTests(unittest.TestCase):
             summary, rest = text.split(" SUMMARY ")[1].split(" PROFESSIONAL EXPERIENCE ")
             self.assertNotRegex(summary, r"(?i)\b(I|my|we|our|practiced)\b")
             experience, projects = rest.split(" SELECTED PROJECTS ")
+            qualification = "Role Qualification Analysis | Python, SQLite"
+            qualification_url = "https://jonathancapalbo.me/qualification-analysis.html"
+            featured = path in (self.output, self.profile)
+            self.assertEqual(qualification in projects, featured)
+            self.assertEqual(qualification_url in links, featured)
+            if featured:
+                self.assertRegex(projects, r"20 fictional profiles against 165 (?:job )?postings")
+            if path == self.output:
+                self.assertTrue(projects.startswith(qualification))
+                self.assertIn("12 additional matches", projects)
             first = experience.split("Remote - ", 1)[1].split(" - ", 1)[0]
             expected = {
                 self.output: "account",
@@ -96,7 +106,8 @@ class ResumeBuildTests(unittest.TestCase):
                 self.assertIn("103,614 visits", projects)
                 self.assertIn("fictional arcade", projects)
                 self.assertIn("14 user acceptance test cases", projects)
-                self.assertIn("lab prototype", projects)
+                self.assertIn("81 simulated", projects)
+                self.assertIn("35 strong matches, up from 23", projects)
                 self.assertNotIn("scikit-learn", experience)
             if path == self.project:
                 self.assertTrue(projects.startswith("Office Renovation"))

@@ -12,6 +12,12 @@ I also found that my Excel tracker was skipping entire days of sales. I fixed th
 
 ## Explore the projects
 
+### Role Qualification Analysis
+
+I built an offline tool in Python and SQLite to check 20 fictional applicants against 165 U.S. job postings. I ran the same 3,300 comparisons again with 81 simulated answers to follow-up questions. The number of strong matches rose from 23 to 35. Seven applicants gained at least one match.
+
+[Try the analyst trainee demo](https://jonathancapalbo.me/qualification-analysis.html#demo) to see how one answer changes which New Jersey jobs make an applicant’s shortlist.
+
 ### Chicago Food Inspections
 
 I built four Tableau dashboards using City of Chicago inspection records from 2019 through 2025. I worked with Camerun Hannah, Mostafa Moawad and Yovanny Moscoso Huaman. The dashboards let you compare outcomes by facility, risk, inspection type and ZIP code, and follow trends by month or year.
@@ -69,12 +75,6 @@ The public copy uses fictional customer details. It passed 43 checks, but I coul
 [Recorded revision results](https://jonathancapalbo.me/downloads/Movie_Rental_Improvements_Validation_Results.json) · [Recorded test output](https://jonathancapalbo.me/downloads/Movie_Rental_Improvements_Validation_Output.txt)
 
 A separate [read-only overlap audit](downloads/Movie_Rental_Overlap_Audit.sql) finds rentals that share time on the same copy. A return and checkout at the same instant are allowed. Six SQLite tests cover the query. The recorded Oracle results above cover the earlier revision only.
-
-### Tracking my job search with Python
-
-I adapted Mads Lorentzen’s AI Job Search to check job listings, tailor résumés and track applications. I audited 21 remote job searches and tested my Python changes offline. The revised code returned 27 usable job descriptions from the same 83 saved results, up from 19.
-
-[Read the case study](https://jonathancapalbo.me/job-search-operations.html) · [Original upstream project](https://github.com/MadsLorentzen/ai-job-search)
 
 ## Résumés
 

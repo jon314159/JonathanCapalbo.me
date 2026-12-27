@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Role Qualification Analysis | Jonathan Capalbo</title>
-    <meta name="description" content="See how one follow-up answer changes a job shortlist in a Python and SQLite study of 20 fictional candidates and 165 job postings." />
+    <meta name="description" content="Try a follow-up question and compare job title filters in two Python and SQLite studies of job shortlists for 20 fictional candidates." />
     <meta name="theme-color" content="#0b1f33" />
     <meta property="og:title" content="Role Qualification Analysis | Jonathan Capalbo" />
-    <meta property="og:description" content="See how one follow-up answer changes a job shortlist in a Python and SQLite study of 20 fictional candidates and 165 job postings." />
+    <meta property="og:description" content="Try a follow-up question and compare job title filters in two Python and SQLite studies of job shortlists for 20 fictional candidates." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://jonathancapalbo.me/qualification-analysis.html" />
     <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/qualification-analysis.png" />
@@ -18,7 +18,7 @@
     <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/qualification-analysis.png" />
     <meta name="twitter:image:alt" content="Role Qualification Analysis. An offline study found 23 strong matches before simulated follow-up questions and 35 after." />
     <meta name="twitter:title" content="Role Qualification Analysis | Jonathan Capalbo" />
-    <meta name="twitter:description" content="See how one follow-up answer changes a job shortlist in a Python and SQLite study of 20 fictional candidates and 165 job postings." />
+    <meta name="twitter:description" content="Try a follow-up question and compare job title filters in two Python and SQLite studies of job shortlists for 20 fictional candidates." />
     <link rel="canonical" href="https://jonathancapalbo.me/qualification-analysis.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/style.css?v=71" />
@@ -47,14 +47,15 @@
         <div class="case-hero-copy">
           <p class="eyebrow">Business analysis · Python and SQLite</p>
           <h1>Role Qualification Analysis</h1>
-          <p class="case-lede">I translated job requirements into Python rules that evaluate education, experience and job duties. I built a prototype that flags missing evidence and tested how follow-up questions changed the results.</p>
+          <p class="case-lede">I translated job requirements into Python rules that evaluate education, experience and job duties. I built a prototype that flags missing evidence and tested how follow-up answers and job title filters changed the shortlists.</p>
           <div class="case-links">
-            <a href="#demo">Try a follow-up question</a>
-            <a href="#study">See how I tested it</a>
+            <a href="#demo">Try the demo</a>
+            <a href="#study">See follow-up results</a>
+            <a href="#title-test">Compare job titles</a>
           </div>
         </div>
         <figure class="case-cover-excerpt match-figure" aria-labelledby="matches-title">
-          <h2 id="matches-title">Strong matches in the study</h2>
+          <h2 id="matches-title">Strong matches across 165 postings</h2>
           <dl>
             <div><dt>Before follow-up</dt><dd>23</dd></div>
             <div><dt>With simulated answers</dt><dd>35</dd></div>
@@ -176,10 +177,10 @@
           </dl>
         </details>
       </section>
-      <section class="case-band" id="study" data-read-label="Study" aria-labelledby="study-heading">
+      <section class="case-band" id="study" data-read-label="Follow-up answers" aria-labelledby="study-heading">
         <div class="section research-grid">
           <div>
-            <h2 id="study-heading">How I tested the rules</h2>
+            <h2 id="study-heading">How I tested follow-up answers</h2>
             <p>I started with a problem I found in <a href="job-search-operations.html#contribution">an earlier data quality audit</a>. My scripts had ruled out five roles based on the titles alone. I wanted to see which duties and qualifications would change a decision.</p>
             <p>I kept each fictional profile in a separate SQLite database. My Python rules counted overlapping months of employment once and checked alternative ways to meet a requirement, such as combining college credits with experience.</p>
             <p>For example, Luz’s résumé left her role in improving a process unclear. I asked what she changed after finding missing pages. Her simulated reply described the new checks, so I could count her two years of process review alongside her 60 college credits.</p>
@@ -189,8 +190,26 @@
             <p>I checked 20 fictional profiles against 165 U.S. postings, then repeated the comparison with 81 simulated answers. I kept the requirements, candidate preferences and five-role shortlist limit fixed. Each strong match counts one job on one candidate’s shortlist.</p>
             <h3>12 additional matches</h3>
             <p>I left out one answer at a time and recalculated each candidate’s shortlist. Each of the 12 additional matches disappeared when I removed the answer that supported it.</p>
-            <p>The 35 matches covered 29 distinct opportunities. Public agencies accounted for 31 matches, so I’d test more private-sector roles next.</p>
+            <p>The 35 matches covered 29 distinct jobs. Public agencies accounted for 31 of the matches.</p>
           </div>
+        </div>
+      </section>
+      <section class="section research-grid" id="title-test" data-read-label="Job titles" aria-labelledby="title-test-heading">
+        <div>
+          <h2 id="title-test-heading">What the title filter missed</h2>
+          <p>When I included related job titles, the number of fictional candidates with at least one shortlisted job rose from 4 to 17 out of 20.</p>
+          <p>For this separate test, I chose 31 additional U.S. private-sector postings for the same 20 profiles, starting with candidates whose shortlists were empty.</p>
+          <p>The first filter required a saved phrase to appear in the job title. For example, “Registered Nurse” missed a posting with just “RN” in the title. I reviewed titles by hand and included abbreviations and related roles with similar duties and seniority.</p>
+        </div>
+        <div>
+          <h3>Before and after title review</h3>
+          <dl class="scenario">
+            <div><dt>Candidates with a shortlisted job</dt><dd>4 to 17</dd></div>
+            <div><dt>Total shortlist entries</dt><dd>6 to 36</dd></div>
+            <div><dt>Distinct jobs on the lists</dt><dd>5 to 28</dd></div>
+          </dl>
+          <p>I tested all 620 pairs of profiles and postings twice, changing only the title filter. I kept the eligibility rules fixed. All 4,480 findings about required and preferred qualifications stayed the same.</p>
+          <p class="study-note">One job can appear on several shortlists. These counts measure coverage on the postings I selected. Candidates would still need to confirm their interest in related roles.</p>
         </div>
       </section>
       <section class="section research-grid" id="decision" data-read-label="Business case" aria-labelledby="decision-heading">

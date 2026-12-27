@@ -56,7 +56,7 @@ class ResumeBuildTests(unittest.TestCase):
             self.assertEqual(len(pdf.pages), 1)
             links = [ref.get_object()["/A"]["/URI"] for ref in pdf.pages[0]["/Annots"]]
             self.assertIn(f"https://jonathancapalbo.me/#{fragment}", links)
-            self.assertEqual(len(links), 5 if path == self.project else 6)
+            self.assertEqual(len(links), {self.project: 5, self.analyst: 7}.get(path, 6))
             if path == self.project:
                 for project in ("arcade-ticketing-evidence", "servicenow-njit-registrar"):
                     self.assertIn(f"https://jonathancapalbo.me/{project}.html", links)
@@ -80,7 +80,7 @@ class ResumeBuildTests(unittest.TestCase):
             experience, projects = rest.split(" SELECTED PROJECTS ")
             qualification = "Role Qualification Analysis | Python, SQLite"
             qualification_url = "https://jonathancapalbo.me/qualification-analysis.html"
-            featured = path in (self.output, self.profile)
+            featured = path in (self.output, self.profile, self.analyst)
             self.assertEqual(qualification in projects, featured)
             self.assertEqual(qualification_url in links, featured)
             if path == self.output:
@@ -106,8 +106,8 @@ class ResumeBuildTests(unittest.TestCase):
                 self.assertIn("fictional arcade", projects)
                 self.assertIn("14 user acceptance test cases", projects)
                 self.assertLess(projects.index(qualification), projects.index("Arcade Operations Ticketing Modernization"))
-                self.assertIn("20 fictional profiles against 165 postings", projects)
-                self.assertIn("12 more matches after simulated follow-up questions", projects)
+                self.assertIn("related titles across 31 selected postings", projects)
+                self.assertIn("fictional candidates with a shortlisted job from 4 to 17 out of 20", projects)
                 self.assertNotIn("scikit-learn", experience)
             if path == self.project:
                 self.assertTrue(projects.startswith("Office Renovation"))
@@ -122,6 +122,11 @@ class ResumeBuildTests(unittest.TestCase):
             if path == self.analyst:
                 self.assertIn("3,476 later", projects)
                 self.assertIn("90.6% of high-demand hours", projects)
+                self.assertIn("620 pairs of fictional profiles and job postings", projects)
+                self.assertIn("shortlist entries from 6 to 36", projects)
+                self.assertIn("4,480 requirement findings stayed the same", projects)
+                for case in ("bike-sharing", "chicago-food-inspections", "sql-movie-rental"):
+                    self.assertIn(f"https://jonathancapalbo.me/{case}.html", links)
 
     def test_project_details_without_an_order(self):
         self.business.pop("project_order")

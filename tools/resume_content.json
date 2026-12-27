@@ -80,7 +80,10 @@
     "chicago": {
       "name": "Chicago Food Inspections | Tableau",
       "url": "https://jonathancapalbo.me/chicago-food-inspections.html",
-      "description": "Built four Tableau dashboards from 123,673 inspection records. Calculated failure rates using the 103,614 evaluated visits with a pass, conditional pass or fail result. The citywide failure rate fell 3.8 percentage points from 2023 to 2025."
+      "description": {
+        "reporting-operations": "Built four Tableau dashboards from 123,673 inspection records. Calculated failure rates using the 103,614 evaluated visits with a pass, conditional pass or fail result. The citywide failure rate fell 3.8 percentage points from 2023 to 2025.",
+        "data-analyst": "Built four Tableau dashboards from 123,673 records. Calculated failure rates for 103,614 evaluated visits (pass, conditional pass or fail). Chicago’s rate fell 3.8 percentage points from 2023 to 2025."
+      }
     },
     "bike-sharing": {
       "name": "Bike Sharing Demand Analysis | Python, pandas, scikit-learn",
@@ -89,7 +92,10 @@
     },
     "qualification-analysis": {
       "name": "Role Qualification Analysis | Python, SQLite",
-      "description": "Translated job requirements into rules that distinguish missing evidence from unmet criteria. Traced 12 additional matches to simulated follow-up answers from seven fictional candidates.",
+      "description": {
+        "business-analysis": "Translated job requirements into rules that distinguish missing evidence from unmet criteria. Traced 12 additional matches to simulated follow-up answers from seven fictional candidates.",
+        "data-analyst": "Tested two title filters on 620 pairs of fictional profiles and job postings. Including related titles raised shortlist entries from 6 to 36. All 4,480 requirement findings stayed the same."
+      },
       "url": "https://jonathancapalbo.me/qualification-analysis.html"
     },
     "arcade": {
@@ -105,7 +111,10 @@
     "sql": {
       "name": "Movie Rental Database | Oracle SQL",
       "url": "https://jonathancapalbo.me/sql-movie-rental.html",
-      "description": "Designed six related tables and wrote an Oracle SQL view that joined movie, copy and rental records to identify unreturned copies."
+      "description": {
+        "reporting-operations": "Designed six related tables and wrote an Oracle SQL view that joined movie, copy and rental records to identify unreturned copies.",
+        "data-analyst": "Designed six related tables and a view joining movies, copies and rentals to find unreturned copies."
+      }
     },
     "excel": {
       "name": "Activity Reporting: Excel and Tableau",
@@ -193,7 +202,8 @@
       "project_order": [
         "bike-sharing",
         "chicago",
-        "sql"
+        "sql",
+        "qualification-analysis"
       ]
     },
     "project-coordination": {
@@ -235,7 +245,7 @@
         {
           "name": "Role Qualification Analysis | Python, SQLite",
           "url": "https://jonathancapalbo.me/qualification-analysis.html",
-          "description": "Built a tool to show job seekers which requirements their résumés left unclear. Tested 20 fictional profiles against 165 postings and identified 12 more matches after simulated follow-up questions."
+          "description": "Built a tool to check job qualifications. Reviewing related titles across 31 selected postings raised the number of fictional candidates with a shortlisted job from 4 to 17 out of 20."
         },
         {
           "name": "Arcade Operations Ticketing Modernization",

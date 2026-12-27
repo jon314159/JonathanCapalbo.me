@@ -993,3 +993,34 @@ test('the study separates minimum requirements from evidence of job duties', asy
   assert.match(await fiscal.innerText(), /my shortlist.*financial reporting/i);
   assert.match(await page.locator('#evan .job-results').innerText(), /Did Evan prepare or reconcile financial reports\?/);
 });
+
+test('the title comparison stays separate from follow-up results without scripts', async t => {
+  const page = await visit(t, 'qualification-analysis.html', {javaScriptEnabled:false, width:320});
+  await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  await page.getByRole('link', {name:'See follow-up results'}).click();
+  assert.equal(new URL(page.url()).hash, '#study');
+  assert.match(await page.locator('#study').innerText(), /165 U\.S\. postings.*81 simulated answers/);
+  assert.deepEqual(await page.locator('.match-figure dd').allTextContents(), ['23', '35']);
+  await page.getByRole('link', {name:'Compare job titles'}).click();
+  assert.equal(new URL(page.url()).hash, '#title-test');
+  const titles = page.locator('#title-test');
+  assert.match(await titles.innerText(), /31 additional U\.S\. private-sector postings/);
+  assert.deepEqual(await titles.locator('dl > div').evaluateAll(rows =>
+    rows.map(row => [row.querySelector('dt').innerText, row.querySelector('dd').innerText])), [
+    ['Candidates with a shortlisted job', '4 to 17'],
+    ['Total shortlist entries', '6 to 36'],
+    ['Distinct jobs on the lists', '5 to 28'],
+  ]);
+  assert.match(await titles.innerText(), /620 pairs.*4,480 findings .*stayed the same/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test('the case contents menu moves keyboard focus to the job title comparison', async t => {
+  const page = await visit(t, 'qualification-analysis.html', {width:390});
+  const menu = page.locator('.case-contents');
+  await menu.locator('summary').press('Enter');
+  await menu.getByRole('link', {name:'Job titles'}).press('Enter');
+  assert.equal(new URL(page.url()).hash, '#title-test');
+  assert.equal(await menu.locator('[aria-current]').getAttribute('href'), '#title-test');
+  assert.ok(await page.locator('#title-test h2:focus').isVisible());
+});

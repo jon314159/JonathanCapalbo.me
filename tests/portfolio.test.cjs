@@ -111,6 +111,12 @@ test('résumé downloads match the role choices and project pages', async t => {
   const page = await visit(t, '#resumes', {width: 320});
   const destinations = selector => page.locator(selector).evaluateAll(links => links.map(link => link.href));
   assert.deepEqual(await destinations('#resumes a[download]:visible'), [profileResume, ...roleResumes]);
+  const roleLabels = ['Business systems', 'Reporting & operations', 'Data analyst', 'Project coordination']
+    .map(role => role + ' résumé (PDF)');
+  const labels = selector => page.locator(selector).evaluateAll(
+    links => links.map(a => a.textContent.replace(/\s+/g, ' ').trim())
+  );
+  assert.deepEqual(await labels('#resumes a[href$="_Resume.pdf"]'), roleLabels);
   const files = [profileResume, ...roleResumes].map(url => new URL(url).pathname);
   const local = await downloadPage(t, 'index.html', files);
   for (const [index, file] of files.entries()) {
@@ -151,7 +157,11 @@ test('résumé downloads match the role choices and project pages', async t => {
     await page.goto(origin + '/' + name + '.html');
     const container = nav === null ? 'footer' : '.contact-actions';
     assert.deepEqual(await destinations(container + ' a[href$="_Resume.pdf"]:visible'), roleResumes, name);
-    if (nav !== null) assert.deepEqual(await destinations('nav .nav-resume'), [roleResumes[nav]], name);
+    assert.deepEqual(await labels(container + ' a[href$="_Resume.pdf"]'), roleLabels, name);
+    if (nav !== null) {
+      assert.deepEqual(await destinations('nav .nav-resume'), [roleResumes[nav]], name);
+      assert.equal(await page.locator('nav .nav-resume').innerText(), roleLabels[nav].split(' (PDF)')[0], name);
+    }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name);
   }
 });
@@ -206,14 +216,15 @@ test('featured work puts Job matching second and cycles through all five tabs by
   assert.ok(await page.getByLabel('Cost per missed busy hour').isVisible());
 });
 
-test('the homepage lists all eight projects and links to the qualification demo without scripts', async t => {
+test('the homepage lists all nine projects and links to the qualification demo without scripts', async t => {
   const page = await visit(t, '', {javaScriptEnabled:false, width:320});
   const destinations = selector => page.locator(selector).evaluateAll(links => links.map(link => link.getAttribute('href')));
   assert.deepEqual(await destinations('.gallery-panel h3 a:visible'),
     ['sales-activity-tracker.html', 'qualification-analysis.html', 'report-distribution.html',
       'bike-sharing.html', 'chicago-food-inspections.html']);
   assert.deepEqual(await destinations('.gallery-list a:visible'),
-    ['servicenow-njit-registrar.html', 'arcade-ticketing-modernization.html', 'sql-movie-rental.html']);
+    ['servicenow-njit-registrar.html', 'arcade-ticketing-modernization.html', 'sql-movie-rental.html',
+      'job-search-operations.html']);
   await page.evaluate(() => document.documentElement.style.fontSize = '200%');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.getByRole('link', {name:'See how one answer changes a shortlist', exact:true}).click();

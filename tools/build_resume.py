@@ -23,8 +23,8 @@ DATA = json.loads(Path(__file__).with_name("resume_content.json").read_text(enco
 pdfmetrics.registerFont(TTFont("ResumeVera", str(ROOT / "assets/fonts/Vera.ttf")))
 pdfmetrics.registerFont(TTFont("ResumeVera-Bold", str(ROOT / "assets/fonts/VeraBd.ttf")))
 pdfmetrics.registerFontFamily("ResumeVera", normal="ResumeVera", bold="ResumeVera-Bold")
-INK = "#17233A"
-ACCENT = "#2B5D7E"
+INK = "#0B1F33"
+ACCENT = "#2147BE"
 BODY = ParagraphStyle("Body", fontName="ResumeVera", fontSize=10, leading=11.5, spaceAfter=1.5)
 NAME = ParagraphStyle("Name", parent=BODY, fontName="ResumeVera-Bold", fontSize=20, leading=23, alignment=TA_CENTER, textColor=colors.HexColor(INK))
 HEADLINE = ParagraphStyle("Headline", parent=BODY, fontName="ResumeVera-Bold", fontSize=10.5, leading=13, alignment=TA_CENTER, textColor=colors.HexColor(ACCENT))

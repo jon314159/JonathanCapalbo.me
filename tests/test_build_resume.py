@@ -70,7 +70,12 @@ class ResumeBuildTests(unittest.TestCase):
             self.assertNotRegex(text, r"\d{3}[) .-]*\d{3}[ .-]*\d{4}")
             self.assertNotRegex(text, r"(?i)\b(academic|coursework|workplace|self-directed|at work|at Comcast|team project|portfolio reconstruction)\b")
             self.assertIn("Comcast / Xfinity", text)
+            self.assertIn("sales and schedule adherence reports", text)
+            self.assertIn("April 2022 - September 2026", text)
+            self.assertIn("February 2021 - January 2022", text)
             self.assertIn("New Jersey Institute of Technology", text)
+            self.assertIn("M.S. Business & Information Systems | Expected December 2027", text)
+            self.assertIn("B.S. Business Administration | August 2024 | GPA: 3.97", text)
             self.assertIn("Summa Cum Laude", text.split("B.S. Business Administration")[1])
             self.assertNotRegex(text, r"(?i)\brank(?:ed|ing)?\b|\b1\s*(?:/|of)\s*99\b")
             self.assertNotRegex(text, r"\b[A-Z]{2,6}[ -]?\d{3}\b")
@@ -119,11 +124,15 @@ class ResumeBuildTests(unittest.TestCase):
             if path in (self.other, self.analyst):
                 self.assertIn("103,614 evaluated", projects)
                 self.assertIn("123,673", projects)
+            if path == self.other:
+                self.assertIn("Activity Reporting: Excel and Tableau", projects)
+                self.assertIn("465 fictional records", projects)
             if path == self.analyst:
+                self.assertIn("Bike-Sharing Demand Analysis", projects)
                 self.assertIn("3,476 later", projects)
                 self.assertIn("90.6% of high-demand hours", projects)
-                self.assertIn("Tested two job title filters across 620 candidate–job pairs using fictional profiles.", projects)
-                self.assertIn("Including related titles raised matches from 6 to 36.", projects)
+                self.assertIn("20 fictional profiles and 31 postings (620 pairs)", projects)
+                self.assertIn("Including related titles raised shortlist entries from 6 to 36.", projects)
                 self.assertIn("Verified that all 4,480 qualification results were unchanged.", projects)
                 for case in ("bike-sharing", "chicago-food-inspections", "sql-movie-rental"):
                     self.assertIn(f"https://jonathancapalbo.me/{case}.html", links)

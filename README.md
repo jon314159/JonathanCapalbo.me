@@ -1,22 +1,28 @@
-# Jonathan Capalbo | Portfolio
+# Jonathan Capalbo | Business Analysis & Reporting
 
-I’m earning my master’s in Business and Information Systems at NJIT. My background is in customer operations, and I’m looking for a full-time role in business analysis, reporting or operations. I’m also interested in business systems and project coordination.
+At Comcast, I used Power Automate to filter daily sales and schedule adherence reports for my team of 10 and send the results by email or Microsoft Teams. You can [try the filters on a fictional report](https://jonathancapalbo.me/report-distribution.html#example).
 
-[Visit my portfolio](https://jonathancapalbo.me/)
+I also fixed Excel formulas that skipped entire days of sales. I rebuilt the tracker with fictional data for a [five-minute walkthrough](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough).
 
-I used Power Automate to filter daily sales and schedule adherence reports for my team of 10 and send the results by email or Microsoft Teams. You can try the filters on a fictional report.
+I’m available for a permanent, full-time role in business analysis, reporting or operations. I expect to finish my master’s in Business and Information Systems at NJIT in December 2027. I’m based in Point Pleasant, New Jersey, and open to remote work in the U.S., hybrid roles and relocation.
 
-[Preview a daily report](https://jonathancapalbo.me/report-distribution.html#example)
-
-I also found that my Excel tracker was skipping entire days of sales. I fixed the formulas and later built a [five-minute demo](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough) with fictional sales data.
+[Portfolio](https://jonathancapalbo.me/) · [Résumés by role](https://jonathancapalbo.me/#resumes) · [LinkedIn](https://www.linkedin.com/in/jonathan-capalbo-2a00b9140)
 
 ## Explore the projects
 
 ### Role Qualification Analysis
 
-I built an offline tool in Python and SQLite to check 20 fictional applicants against 165 U.S. job postings. I ran the same 3,300 comparisons again with 81 simulated answers to follow-up questions. The number of strong matches rose from 23 to 35. Seven applicants gained at least one match.
+I built an offline tool in Python and SQLite with AI assistance. I checked 20 fictional applicants against 165 U.S. job postings and repeated the 3,300 comparisons with 81 simulated answers to follow-up questions. Strong matches rose from 23 to 35. Seven applicants gained at least one match.
 
-[Try the analyst trainee demo](https://jonathancapalbo.me/qualification-analysis.html#demo) to see how one answer changes which New Jersey jobs make an applicant’s shortlist.
+[Try the analyst trainee demo](https://jonathancapalbo.me/qualification-analysis.html#demo) or [replay the three examples in Python](https://github.com/jon314159/role-qualification-analysis).
+
+In a [separate test of job title filters](https://jonathancapalbo.me/qualification-analysis.html#title-test), I compared the same 20 profiles with 31 other postings. Including related titles raised the number of people with a shortlisted job from 4 to 17. All 4,480 qualification findings stayed the same.
+
+### Tracking My Job Search with Python
+
+I adapted [Mads Lorentzen’s AI Job Search](https://github.com/MadsLorentzen/ai-job-search) to track listings and applications. In an offline comparison of 83 saved results, the revised code recovered 11 job descriptions and flagged three others for review. The usable count rose from 19 to 27.
+
+[Read the search audit](https://jonathancapalbo.me/job-search-operations.html#contribution)
 
 ### Chicago Food Inspections
 
@@ -28,11 +34,11 @@ The downloadable workbook contains the source CSV and omits author and machine m
 
 Among [routine visits to high-risk restaurants](https://jonathancapalbo.me/chicago-food-inspections.html#routine-restaurants), the failure rate fell from 28.1% in 2023 to 23.5% in 2025. The two years include different restaurants and repeat visits.
 
-### Bike-sharing demand analysis
+### Bike-Sharing Demand Analysis
 
 I trained a Random Forest in Python to identify high-demand hours for Capital Bikeshare in Washington, D.C. It achieved 91.4% accuracy and the highest F1 score among the four models our team tested. The case study compares workday and weekend demand and lets you try different cost assumptions for all four models.
 
-[Compare results by hour](bike-sharing.html#hourly) · [Python script](downloads/bike_sharing_random_forest.py) · [Package versions](downloads/bike_requirements.txt) · [UCI Bike Sharing dataset](https://doi.org/10.24432/C5W894)
+[Compare results by hour](https://jonathancapalbo.me/bike-sharing.html#hourly) · [Model and test results](https://github.com/jon314159/bike-sharing-demand) · [Python script](downloads/bike_sharing_random_forest.py) · [Package versions](downloads/bike_requirements.txt) · [UCI Bike Sharing dataset](https://doi.org/10.24432/C5W894)
 
 ### Activity Reporting: Excel and Tableau
 
@@ -68,7 +74,7 @@ I built an Oracle database that tracks each copy of a movie separately. A read-o
 
 The public copy uses fictional customer details. It passed 43 checks, but I could still open two rentals for the same copy at once or enter a return before checkout. I used AI to help write a separate script that blocks both cases. All 20 tests for the revision passed on Oracle AI Database 26ai Free (23.26.3.0.0). I tested one session at a time and didn’t measure performance.
 
-[Read the SQL case study](https://jonathancapalbo.me/sql-movie-rental.html) · [Download the original SQL project](https://jonathancapalbo.me/downloads/Movie_Rental_Database.sql)
+[Read the SQL case study](https://jonathancapalbo.me/sql-movie-rental.html) · [Oracle scripts and test results](https://github.com/jon314159/oracle-movie-rentals) · [Download the original SQL project](https://jonathancapalbo.me/downloads/Movie_Rental_Database.sql)
 
 [Download the separate Oracle revision](https://jonathancapalbo.me/downloads/Movie_Rental_Improvements.sql) · [Download revision tests](https://jonathancapalbo.me/downloads/Movie_Rental_Improvements_Validation.sql)
 
@@ -82,8 +88,8 @@ A separate [read-only overlap audit](downloads/Movie_Rental_Overlap_Audit.sql) f
 
 ### Role-specific versions
 
-- [Business analysis and business systems](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf)
-- [Reporting and operations](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf)
+- [Business systems](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf)
+- [Reporting & operations](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf)
 - [Data analyst](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Data_Analyst_Resume.pdf)
 - [Project coordination](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Project_Coordination_Resume.pdf)
 

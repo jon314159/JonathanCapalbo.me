@@ -16,30 +16,30 @@
       "bullets": {
         "business-analysis": [
           "Investigated account and system issues by comparing customer records with service policies and consulting internal support teams. Documented decisions and next steps in CSG.",
-          "Built Power Automate flows for a team of 10 after coworkers asked for easier access to reports. The flows filtered daily sales and adherence reports and sent them by email and Microsoft Teams.",
+          "Built Power Automate flows after teammates asked for easier access to reports. Filtered daily sales and schedule adherence reports for a team of 10 and sent them by email or Microsoft Teams.",
           "Found and fixed Excel formulas that left days out of monthly totals. Updated the tracker to handle missing values and malformed records.",
           "Checked that internet service was working for a customer whose account had no verified email. Added the address, sent a confirmation email and verified receipt."
         ],
         "reporting-operations": [
-          "Built Power Automate flows for a team of 10 to filter daily sales and adherence reports. Scheduled delivery by email and Microsoft Teams so coworkers spent less time finding reports.",
+          "Built Power Automate flows to filter daily sales and schedule adherence reports for a team of 10. Scheduled delivery by email or Microsoft Teams so coworkers spent less time finding reports.",
           "Checked dates and filters on report screenshots in Teams and set up confirmation emails.",
           "Tested an Excel activity tracker and fixed formulas that skipped days in monthly totals. Updated the tracker to handle missing values and malformed records.",
           "Worked with internal support teams to investigate account and system issues. Recorded decisions and next steps in CSG so teammates could pick up the case."
         ],
         "data-analyst": [
           "Traced gaps in monthly totals to Excel formulas that skipped days. Corrected the formulas to handle missing values and malformed records and tested how sales counted toward goals.",
-          "Built Power Automate flows for a team of 10 to filter daily sales and adherence reports. Scheduled delivery by email and Microsoft Teams so coworkers spent less time finding reports.",
+          "Built Power Automate flows to filter daily sales and schedule adherence reports for a team of 10. Scheduled delivery by email or Microsoft Teams so coworkers spent less time finding reports.",
           "Verified the dates and filters on daily reports by reviewing screenshots posted in Microsoft Teams.",
           "Worked with internal support teams to investigate account and system issues. Recorded decisions and next steps in CSG so teammates could pick up the case."
         ],
         "project-coordination": [
           "Documented decisions and follow-up steps in CSG for case handoffs. Worked with internal support teams to resolve account and system questions.",
           "Created recurring calendar events and wrote a script to add event details from emails.",
-          "Built Power Automate flows for a team of 10 to filter daily sales and adherence reports. Scheduled delivery by email and Microsoft Teams so coworkers spent less time finding reports.",
+          "Built Power Automate flows to filter daily sales and schedule adherence reports for a team of 10. Scheduled delivery by email or Microsoft Teams so coworkers spent less time finding reports.",
           "Tested an Excel activity tracker and fixed formulas that skipped days in monthly totals. Updated the tracker to handle missing values and malformed records."
         ],
         "recruiter-profile": [
-          "Built Power Automate flows to deliver filtered sales and schedule adherence reports by email and Microsoft Teams. Teammates spent less time finding their daily numbers.",
+          "Built Power Automate flows to deliver filtered sales and schedule adherence reports by email or Microsoft Teams. Teammates spent less time finding their daily numbers.",
           "Fixed Excel formulas that skipped days in monthly totals. Tested how sales counted toward goals and updated the tracker to handle missing values and malformed records.",
           "Set up confirmation emails and checked dates and filters on report screenshots in Teams.",
           "Investigated account and system issues by checking records against service policies and consulting internal support teams. Documented decisions and next steps in CSG for handoffs.",
@@ -86,7 +86,7 @@
       }
     },
     "bike-sharing": {
-      "name": "Bike Sharing Demand Analysis | Python, pandas, scikit-learn",
+      "name": "Bike-Sharing Demand Analysis | Python, pandas, scikit-learn",
       "url": "https://jonathancapalbo.me/bike-sharing.html",
       "description": "Trained a random forest classifier on 13,903 hourly records using calendar data and observed weather. High demand meant more than 130 rentals per hour. In a test on 3,476 later hours, the model identified 90.6% of high-demand hours (1,970 of 2,174)."
     },
@@ -94,7 +94,7 @@
       "name": "Role Qualification Analysis | Python, SQLite",
       "description": {
         "business-analysis": "Translated job requirements into rules that distinguish missing evidence from unmet criteria. Traced 12 additional matches to simulated follow-up answers from seven fictional candidates.",
-        "data-analyst": "Tested two job title filters across 620 candidate–job pairs using fictional profiles. Including related titles raised matches from 6 to 36. Verified that all 4,480 qualification results were unchanged."
+        "data-analyst": "Tested two job title filters across 20 fictional profiles and 31 postings (620 pairs). Including related titles raised shortlist entries from 6 to 36. Verified that all 4,480 qualification results were unchanged."
       },
       "url": "https://jonathancapalbo.me/qualification-analysis.html"
     },
@@ -122,9 +122,9 @@
       "description": "Rebuilt an Excel sales tracker with 465 fictional records. Tested the Tableau filters and checked that sales across four products added up to the dashboard total."
     },
     "excel-reporting": {
-      "name": "Activity Reporting | Excel",
+      "name": "Activity Reporting: Excel and Tableau",
       "url": "https://jonathancapalbo.me/sales-activity-tracker.html",
-      "description": "Rebuilt an Excel sales tracker with 465 fictional records. Combined 31 daily sheets and checked that sales across four products added up to the monthly dashboard total."
+      "description": "Rebuilt an Excel sales tracker with 465 fictional records across 31 daily sheets. Checked the Tableau dashboard against the same records and verified July’s total of 324 units across four products."
     },
     "arcade-coordination": {
       "name": "Arcade Operations Ticketing Modernization",
@@ -138,13 +138,13 @@
     },
     "renovation": {
       "name": "Office Renovation Planning",
-      "description": "Helped plan a simulated office renovation. Responsibilities included revising the team’s work breakdown structure after a scope change removed the inventory system and rating the risks of competing duties and cost overruns in the risk register."
+      "description": "Revised the team’s work breakdown structure for a simulated office renovation after a scope change removed the inventory system. Rated the risks of competing duties and cost overruns in the risk register."
     }
   },
   "education": [
     "<b>New Jersey Institute of Technology</b> | Newark, NJ",
     "M.S. Business &amp; Information Systems | Expected December 2027 | Available for full-time work",
-    "B.S. Business Administration | 2024 | GPA: 3.97 | Summa Cum Laude"
+    "B.S. Business Administration | August 2024 | GPA: 3.97 | Summa Cum Laude"
   ],
   "training": "<b>ServiceNow training</b> | Administration Fundamentals and Knowledge Management Fundamentals",
   "variants": {

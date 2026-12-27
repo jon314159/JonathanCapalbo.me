@@ -16,30 +16,30 @@
       "bullets": {
         "business-analysis": [
           "Investigated account and system issues by comparing customer records with service policies and consulting internal support teams. Documented decisions and next steps in CSG.",
-          "Built Power Automate flows after teammates asked for easier access to reports. Filtered daily sales and schedule adherence reports for a team of 10 and sent them by email or Microsoft Teams.",
+          "Turned teammates’ requests for easier access to daily figures into Power Automate flows that filtered sales and schedule adherence reports for a team of 10 and sent them by email or Microsoft Teams.",
           "Found and fixed Excel formulas that left days out of monthly totals. Updated the tracker to handle missing values and malformed records.",
           "Checked that internet service was working for a customer whose account had no verified email. Added the address, sent a confirmation email and verified receipt."
         ],
         "reporting-operations": [
-          "Built Power Automate flows to filter daily sales and schedule adherence reports for a team of 10. Scheduled delivery by email or Microsoft Teams so coworkers spent less time finding reports.",
+          "Noticed teammates searching several reports for their numbers. Built Power Automate flows to filter and send daily sales and schedule adherence reports to a team of 10 by email or Microsoft Teams.",
           "Checked dates and filters on report screenshots in Teams and set up confirmation emails.",
           "Tested an Excel activity tracker and fixed formulas that skipped days in monthly totals. Updated the tracker to handle missing values and malformed records.",
           "Worked with internal support teams to investigate account and system issues. Recorded decisions and next steps in CSG so teammates could pick up the case."
         ],
         "data-analyst": [
           "Traced gaps in monthly totals to Excel formulas that skipped days. Corrected the formulas to handle missing values and malformed records and tested how sales counted toward goals.",
-          "Built Power Automate flows to filter daily sales and schedule adherence reports for a team of 10. Scheduled delivery by email or Microsoft Teams so coworkers spent less time finding reports.",
+          "Noticed teammates searching several reports for their numbers. Built Power Automate flows to filter and send daily sales and schedule adherence reports to a team of 10 by email or Microsoft Teams.",
           "Verified the dates and filters on daily reports by reviewing screenshots posted in Microsoft Teams.",
           "Worked with internal support teams to investigate account and system issues. Recorded decisions and next steps in CSG so teammates could pick up the case."
         ],
         "project-coordination": [
           "Documented decisions and follow-up steps in CSG for case handoffs. Worked with internal support teams to resolve account and system questions.",
           "Created recurring calendar events and wrote a script to add event details from emails.",
-          "Built Power Automate flows to filter daily sales and schedule adherence reports for a team of 10. Scheduled delivery by email or Microsoft Teams so coworkers spent less time finding reports.",
+          "Noticed teammates searching several reports for their numbers. Built Power Automate flows to filter and send daily sales and schedule adherence reports to a team of 10 by email or Microsoft Teams.",
           "Tested an Excel activity tracker and fixed formulas that skipped days in monthly totals. Updated the tracker to handle missing values and malformed records."
         ],
         "recruiter-profile": [
-          "Built Power Automate flows to deliver filtered sales and schedule adherence reports by email or Microsoft Teams. Teammates spent less time finding their daily numbers.",
+          "Noticed teammates searching several reports for their daily numbers. Built Power Automate flows to send filtered sales and schedule adherence reports by email or Microsoft Teams, saving the team time.",
           "Fixed Excel formulas that skipped days in monthly totals. Tested how sales counted toward goals and updated the tracker to handle missing values and malformed records.",
           "Set up confirmation emails and checked dates and filters on report screenshots in Teams.",
           "Investigated account and system issues by checking records against service policies and consulting internal support teams. Documented decisions and next steps in CSG for handoffs.",
@@ -81,8 +81,8 @@
       "name": "Chicago Food Inspections | Tableau",
       "url": "https://jonathancapalbo.me/chicago-food-inspections.html",
       "description": {
-        "reporting-operations": "Built four Tableau dashboards from 123,673 inspection records. Calculated failure rates using the 103,614 evaluated visits with a pass, conditional pass or fail result. The citywide failure rate fell 3.8 percentage points from 2023 to 2025.",
-        "data-analyst": "Built four Tableau dashboards from 123,673 records. Calculated failure rates for 103,614 evaluated visits (pass, conditional pass or fail). Chicago’s rate fell 3.8 percentage points from 2023 to 2025."
+        "reporting-operations": "Built four Tableau dashboards from 123,673 records and calculated failure rates for 103,614 evaluated visits. Removed trailing spaces from addresses, increasing the number of license and address pairs matched across 2023 and 2025 from 913 to 3,390.",
+        "data-analyst": "Built four Tableau dashboards from 123,673 records (103,614 evaluated visits). Trimmed trailing spaces in addresses to match 3,390 license and address pairs across 2023 and 2025, up from 913."
       }
     },
     "bike-sharing": {
@@ -112,8 +112,8 @@
       "name": "Movie Rental Database | Oracle SQL",
       "url": "https://jonathancapalbo.me/sql-movie-rental.html",
       "description": {
-        "reporting-operations": "Designed six related tables and wrote an Oracle SQL view that joined movie, copy and rental records to identify unreturned copies.",
-        "data-analyst": "Designed six related tables and a view joining movies, copies and rentals to find unreturned copies."
+        "reporting-operations": "Wrote an Oracle SQL view to find unreturned copies. Found and fixed a flaw that allowed a second checkout of a copy still on loan. All 20 checks on the revised rules passed.",
+        "data-analyst": "Found and fixed a double-checkout flaw with a unique index. All 20 validation checks passed."
       }
     },
     "excel": {
@@ -233,14 +233,14 @@
       "skills": [
         "<b>Business analysis</b> | Process mapping, requirements analysis, user stories, acceptance criteria, requirements traceability and test planning.",
         "<b>Reporting</b> | Excel PivotTables, lookup formulas, VBA macros, Tableau calculated fields and filters.",
-        "<b>Data projects</b> | Built an Oracle SQL view that joined movie, copy and rental records to find unreturned copies. Used Python, pandas and scikit-learn to classify bike rental demand.",
+        "<b>Data projects</b> | Built an Oracle SQL view to track unreturned copies and fixed a flaw that allowed two open rentals for the same copy. Used Python, pandas and scikit-learn to classify bike rental demand.",
         "<b>Project coordination</b> | Used Microsoft 365, SharePoint and Smartsheet escalation forms. Tracked deadlines and dependencies in Microsoft Project exercises."
       ],
       "project_details": [
         {
           "name": "Chicago Food Inspections | Tableau",
           "url": "https://jonathancapalbo.me/chicago-food-inspections.html",
-          "description": "Built four Tableau dashboards from 123,673 inspection records. Calculated failure rates using the 103,614 visits with a pass, conditional pass or fail result. The citywide failure rate fell 3.8 percentage points from 2023 to 2025."
+          "description": "Built four Tableau dashboards from 123,673 inspection records. Calculated failure rates for 103,614 visits. Traced missed matches to trailing spaces in addresses. Removing them increased the number of license and address pairs matched across 2023 and 2025 from 913 to 3,390."
         },
         {
           "name": "Role Qualification Analysis | Python, SQLite",

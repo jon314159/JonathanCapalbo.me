@@ -58,7 +58,7 @@ class ResumeBuildTests(unittest.TestCase):
             self.assertIn(f"https://jonathancapalbo.me/#{fragment}", links)
             self.assertEqual(len(links), {self.project: 5, self.analyst: 7}.get(path, 6))
             if path == self.project:
-                for project in ("arcade-ticketing-evidence", "servicenow-njit-registrar"):
+                for project in ("arcade-status-update", "servicenow-njit-registrar"):
                     self.assertIn(f"https://jonathancapalbo.me/{project}.html", links)
             public = PdfReader(site / path.relative_to(self.root))
             self.assertEqual(len(public.pages), 1)
@@ -93,7 +93,17 @@ class ResumeBuildTests(unittest.TestCase):
             if path == self.output:
                 self.assertTrue(projects.startswith(qualification))
                 self.assertIn("missing evidence from unmet criteria", projects)
-                self.assertIn("12 additional matches to simulated follow-up answers from seven fictional candidates", projects)
+                self.assertIn("12 shortlist entries for seven fictional candidates", projects)
+                self.assertIn("already met the minimums", projects)
+                self.assertIn("NJIT lab", summary)
+                self.assertIn("during service setup", experience)
+            if path in (self.output, self.project):
+                self.assertIn("portal prototype", projects)
+                self.assertIn("fictional arcade", projects)
+            if path in (self.profile, self.analyst, self.other):
+                self.assertIn("routine visits to high-risk restaurants", projects)
+                self.assertIn("913 to 3,390", projects)
+                self.assertIn("AI-assisted revision", projects)
             first = experience.split("Remote - ", 1)[1].split(" - ", 1)[0]
             expected = {
                 self.output: "account",
@@ -113,8 +123,9 @@ class ResumeBuildTests(unittest.TestCase):
                 self.assertIn("fictional arcade", projects)
                 self.assertIn("14 user acceptance test cases", projects)
                 self.assertLess(projects.index(qualification), projects.index("Arcade Operations Ticketing Modernization"))
-                self.assertIn("Built a tool to match résumés to job requirements.", projects)
-                self.assertIn("In a test of 31 postings, reviewing related titles revealed matches for 17 of 20 fictional candidates, up from 4.", projects)
+                self.assertIn("31 selected postings", projects)
+                self.assertIn("17 of 20 fictional candidates at least one shortlisted job, up from 4", projects)
+                self.assertIn("no change in qualification findings", projects)
                 self.assertNotIn("scikit-learn", experience)
             if path == self.project:
                 self.assertTrue(projects.startswith("Office Renovation"))
@@ -133,9 +144,9 @@ class ResumeBuildTests(unittest.TestCase):
                 self.assertIn("Bike-Sharing Demand Analysis", projects)
                 self.assertIn("3,476 later", projects)
                 self.assertIn("90.6% of high-demand hours", projects)
-                self.assertIn("20 fictional profiles and 31 postings (620 pairs)", projects)
+                self.assertIn("20 fictional profiles and 31 selected postings (620 pairs)", projects)
                 self.assertIn("Including related titles raised shortlist entries from 6 to 36.", projects)
-                self.assertIn("Verified that all 4,480 qualification results were unchanged.", projects)
+                self.assertIn("All 4,480 requirement findings stayed the same.", projects)
                 for case in ("bike-sharing", "chicago-food-inspections", "sql-movie-rental"):
                     self.assertIn(f"https://jonathancapalbo.me/{case}.html", links)
 

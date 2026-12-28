@@ -7,18 +7,18 @@
     <meta name="description" content="My Random Forest achieved 91.4% accuracy on 3,476 hours of Capital Bikeshare data. See how demand varied by time of day and compare our four models." />
     <meta name="theme-color" content="#0b1f33" />
     <meta property="og:title" content="Bike-Sharing Demand Analysis | Jonathan Capalbo" />
-    <meta property="og:description" content="My Random Forest led our four models in accuracy and F1. Compare bike rental patterns on workdays, weekends and holidays in Washington, D.C." />
+    <meta property="og:description" content="Compare missed busy hours and false alarms for four models using historical bike rentals in Washington, D.C." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://jonathancapalbo.me/bike-sharing.html" />
     <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/bike-sharing.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="My Random Forest reached 91.4% accuracy on 3,476 test hours, the highest accuracy among four models." />
+    <meta property="og:image:alt" content="Random Forest achieved 91.4% accuracy on 3,476 test hours, with 204 missed busy hours and 95 false alarms." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Bike-Sharing Demand Analysis | Jonathan Capalbo" />
-    <meta name="twitter:description" content="I used Python to identify high demand for Capital Bikeshare. My Random Forest led our four models in accuracy and F1." />
+    <meta name="twitter:description" content="Compare missed busy hours and false alarms for four models using historical bike rentals in Washington, D.C." />
     <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/bike-sharing.png?v=2" />
-    <meta name="twitter:image:alt" content="My Random Forest reached 91.4% accuracy on 3,476 test hours, the highest accuracy among four models." />
+    <meta name="twitter:image:alt" content="Random Forest achieved 91.4% accuracy on 3,476 test hours, with 204 missed busy hours and 95 false alarms." />
     <link rel="canonical" href="https://jonathancapalbo.me/bike-sharing.html" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/style.css?v=70" />
@@ -45,7 +45,7 @@
         <div class="case-hero-copy">
           <p class="eyebrow">Python · Random Forest</p>
           <h1>Bike-sharing demand in D.C.</h1>
-          <p class="case-lede">I built a Random Forest in Python to identify high-demand hours for Capital Bikeshare. It led the four models our team tested with <strong>91.4% accuracy</strong> and an F1 score of 92.95% across 3,476 test hours.</p>
+          <p class="case-lede">For our NJIT project, I trained a Random Forest in Python to identify busy hours using calendar data and observed weather. On 3,476 later hours, it achieved <strong>91.4% accuracy</strong> and an F1 score of 92.95%.</p>
           <div class="case-links">
             <a href="#hourly">Compare all 24 hours</a>
             <a href="#models">Compare four models</a>
@@ -139,7 +139,7 @@
           </tbody>
         </table>
         <p>Precision tells us how often a busy-hour alert was right. Recall tells us what share of busy hours the model caught. F1 combines the two using their harmonic mean.</p>
-        <p>Our team recommended Random Forest as a starting point for planning because it led in accuracy and F1. K-Nearest Neighbors had the highest precision, while Logistic Regression identified the largest share of busy hours.</p>
+        <p>Compared with Random Forest, Logistic Regression missed 113 fewer busy hours but raised 154 more false alarms. If missing a rush costs more than preparing for a quiet hour, the choice depends on the size of that difference.</p>
       </section>
       <section class="section" id="costs" data-read-label="Cost calculator" aria-labelledby="cost-title">
         <h2 id="cost-title">Which model costs the least?</h2>

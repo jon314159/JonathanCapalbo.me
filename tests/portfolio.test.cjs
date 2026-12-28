@@ -195,7 +195,8 @@ test('featured work puts Job matching second and cycles through all five tabs by
   const qualifications = page.getByRole('tabpanel', {name:'Job matching'});
   assert.ok(await qualifications.isVisible());
   assert.equal(await qualifications.getAttribute('id'), 'gallery-qualifications');
-  assert.match(await qualifications.innerText(), /Across 20 fictional candidates and 165 job postings, simulated follow-up answers uncovered 12 additional matches\./);
+  assert.match(await qualifications.innerText(), /20 fictional candidates and 165 job postings/);
+  assert.match(await qualifications.innerText(), /Simulated replies added 12 shortlist entries for seven candidates/);
   assert.deepEqual(await qualifications.locator('dt, dd').allTextContents(),
     ['Before follow-up', '23', 'With simulated answers', '35']);
   await page.keyboard.press('ArrowRight');
@@ -203,7 +204,7 @@ test('featured work puts Job matching second and cycles through all five tabs by
   await page.keyboard.press('ArrowRight');
   const bike = page.getByRole('tabpanel', {name:'Bike sharing'});
   assert.ok(await bike.isVisible());
-  assert.match(await bike.innerText(), /91\.4%.*92\.95%/);
+  assert.match(await bike.innerText(), /91\.4%.*204 busy hours.*95 false alarms/);
   assert.ok(await bike.getByRole('img', {name:/477 at 8 a\.m\..*525 at 5 p\.m\./}).isVisible());
   await page.keyboard.press('ArrowRight');
   assert.ok(await page.getByRole('tabpanel', {name:'Chicago inspections'}).isVisible());
@@ -231,6 +232,42 @@ test('the homepage lists all nine projects and links to the qualification demo w
   assert.equal(page.url(), origin + '/qualification-analysis.html#demo');
   assert.ok(await page.locator('#demo').isVisible());
   assert.match(await page.locator('.case-lede').innerText(), /distinguishes missing evidence from unmet job requirements/);
+});
+
+test('enlarged role links keep projects and résumé downloads separate', async t => {
+  const page = await visit(t, '#systems-operations', {width: 821, height: 800});
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%';
+    document.body.style.fontSize = '1rem';
+  });
+  for (const width of [320, 821, 1366]) {
+    await page.setViewportSize({width, height: 800});
+    for (const role of await page.locator('.role-links a').all()) {
+      await role.click();
+      const panel = page.locator('.role-work:target');
+      assert.ok(await panel.locator('a').evaluateAll(links => {
+        const boxes = links.map(a => a.getBoundingClientRect());
+        return boxes.every((a, i) => a.left >= 0 && a.right <= innerWidth &&
+          boxes.slice(i + 1).every(b => a.right <= b.left || b.right <= a.left ||
+            a.bottom <= b.top || b.bottom <= a.top));
+      }), 'Overlapping or offscreen links for ' + page.url() + ' at ' + width);
+    }
+  }
+});
+
+test('systems and implementation visitors can find the portal, test plan and both relevant résumés', async t => {
+  const page = await visit(t, '', {width: 390});
+  const choices = page.getByRole('navigation', {name: 'Projects by role'});
+  await choices.getByRole('link', {name: /implementation support/i}).press('Enter');
+  const panel = page.locator('#systems-operations');
+  assert.ok(await panel.isVisible());
+  assert.deepEqual(await panel.locator('a[download]').evaluateAll(links => links.map(a => a.href)), roleResumes.slice(0, 2));
+  assert.ok(await panel.getByRole('link', {name: /ServiceNow/}).isVisible());
+  await panel.getByRole('link', {name: /acceptance tests/}).press('Enter');
+  assert.equal(page.url(), origin + '/arcade-ticketing-evidence.html?role=systems-operations#traceability');
+  assert.ok(await page.locator('#traceability').isVisible());
+  await page.goto(origin + '/#resumes');
+  assert.match(await page.locator('#resumes').innerText(), /business analysis.*implementation support/i);
 });
 
 test('the business analyst path opens the qualification demo with its role intact', async t => {
@@ -1002,9 +1039,14 @@ test('the study separates minimum requirements from evidence of job duties', asy
   const fiscal = page.locator('#priya .job-results dl > div').filter({hasText:'Fiscal Policy and Planning'});
   assert.match(await fiscal.innerText(), /degree meets the minimum/);
   await page.locator('#priya summary').click();
+  assert.match(await page.locator('#priya .job-results').innerText(), /already met the minimum.*licensing team/);
   assert.match(await fiscal.innerText(), /degree meets the minimum/);
   assert.match(await fiscal.innerText(), /my shortlist.*financial reporting/i);
   assert.match(await page.locator('#evan .job-results').innerText(), /Did Evan prepare or reconcile financial reports\?/);
+  await page.locator('#evan summary').click();
+  assert.match(await page.locator('#evan .job-results').innerText(), /couldn’t verify four years/);
+  assert.match(await page.locator('#study').innerText(), /didn’t measure screening accuracy or hiring outcomes/);
+  assert.match(await page.locator('#study').innerText(), /at least one job rose from 15 to 16/);
 });
 
 test('the title comparison stays separate from follow-up results without scripts', async t => {

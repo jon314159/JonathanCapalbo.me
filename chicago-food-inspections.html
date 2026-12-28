@@ -59,7 +59,7 @@
       </figure>
       <details class="case-project-notes">
         <summary>Team and data source</summary>
-        <p>I worked with Camerun Hannah, Mostafa Moawad and Yovanny Moscoso Huaman. I built all four dashboards from 19 worksheets. The name under each dashboard title identifies the teammate assigned to present it.</p>
+        <p>I worked with Camerun Hannah, Mostafa Moawad and Yovanny Moscoso Huaman at NJIT. I built all four dashboards from 19 worksheets. The name under each dashboard title identifies the teammate assigned to present it.</p>
         <p>We used 123,673 inspection records from 2019 through 2025 in the city’s October 17, 2026 data snapshot. Of those, 103,614 had a pass, conditional pass or fail result.</p>
       </details>
     </div>
@@ -115,7 +115,7 @@
         <h2 id="routine-title">What changed at high-risk restaurants?</h2>
         <p>For routine inspections, the failure rate fell by <strong>4.6 percentage points</strong>. The city recorded 47 fewer failures across 703 more evaluated visits in 2025 than in 2023.</p>
         <p>To check the comparison in Tableau, select Routine canvass, Restaurant and High risk. Then compare 2023 and 2025 in the annual trends.</p>
-        <p>I also wanted to know whether the rate fell at locations inspectors visited in both years. I matched license numbers and addresses, skipping blank addresses and missing or zero license numbers.</p>
+        <p>Did the rate also fall at locations inspectors visited in both years? A separate <a href="https://github.com/jon314159/JonathanCapalbo.me/blob/main/tests/check_data.py">Python check</a> pairs license numbers with addresses. It skips blank addresses and missing or zero license numbers.</p>
       </div>
       <div class="chicago-counts">
         <table class="chicago-table">
@@ -126,7 +126,7 @@
             <tr><th scope="row">2025</th><td>5,310</td><td>1,246</td><td>23.5%</td></tr>
           </tbody>
         </table>
-        <p>At first, only 913 license and address pairs matched across the two years. When I removed trailing spaces from the addresses, 3,390 pairs matched.</p>
+        <p>Only 913 license and address pairs matched across the two years using the original addresses. Removing trailing spaces raised that count to 3,390 pairs.</p>
         <p>For those matches, the failure rate fell from 25.8% in 2023 (885 of 3,429 visits) to 21.2% in 2025 (763 of 3,591). Some locations had repeat visits, and licenses or addresses can change. The figures can’t tell us how many individual restaurants improved.</p>
       </div>
     </section>
@@ -192,7 +192,7 @@
         <div><dt>Failure rate</dt><dd>I divided failures by all visits with a Pass, Pass w/ Conditions or Fail result. Tableau recalculates the rate each time you change a filter.</dd></div>
         <div><dt>Excluded outcomes</dt><dd>I kept 9,392 Out of Business, 7,904 No Entry, 2,735 Not Ready and 28 Business Not Located records in the workbook. I excluded them from the rate because none had a pass, conditional pass or fail result.</dd></div>
         <div><dt>Facility and inspection types</dt><dd>I standardized capitalization and spacing for common facility types, combined the different labels for daycare and grouped the remaining types under Other / unspecified. I also combined the labels for re-inspections. The original fields are still in the workbook.</dd></div>
-        <div><dt>Data checks</dt><dd>I checked the inspection IDs and other fields in the CSV against the city’s records. Each ID appeared once. The counts by year, risk level and inspection type each added up to the citywide totals.</dd></div>
+        <div><dt>Data checks</dt><dd>Each inspection ID appeared once in the CSV. The counts by year, risk level and inspection type each added up to the citywide totals.</dd></div>
       </dl>
     </section>
     <section class="section chicago-methods" id="limitations" data-read-label="Limitations" aria-labelledby="limitations-title">

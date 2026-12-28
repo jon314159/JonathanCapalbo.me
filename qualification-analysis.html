@@ -13,10 +13,10 @@
     <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/qualification-analysis.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Role Qualification Analysis. An offline study found 23 strong matches before simulated follow-up questions and 35 after." />
+    <meta property="og:image:alt" content="Role Qualification Analysis. Across 20 fictional applicants, shortlist entries rose from 23 to 35 after simulated replies." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/qualification-analysis.png" />
-    <meta name="twitter:image:alt" content="Role Qualification Analysis. An offline study found 23 strong matches before simulated follow-up questions and 35 after." />
+    <meta name="twitter:image:alt" content="Role Qualification Analysis. Across 20 fictional applicants, shortlist entries rose from 23 to 35 after simulated replies." />
     <meta name="twitter:title" content="Role Qualification Analysis | Jonathan Capalbo" />
     <meta name="twitter:description" content="Try a follow-up question and compare job title filters in two Python and SQLite studies of job shortlists for 20 fictional candidates." />
     <link rel="canonical" href="https://jonathancapalbo.me/qualification-analysis.html" />
@@ -47,7 +47,7 @@
         <div class="case-hero-copy">
           <p class="eyebrow">Business analysis · Python and SQLite</p>
           <h1>Role Qualification Analysis</h1>
-          <p class="case-lede">A résumé can leave out experience a candidate actually has. I built a Python tool that distinguishes missing evidence from unmet job requirements. I then tested whether follow-up questions and related job titles could uncover overlooked matches.</p>
+          <p class="case-lede">When should a reviewer ask a follow-up question? I built a Python tool that distinguishes missing evidence from unmet job requirements. I used fictional profiles to see when an answer would change my shortlist.</p>
           <div class="case-links">
             <a href="#demo">Try the demo</a>
             <a href="#study">See follow-up results</a>
@@ -55,12 +55,12 @@
           </div>
         </div>
         <figure class="case-cover-excerpt match-figure" aria-labelledby="matches-title">
-          <h2 id="matches-title">Strong matches across 165 postings</h2>
+          <h2 id="matches-title">Shortlist entries across 165 postings</h2>
           <dl>
             <div><dt>Before follow-up</dt><dd>23</dd></div>
             <div><dt>With simulated answers</dt><dd>35</dd></div>
           </dl>
-          <figcaption>12 of 81 simulated answers each added one match. Ten supplied evidence for minimum requirements. Two showed how candidates had performed the job duties. Seven of the 20 fictional candidates gained at least one match.</figcaption>
+          <figcaption>12 of 81 simulated answers each added one entry. Ten supplied missing evidence for minimum requirements. Two clarified job duties for candidates who already met the minimums. Seven of 20 fictional candidates gained entries.</figcaption>
         </figure>
       </div>
     </header>
@@ -68,7 +68,7 @@
       <section class="section" id="demo" data-read-label="Demo" aria-labelledby="demo-heading">
         <h2 id="demo-heading">What changes with one answer?</h2>
         <p>This demo replays three fictional candidates’ results for the same New Jersey analyst trainee jobs. Include or remove an answer to see how it affects the shortlist.</p>
-        <p>I prepared the questions and interpreted the simulated replies. The tool checked the evidence against each employer’s minimum requirements. For my shortlist, I also looked for examples of the candidate doing the work described in the posting.</p>
+        <p>I checked the minimum requirements first. For my shortlist, I also looked for evidence of the duties in the posting. Across these nine comparisons, the replies raised the number meeting minimums from four to five. Shortlist entries rose from two to four.</p>
         <div class="example-choices" role="group" aria-label="Fictional candidate" hidden></div>
         <div class="examples">
           <article class="candidate" id="luz" aria-labelledby="luz-name">
@@ -123,7 +123,7 @@
                 <div>
                   <dt>Revenue and Enterprise Services</dt>
                   <dd class="original"><strong>Question</strong> Her degree meets the minimum. How did her database work support records management?</dd>
-                  <dd class="answered"><strong class="positive">Added</strong> The address lookup helped the licensing team maintain accurate records. That connects her work to the assignment.</dd>
+                  <dd class="answered"><strong class="positive">Added</strong> Priya’s degree already met the minimum. Her answer showed how the licensing team used her address lookup to maintain accurate records.</dd>
                 </div>
                 <div>
                   <dt>Fiscal Policy and Planning</dt>
@@ -150,7 +150,7 @@
                 <div>
                   <dt>Employer Accounts</dt>
                   <dd class="original"><strong>Question</strong> Did Evan evaluate and improve operating procedures?</dd>
-                  <dd class="answered"><strong>Evidence gap</strong> Evan’s work shows legislative research. His noncredit workshops and hearing reviews leave him short of the four years of qualifying experience.</dd>
+                  <dd class="answered"><strong>Evidence gap</strong> Evan described legislative research. I still couldn’t verify four years of qualifying experience in reviewing and improving work methods.</dd>
                 </div>
                 <div>
                   <dt>Revenue and Enterprise Services</dt>
@@ -159,7 +159,7 @@
                 <div>
                   <dt>Fiscal Policy and Planning</dt>
                   <dd class="original"><strong>Question</strong> Did Evan prepare or reconcile financial reports?</dd>
-                  <dd class="answered"><strong>Evidence gap</strong> Evan analyzed proposed laws. His answer confirmed that he had no financial reporting duties.</dd>
+                  <dd class="answered"><strong>Evidence gap</strong> Evan analyzed proposed laws. His reply gave me no example of financial reporting to support this assignment.</dd>
                 </div>
               </dl>
             </div>
@@ -173,7 +173,7 @@
             <dt>Revenue and Enterprise Services · NJ Treasury</dt>
             <dd>I checked the degree, experience and combined routes separately. For a strong match, I also looked for work with records management or transaction audits. <a href="https://www.nj.gov/treasury/administration/job-op/postings/2026/2026-148-P%20Analyst%20Trainee.pdf">Treasury notice 2026-148-P (PDF)</a></dd>
             <dt>Fiscal Policy and Planning · NJ Department of Education</dt>
-            <dd>For the assignment, I looked for an example of financial reporting or fiscal analysis. Checking database rows and reconciling financial statements require different evidence. <a href="https://newjerseydepartmentofeducation.applytojob.com/apply/AYXeHUYARK/DOE04126-Analyst-Trainee">Education notice DOE-041-26</a></dd>
+            <dd>The notice lists financial work among the duties. I used it to judge relevant experience and decide whom to shortlist. The agency didn’t review these fictional candidates. <a href="https://newjerseydepartmentofeducation.applytojob.com/apply/AYXeHUYARK/DOE04126-Analyst-Trainee">Education notice DOE-041-26</a></dd>
           </dl>
         </details>
       </section>
@@ -183,15 +183,16 @@
             <h2 id="study-heading">How I tested follow-up answers</h2>
             <p>I started with a problem I found in <a href="job-search-operations.html#contribution">an earlier data quality audit</a>. My scripts had ruled out five roles based on the titles alone. I wanted to see which duties and qualifications would change a decision.</p>
             <p>I built the tool with AI assistance and kept each fictional profile in a separate SQLite database. My Python rules counted overlapping months of employment once and checked alternative ways to meet a requirement, such as combining college credits with experience.</p>
-            <p>You can <a href="https://github.com/jon314159/role-qualification-analysis">replay the three examples on GitHub</a>. The script uses my recorded decisions for nine candidate and job pairs.</p>
-            <p>For example, Luz’s résumé left her role in improving a process unclear. I asked what she changed after finding missing pages. Her simulated reply described the new checks, so I could count her two years of process review alongside her 60 college credits.</p>
+            <p>The <a href="https://github.com/jon314159/role-qualification-analysis">public Python and SQLite demo</a> replays recorded decisions for the nine examples above. The full study used a separate research tool.</p>
+            <p>Luz’s résumé already mentioned a sample of 250 scans. A reviewer might count that as evidence of process review. My rules required more detail. Her reply explained what she changed and how long she had reviewed the process.</p>
           </div>
           <div>
             <h3>3,300 comparisons</h3>
-            <p>I checked 20 fictional profiles against 165 U.S. postings, then repeated the comparison with 81 simulated answers. I kept the requirements, candidate preferences and five-role shortlist limit fixed. Each strong match counts one job on one candidate’s shortlist.</p>
-            <h3>12 additional matches</h3>
-            <p>I left out one answer at a time and recalculated each candidate’s shortlist. Each of the 12 additional matches disappeared when I removed the answer that supported it.</p>
-            <p>The 35 matches covered 29 distinct jobs. Public agencies accounted for 31 of the matches.</p>
+            <p>I checked 20 fictional profiles against 165 U.S. postings, then repeated the comparison with 81 simulated answers. The starting profiles already included questionnaire responses. I kept the requirements, preferences and five-job limit per person fixed.</p>
+            <h3>12 additional shortlist entries</h3>
+            <p>Seven candidates gained entries, but only one went from an empty shortlist to having an option. The number with at least one job rose from 15 to 16. Public agencies accounted for 31 of the final 35 entries.</p>
+            <p>I removed one answer at a time. Each of the 12 additions disappeared without its supporting answer. The other 69 answers added no entries.</p>
+            <p class="study-note">I prepared the replies with the requirements in view. This exercise shows how the rules respond to new evidence. It didn’t measure screening accuracy or hiring outcomes.</p>
           </div>
         </div>
       </section>
@@ -209,8 +210,8 @@
             <div><dt>Total shortlist entries</dt><dd>6 to 36</dd></div>
             <div><dt>Distinct jobs on the lists</dt><dd>5 to 28</dd></div>
           </dl>
-          <p>I tested all 620 pairs of profiles and postings twice, changing only the title filter. I kept the eligibility rules fixed. All 4,480 findings about required and preferred qualifications stayed the same.</p>
-          <p class="study-note">One job can appear on several shortlists. These counts measure coverage on the postings I selected. Candidates would still need to confirm their interest in related roles.</p>
+          <p>I tested all 620 pairs of profiles and postings twice, changing only the title filter. All 4,480 findings about required and preferred qualifications stayed the same across the two filters.</p>
+          <p class="study-note">I used the same profiles to select postings and review related titles. These counts measure coverage on that sample. One job can appear on several lists, and candidates would still need to confirm their interest.</p>
         </div>
       </section>
       <section class="section research-grid" id="decision" data-read-label="Business case" aria-labelledby="decision-heading">

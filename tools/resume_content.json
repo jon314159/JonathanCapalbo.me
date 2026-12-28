@@ -18,7 +18,7 @@
           "Investigated account and system issues by comparing customer records with service policies and consulting internal support teams. Documented decisions and next steps in CSG.",
           "Turned teammates’ requests for easier access to daily figures into Power Automate flows that filtered sales and schedule adherence reports for a team of 10 and sent them by email or Microsoft Teams.",
           "Found and fixed Excel formulas that left days out of monthly totals. Updated the tracker to handle missing values and malformed records.",
-          "Checked that internet service was working for a customer whose account had no verified email. Added the address, sent a confirmation email and verified receipt."
+          "Flagged missing account details during service setup, sent customers links to update their information and confirmed the changes with them."
         ],
         "reporting-operations": [
           "Noticed teammates searching several reports for their numbers. Built Power Automate flows to filter and send daily sales and schedule adherence reports to a team of 10 by email or Microsoft Teams.",
@@ -33,7 +33,7 @@
           "Worked with internal support teams to investigate account and system issues. Recorded decisions and next steps in CSG so teammates could pick up the case."
         ],
         "project-coordination": [
-          "Documented decisions and follow-up steps in CSG for case handoffs. Worked with internal support teams to resolve account and system questions.",
+          "Used Smartsheet forms for escalations and documented decisions and follow-up steps in CSG so teammates could pick up each case.",
           "Created recurring calendar events and wrote a script to add event details from emails.",
           "Noticed teammates searching several reports for their numbers. Built Power Automate flows to filter and send daily sales and schedule adherence reports to a team of 10 by email or Microsoft Teams.",
           "Tested an Excel activity tracker and fixed formulas that skipped days in monthly totals. Updated the tracker to handle missing values and malformed records."
@@ -62,8 +62,8 @@
           "Prioritized and routed emails about state unemployment benefits. Recorded case details for handoffs and explained next steps."
         ],
         "data-analyst": [
-          "Wrote OneNote guides to fill gaps in team instructions. Documented task steps, where to find reference material and who could handle escalations.",
-          "Prioritized and routed emails about state unemployment benefits. Recorded case details for handoffs and explained next steps."
+          "Wrote OneNote guides covering task steps, reference materials and escalation contacts.",
+          "Routed state unemployment inquiries by email and recorded case details for handoffs."
         ],
         "project-coordination": [
           "Prioritized and routed emails about state unemployment benefits. Recorded case details for handoffs and explained next steps.",
@@ -81,8 +81,8 @@
       "name": "Chicago Food Inspections | Tableau",
       "url": "https://jonathancapalbo.me/chicago-food-inspections.html",
       "description": {
-        "reporting-operations": "Built four Tableau dashboards from 123,673 records and calculated failure rates for 103,614 evaluated visits. Removed trailing spaces from addresses, increasing the number of license and address pairs matched across 2023 and 2025 from 913 to 3,390.",
-        "data-analyst": "Built four Tableau dashboards from 123,673 records (103,614 evaluated visits). Trimmed trailing spaces in addresses to match 3,390 license and address pairs across 2023 and 2025, up from 913."
+        "reporting-operations": "Built four Tableau dashboards from 123,673 inspections (103,614 evaluated visits). For routine visits to high-risk restaurants, trimming trailing spaces raised the count of matching license and address pairs across 2023 and 2025 from 913 to 3,390.",
+        "data-analyst": "Built four Tableau dashboards from 123,673 inspections (103,614 evaluated). For routine visits to high-risk restaurants, removing trailing spaces increased license and address matches across 2023 and 2025 from 913 to 3,390."
       }
     },
     "bike-sharing": {
@@ -93,27 +93,27 @@
     "qualification-analysis": {
       "name": "Role Qualification Analysis | Python, SQLite",
       "description": {
-        "business-analysis": "Translated job requirements into rules that distinguish missing evidence from unmet criteria. Traced 12 additional matches to simulated follow-up answers from seven fictional candidates.",
-        "data-analyst": "Tested two job title filters across 20 fictional profiles and 31 postings (620 pairs). Including related titles raised shortlist entries from 6 to 36. Verified that all 4,480 qualification results were unchanged."
+        "business-analysis": "Translated job requirements into rules that distinguish missing evidence from unmet criteria. Simulated replies added 12 shortlist entries for seven fictional candidates. In two cases, the candidate already met the minimums.",
+        "data-analyst": "Tested two job title filters on 20 fictional profiles and 31 selected postings (620 pairs). Including related titles raised shortlist entries from 6 to 36. All 4,480 requirement findings stayed the same."
       },
       "url": "https://jonathancapalbo.me/qualification-analysis.html"
     },
     "arcade": {
       "name": "Arcade Operations Ticketing Modernization",
       "url": "https://jonathancapalbo.me/arcade-ticketing-evidence.html",
-      "description": "Wrote 10 requirements and designed 14 user acceptance tests for arcade ticketing. Defined how to route failed repairs back to the same technician and track partial refunds."
+      "description": "Wrote 10 requirements and designed 14 user acceptance tests for a fictional arcade. Defined how to route failed repairs back to the same technician and track partial refunds."
     },
     "servicenow": {
       "name": "ServiceNow Registrar Portal",
       "url": "https://jonathancapalbo.me/servicenow-njit-registrar.html",
-      "description": "Built a searchable ServiceNow portal and organized 42 articles into 12 categories. Rewrote the registration guide to explain how students could resolve common Banner errors."
+      "description": "Configured a searchable ServiceNow portal prototype with 42 articles in 12 categories. Rewrote the registration guide to explain common Banner errors and where students could get help."
     },
     "sql": {
       "name": "Movie Rental Database | Oracle SQL",
       "url": "https://jonathancapalbo.me/sql-movie-rental.html",
       "description": {
-        "reporting-operations": "Wrote an Oracle SQL view to find unreturned copies. Found and fixed a flaw that allowed a second checkout of a copy still on loan. All 20 checks on the revised rules passed.",
-        "data-analyst": "Found and fixed a double-checkout flaw with a unique index. All 20 validation checks passed."
+        "reporting-operations": "Wrote an Oracle SQL view to find unreturned copies. An AI-assisted revision blocked second checkouts of copies still on loan and passed all 20 checks.",
+        "data-analyst": "Wrote a view to find unreturned copies. A unique index in an AI-assisted revision blocked double checkouts. All 20 checks passed."
       }
     },
     "excel": {
@@ -128,17 +128,17 @@
     },
     "arcade-coordination": {
       "name": "Arcade Operations Ticketing Modernization",
-      "url": "https://jonathancapalbo.me/arcade-ticketing-evidence.html",
-      "description": "Mapped how arcade staff would hand off repairs between shifts. Designed 14 user acceptance test cases, including one for returning a failed repair to the same technician."
+      "url": "https://jonathancapalbo.me/arcade-status-update.html",
+      "description": "Drafted a one-page update for a fictional arcade manager. Flagged a decision needed before testing daily reports and explained how the time zone affects tickets closed at midnight."
     },
     "servicenow-coordination": {
       "name": "ServiceNow Registrar Portal",
       "url": "https://jonathancapalbo.me/servicenow-njit-registrar.html",
-      "description": "Built a searchable portal and organized 42 registrar articles into 12 categories. Rewrote registration instructions to explain common errors and who to contact for help."
+      "description": "Configured a searchable portal prototype in an NJIT lab. Organized 42 registrar articles into 12 categories and rewrote instructions to explain common errors and who to contact for help."
     },
     "renovation": {
       "name": "Office Renovation Planning",
-      "description": "Revised the team’s work breakdown structure for a simulated office renovation after a scope change removed the inventory system. Rated the risks of competing duties and cost overruns in the risk register."
+      "description": "Helped plan a simulated office renovation. Responsibilities included revising the team’s work breakdown structure after a scope change removed the inventory system and rating competing duties and cost overruns in the risk register."
     }
   },
   "education": [
@@ -151,9 +151,9 @@
     "business-analysis": {
       "output": "downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf",
       "layout": "experience-first",
-      "headline": "Business Systems Analysis | IT Project Coordination &amp; Application Support",
+      "headline": "Business Systems Analysis | Implementation &amp; Application Support",
       "portfolio_fragment": "business-analyst",
-      "summary": "Automated daily reporting for a Comcast team of 10 and fixed Excel formulas that skipped days. Built a searchable ServiceNow portal with 42 registrar articles.",
+      "summary": "Investigated account issues, automated reporting for a Comcast team of 10 and fixed gaps in Excel sales totals. Configured a searchable ServiceNow prototype in an NJIT lab.",
       "skills": [
         "<b>Business analysis</b> | Process mapping, requirements analysis, user stories, acceptance criteria, requirements traceability and test planning.",
         "<b>Tools</b> | Microsoft 365, SharePoint, OneNote, CSG, Power Automate and Excel.",
@@ -190,12 +190,12 @@
       "layout": "experience-first",
       "headline": "Data Analysis | Python, SQL, Tableau &amp; Excel",
       "portfolio_fragment": "reporting-analyst",
-      "summary": "Fixed Excel formulas that skipped days in a Comcast sales tracker and automated reporting for a team of 10. Analyzed 123,673 food inspections in Tableau and classified bike rental demand in Python.",
+      "summary": "Fixed gaps in a Comcast Excel tracker and automated reporting for a team of 10. In NJIT projects, analyzed food inspections in Tableau and classified bike rental demand in Python.",
       "skills": [
         "<b>Python</b> | pandas, scikit-learn, data validation, classification, hyperparameter tuning and evaluation.",
         "<b>Oracle SQL</b> | Joins, subqueries, GROUP BY, primary and foreign keys, constraints and views.",
         "<b>Tableau</b> | Dashboards, calculated fields, filters and trend analysis.",
-        "<b>Excel</b> | PivotTables, VBA macros, advanced formulas, cross-sheet references, SUMIF, COUNTIF, input validation and spreadsheet testing.",
+        "<b>Excel</b> | PivotTables, VBA macros, cross-sheet formulas, SUMIF, COUNTIF and input validation.",
         "<b>Analysis tools</b> | Jupyter Notebook, JMP and SPSS.",
         "<b>Operations tools</b> | Power Automate, Microsoft 365, SharePoint, Smartsheet forms, OneNote and CSG."
       ],
@@ -215,7 +215,7 @@
         "servicenow-coordination"
       ],
       "headline": "Project Coordination | Reporting &amp; Documentation",
-      "summary": "Automated daily reporting for a Comcast team of 10 and documented case handoffs in CSG. Fixed gaps in Excel sales totals and wrote a script to add calendar details from emails.",
+      "summary": "Documented case handoffs and automated daily reporting for a Comcast team of 10. Fixed gaps in Excel sales totals and wrote a script to add calendar details from emails.",
       "skills": [
         "<b>Project support</b> | Smartsheet escalation forms, case handoffs and follow-up documentation.",
         "<b>Scheduling</b> | Tracked deadlines and dependencies in Microsoft Project scheduling exercises. Applied critical path analysis, calculated task float and tracked costs and budgets.",
@@ -229,23 +229,23 @@
       "layout": "experience-first",
       "headline": "Business Analysis &amp; Reporting Automation | Excel, SQL, Tableau &amp; Power Automate",
       "portfolio_fragment": "projects",
-      "summary": "Automated daily reporting for a Comcast team of 10 and fixed Excel formulas that skipped days in monthly sales totals. Built four Tableau dashboards to compare Chicago food inspections by ZIP code and year.",
+      "summary": "Automated daily reporting for a Comcast team of 10 and fixed Excel formulas that skipped days in monthly sales totals. Built four Tableau dashboards for an NJIT study of Chicago food inspections.",
       "skills": [
         "<b>Business analysis</b> | Process mapping, requirements analysis, user stories, acceptance criteria, requirements traceability and test planning.",
         "<b>Reporting</b> | Excel PivotTables, lookup formulas, VBA macros, Tableau calculated fields and filters.",
-        "<b>Data projects</b> | Built an Oracle SQL view to track unreturned copies and fixed a flaw that allowed two open rentals for the same copy. Used Python, pandas and scikit-learn to classify bike rental demand.",
+        "<b>Data projects</b> | Wrote an Oracle SQL view to track unreturned copies. An AI-assisted revision blocked double checkouts. Used Python, pandas and scikit-learn to classify bike rental demand.",
         "<b>Project coordination</b> | Used Microsoft 365, SharePoint and Smartsheet escalation forms. Tracked deadlines and dependencies in Microsoft Project exercises."
       ],
       "project_details": [
         {
           "name": "Chicago Food Inspections | Tableau",
           "url": "https://jonathancapalbo.me/chicago-food-inspections.html",
-          "description": "Built four Tableau dashboards from 123,673 inspection records. Calculated failure rates for 103,614 visits. Traced missed matches to trailing spaces in addresses. Removing them increased the number of license and address pairs matched across 2023 and 2025 from 913 to 3,390."
+          "description": "Built four Tableau dashboards from 123,673 inspections and calculated failure rates for 103,614 visits. For routine visits to high-risk restaurants, trimming trailing spaces raised the count of matching license and address pairs across 2023 and 2025 from 913 to 3,390."
         },
         {
           "name": "Role Qualification Analysis | Python, SQLite",
           "url": "https://jonathancapalbo.me/qualification-analysis.html",
-          "description": "Built a tool to match résumés to job requirements. In a test of 31 postings, reviewing related titles revealed matches for 17 of 20 fictional candidates, up from 4."
+          "description": "Tested job title filters on 31 selected postings. Including related titles gave 17 of 20 fictional candidates at least one shortlisted job, up from 4, with no change in qualification findings."
         },
         {
           "name": "Arcade Operations Ticketing Modernization",

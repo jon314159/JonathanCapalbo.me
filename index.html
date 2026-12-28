@@ -21,13 +21,13 @@
     <meta name="twitter:image:alt" content="Professional headshot of Jonathan Capalbo" />
     <link rel="canonical" href="https://jonathancapalbo.me/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/css/style.css?v=70" />
+    <link rel="stylesheet" href="assets/css/style.css?v=71" />
     <link rel="stylesheet" href="assets/css/portfolio.css?v=4" />
     <link rel="stylesheet" href="assets/css/work-gallery.css?v=6" />
     <link rel="stylesheet" href="assets/css/background.css?v=4" />
     <script src="assets/js/portfolio.js?v=6" defer></script>
     <script src="assets/js/work-gallery.js?v=2" defer></script>
-    <script src="/assets/js/analytics.js?v=5" defer></script>
+    <script src="/assets/js/analytics.js?v=6" defer></script>
   </head>
   <body class="portfolio-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -50,7 +50,7 @@
           <h1 id="profile-name">Jonathan <span>Capalbo</span></h1>
           <div class="portrait-introduction">
             <p class="portrait-specialty">Business analysis &amp; reporting</p>
-            <p>At Comcast, I used Power Automate to <a href="report-distribution.html">send daily sales and schedule adherence reports</a> to my team of 10. I also <a href="sales-activity-tracker.html#workplace-example">fixed Excel formulas</a> that left entire days out of my monthly sales totals.</p>
+            <p>At Comcast, teammates asked for an easier way to find their numbers. I used Power Automate to <a href="report-distribution.html">filter and send daily sales and schedule adherence reports</a> to my team of 10. I also <a href="sales-activity-tracker.html#workplace-example">fixed Excel formulas</a> that skipped entire days in my monthly sales totals.</p>
             <p>I’m available for a permanent, full-time role in business analysis, reporting or operations. I expect to finish my master’s in Business and Information Systems at NJIT in December 2027.</p>
             <div class="resume-actions">
               <a class="resume-download" href="/resume.pdf" download="Jonathan_Capalbo_Resume.pdf">Download résumé (PDF)</a>
@@ -71,16 +71,17 @@
             <section class="project-paths" aria-labelledby="role-title">
               <h3 id="role-title" tabindex="-1">Browse projects by role</h3>
               <div class="role-links" role="navigation" aria-label="Projects by role">
-                <a href="#reporting-analyst">Reporting and data analysis</a>
+                <a href="#reporting-analyst">Reporting, operations and data</a>
                 <a href="#business-analyst">Business analyst</a>
-                <a href="#systems-operations">Systems and service operations</a>
+                <a href="#systems-operations">Business systems and implementation support</a>
                 <a href="#project-coordinator">Project coordinator</a>
               </div>
               <section class="role-work" id="reporting-analyst" tabindex="-1" aria-labelledby="reporting-role-title">
-                <h4 id="reporting-role-title">Reporting and data analysis</h4>
+                <h4 id="reporting-role-title">Reporting, operations and data analysis</h4>
                 <ul>
                   <li><a href="sales-activity-tracker.html#walkthrough">Find two missing days in a five-minute Excel demo</a></li>
                   <li><a href="report-distribution.html#example">Daily reports with Power Automate</a></li>
+                  <li><a href="job-search-operations.html#contribution">How I checked for missing job descriptions</a></li>
                   <li><a href="bike-sharing.html#hourly">Bike-sharing demand by hour in Python</a></li>
                   <li><a href="chicago-food-inspections.html#findings">Chicago food inspection trends in Tableau</a></li>
                   <li><a href="sql-movie-rental.html#query-result">Oracle SQL query for copies still on loan</a></li>
@@ -99,17 +100,23 @@
                   <li><a href="arcade-ticketing-modernization.html">How I designed an arcade ticketing process</a></li>
                   <li><a href="arcade-ticketing-evidence.html#requirements">Requirements register</a></li>
                   <li><a href="arcade-ticketing-evidence.html#planned-tests">Acceptance test cases</a></li>
+                  <li><a href="servicenow-njit-registrar.html#article-revision">How I rewrote a registration guide in ServiceNow</a></li>
                 </ul>
                 <a class="role-resume" href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf" download>Business systems résumé (PDF)</a>
                 <a class="role-return" href="#role-title">Back to role choices</a>
               </section>
               <section class="role-work" id="systems-operations" tabindex="-1" aria-labelledby="systems-role-title">
-                <h4 id="systems-role-title">Systems and service operations work samples</h4>
+                <h4 id="systems-role-title">Business systems and implementation support</h4>
                 <ul>
-                  <li><a href="servicenow-njit-registrar.html#portal-evidence">ServiceNow knowledge portal</a></li>
+                  <li><a href="servicenow-njit-registrar.html#portal-evidence">ServiceNow portal prototype and search</a></li>
+                  <li><a href="servicenow-njit-registrar.html#article-revision">Troubleshooting guide for Banner registration errors</a></li>
+                  <li><a href="arcade-ticketing-evidence.html#traceability">How requirements map to planned acceptance tests</a></li>
                   <li><a href="report-distribution.html#example">Preview a report in Teams or email</a></li>
                 </ul>
-                <a class="role-resume" href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf" download>Business systems résumé (PDF)</a>
+                <ul aria-label="Systems and operations résumés">
+                  <li><a class="role-resume" href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf" download>Business systems résumé (PDF)</a></li>
+                  <li><a class="role-resume" href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf" download>Reporting &amp; operations résumé (PDF)</a></li>
+                </ul>
                 <a class="role-return" href="#role-title">Back to role choices</a>
               </section>
               <section class="role-work" id="project-coordinator" tabindex="-1" aria-labelledby="coordinator-role-title">
@@ -157,20 +164,20 @@
             <figure class="gallery-figure">
               <div class="gallery-visual qualification-visual">
                 <div class="match-comparison">
-                  <p>Strong matches across 20 fictional applicants</p>
+                  <p>Shortlist entries for 20 fictional applicants</p>
                   <dl>
                     <div style="--matches: 23"><dt>Before follow-up</dt><dd>23</dd></div>
                     <div style="--matches: 35"><dt>With simulated answers</dt><dd>35</dd></div>
                   </dl>
                 </div>
               </div>
-              <figcaption>Each match pairs one applicant with one job.</figcaption>
+              <figcaption>Each entry pairs one applicant with one job.</figcaption>
             </figure>
             <div class="gallery-story">
               <p class="gallery-origin">Python · SQLite</p>
               <h3 id="qualifications-title"><a href="qualification-analysis.html">Role Qualification Analysis</a></h3>
-              <p>I built a Python tool to identify job requirements that a résumé leaves unclear.</p>
-              <p class="gallery-finding">Across 20 fictional candidates and 165 job postings, simulated follow-up answers uncovered <strong>12 additional matches.</strong></p>
+              <p>I wrote rules to distinguish a missing qualification from a gap in a résumé. I tested them on 20 fictional candidates and 165 job postings.</p>
+              <p class="gallery-finding">Simulated replies added <strong>12 shortlist entries</strong> for seven candidates. In two cases, the candidate already met the minimum requirements.</p>
               <a class="gallery-link" href="qualification-analysis.html#demo">See how one answer changes a shortlist</a>
             </div>
           </article>
@@ -224,8 +231,8 @@
             <div class="gallery-story">
               <p class="gallery-origin">Python · Random Forest</p>
               <h3 id="bike-feature-title"><a href="bike-sharing.html">Bike-Sharing Demand Analysis</a></h3>
-              <p>I trained a Random Forest on calendar and weather data to identify hours with more than 130 bike rentals across the system.</p>
-              <p class="gallery-finding">Across 3,476 test hours, my model ranked first among the four we tested for both <strong>accuracy (91.4%)</strong> and <strong>F1 (92.95%)</strong>.</p>
+              <p>I trained a Random Forest on calendar data and observed weather to identify hours with more than 130 rentals across the system.</p>
+              <p class="gallery-finding">Across 3,476 test hours, the model achieved <strong>91.4% accuracy</strong>. It missed 204 busy hours and raised 95 false alarms. Which error would cost more?</p>
               <div class="gallery-links">
                 <a class="gallery-link" href="bike-sharing.html#models">Compare the four models</a>
                 <a class="gallery-link" href="bike-sharing.html#costs">Try the cost calculator</a>
@@ -259,15 +266,15 @@
             <dl>
               <div>
                 <dt><a href="servicenow-njit-registrar.html">Registrar knowledge portal in ServiceNow</a></dt>
-                <dd>I built a searchable portal with 42 articles in 12 categories and rewrote a registration guide to help students resolve errors in Banner.</dd>
+                <dd>In an NJIT lab, I configured a searchable portal with 42 articles in 12 categories and rewrote a guide to help students resolve registration errors in Banner.</dd>
               </div>
               <div>
                 <dt><a href="arcade-ticketing-modernization.html">Arcade ticketing requirements and test plan</a></dt>
-                <dd>I mapped how staff would hand off repairs between shifts, wrote 10 requirements and designed 14 acceptance tests. Follow a ticket for a machine that still won’t start.</dd>
+                <dd>I mapped repair handoffs for a fictional arcade, wrote 10 requirements and designed 14 acceptance tests. Follow a ticket for a machine that still won’t start.</dd>
               </div>
               <div>
                 <dt><a href="sql-movie-rental.html">Movie rental database in Oracle SQL</a></dt>
-                <dd>My SQL view shows which copies are still on loan. In a separate revision, I added a rule to prevent two open rentals for the same copy and a query to flag overlapping rentals.</dd>
+                <dd>My SQL view shows which copies are still on loan. With AI assistance, I added a rule to prevent two open rentals for the same copy and wrote a separate query to flag overlapping rentals.</dd>
               </div>
               <div>
                 <dt><a href="job-search-operations.html">Tracking my job search with Python</a></dt>
@@ -293,7 +300,8 @@
               <p class="career-position">Customer Account Executive</p>
               <p class="career-period"><time datetime="2022-04">April 2022</time> to <time datetime="2026-09">September 2026</time> · Remote</p>
               <p>I handled about 25 customer interactions a day. To resolve account issues, I checked the customer’s history, reviewed the relevant policies and worked with internal support. I recorded decisions and next steps in CSG, our account system.</p>
-              <p>For the <a href="report-distribution.html">daily reports I automated</a>, I checked the dates and team filters on screenshots in Teams. I also <a href="sales-activity-tracker.html#workplace-example">checked my Excel totals</a> against the sales I’d logged each day.</p>
+              <p>During service setup, I flagged missing account details, sent customers links to update their information and confirmed the changes with them.</p>
+              <p>For the <a href="report-distribution.html">daily reports I automated</a>, I checked the dates and team filters on screenshots in Teams. I also <a href="sales-activity-tracker.html#workplace-example">tested how Excel counted sales</a> toward my goals.</p>
             </article>
             <article>
               <h3>Harte Hanks</h3>
@@ -341,7 +349,7 @@
               </div>
               <div>
                 <dt>B.S. Business Administration</dt>
-                <dd>Graduated summa cum laude in August 2024 with a 3.97 GPA. Dean’s List every semester.</dd>
+                <dd>Graduated summa cum laude in August 2024 with a 3.97 GPA. Dean’s List for four semesters.</dd>
               </div>
             </dl>
             <p><strong>Undergraduate coursework</strong> included Database Systems for Managers, Business Data Analytics, Business Research Methods and Project Management for Managers.</p>
@@ -357,6 +365,7 @@
           </div>
           <div>
             <h3>Role-specific versions</h3>
+            <p>For business analysis or implementation support, choose the business systems résumé.</p>
             <ul>
               <li><a href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf" download>Business systems résumé <span>(PDF)</span></a></li>
               <li><a href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf" download>Reporting &amp; operations résumé <span>(PDF)</span></a></li>

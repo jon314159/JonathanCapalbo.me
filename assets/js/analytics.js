@@ -7,8 +7,8 @@
 
   const roles = new Map([
     ['business-analyst', 'Business analyst'],
-    ['reporting-analyst', 'Reporting and data analysis'],
-    ['systems-operations', 'Systems and service operations'],
+    ['reporting-analyst', 'Reporting, operations and data analysis'],
+    ['systems-operations', 'Business systems and implementation support'],
     ['project-coordinator', 'Project coordinator'],
   ]);
   const taggedLinks = [];

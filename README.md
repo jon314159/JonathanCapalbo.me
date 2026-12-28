@@ -12,11 +12,13 @@ I’m available for a permanent, full-time role in business analysis, reporting 
 
 ### Role Qualification Analysis
 
-I built an offline tool in Python and SQLite with AI assistance. I checked 20 fictional applicants against 165 U.S. job postings and repeated the 3,300 comparisons with 81 simulated answers to follow-up questions. Strong matches rose from 23 to 35. Seven applicants gained at least one match.
+I built an offline tool in Python and SQLite with AI assistance. I compared 20 fictional applicants with 165 U.S. postings, then repeated the 3,300 comparisons with 81 simulated answers. Shortlist entries rose from 23 to 35. Seven applicants gained entries. Ten answers supplied missing evidence for minimum requirements. Two clarified duties for applicants who already met the minimums.
 
-[Try the analyst trainee demo](https://jonathancapalbo.me/qualification-analysis.html#demo) or [replay the three examples in Python](https://github.com/jon314159/role-qualification-analysis).
+Only one applicant went from an empty shortlist to having an option. I prepared the replies with the requirements in view. The results show how the rules handled new evidence. I didn’t measure screening accuracy or hiring outcomes.
 
-In a [separate test of job title filters](https://jonathancapalbo.me/qualification-analysis.html#title-test), I compared the same 20 profiles with 31 other postings. Including related titles raised the number of people with a shortlisted job from 4 to 17. All 4,480 qualification findings stayed the same.
+[Try the analyst trainee demo](https://jonathancapalbo.me/qualification-analysis.html#demo) or [replay the nine recorded decisions in Python](https://github.com/jon314159/role-qualification-analysis).
+
+In a [separate test of job title filters](https://jonathancapalbo.me/qualification-analysis.html#title-test), I used the same 20 profiles to select 31 other postings and review related titles. Including those titles raised the number of people with a shortlisted job from 4 to 17. All 4,480 findings about required and preferred qualifications stayed the same.
 
 ### Tracking My Job Search with Python
 
@@ -36,7 +38,7 @@ Among [routine visits to high-risk restaurants](https://jonathancapalbo.me/chica
 
 ### Bike-Sharing Demand Analysis
 
-I trained a Random Forest in Python to identify high-demand hours for Capital Bikeshare in Washington, D.C. It achieved 91.4% accuracy and the highest F1 score among the four models our team tested. The case study compares workday and weekend demand and lets you try different cost assumptions for all four models.
+I trained a Random Forest in Python to identify high-demand hours for Capital Bikeshare in Washington, D.C. Using calendar data and observed weather, it achieved 91.4% accuracy on 3,476 later hours. It missed 204 busy hours and raised 95 false alarms. The case study lets you compare the costs of both errors across our team’s four models.
 
 [Compare results by hour](https://jonathancapalbo.me/bike-sharing.html#hourly) · [Model and test results](https://github.com/jon314159/bike-sharing-demand) · [Python script](downloads/bike_sharing_random_forest.py) · [Package versions](downloads/bike_requirements.txt) · [UCI Bike Sharing dataset](https://doi.org/10.24432/C5W894)
 
@@ -56,13 +58,13 @@ The browser view uses React and ReactDOM 18.3.1, served from `assets/vendor/reac
 
 ### ServiceNow Registrar Portal
 
-I built a searchable ServiceNow portal and organized 42 articles into 12 categories. I rewrote the registration guide to explain common Banner errors, including who to contact about a hold.
+I configured a searchable ServiceNow portal prototype in an NJIT lab and organized 42 articles into 12 categories. I rewrote the registration guide to explain common Banner errors, including who to contact about a hold.
 
 [Read the case study](https://jonathancapalbo.me/servicenow-njit-registrar.html)
 
 ### Arcade Operations Ticketing Modernization
 
-I mapped how arcade staff would report a problem, assign an owner and verify a fix. I wrote 10 requirements and designed 14 acceptance tests for the workflow.
+I mapped how staff at a fictional arcade would report a problem, assign an owner and verify a fix. I wrote 10 requirements and designed 14 acceptance tests for the proposed workflow.
 
 The proposed refund policy allows staff to split an approved amount across entries. The [test plan](https://jonathancapalbo.me/arcade-ticketing-evidence.html#uat-05) covers the running balance, declines and customer notification. The [one-page project update](https://jonathancapalbo.me/arcade-status-update.html) also has a [printable PDF](downloads/Arcade_Project_Status_Update.pdf).
 
@@ -88,7 +90,7 @@ A separate [read-only overlap audit](downloads/Movie_Rental_Overlap_Audit.sql) f
 
 ### Role-specific versions
 
-- [Business systems](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf)
+- [Business analysis, systems and implementation support](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf)
 - [Reporting & operations](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf)
 - [Data analyst](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Data_Analyst_Resume.pdf)
 - [Project coordination](https://jonathancapalbo.me/downloads/Jonathan_Capalbo_Project_Coordination_Resume.pdf)

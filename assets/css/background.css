@@ -59,6 +59,12 @@
 .career-background a:hover,
 .portfolio-contact a:hover { text-decoration-thickness: 2px; }
 
+@media (any-pointer: coarse), (max-width: 52rem) {
+  :is(.portrait-introduction p, .career-jobs p, .career-methods dd) a:not(:focus-visible) {
+    padding-block: max(0px, 22px - .5em);
+  }
+}
+
 .career-contents ul,
 .career-files ul {
   margin: 0;

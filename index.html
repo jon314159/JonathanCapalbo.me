@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jonathan Capalbo | Business Analysis &amp; Reporting</title>
-    <meta name="description" content="Jonathan Capalbo automated daily reports at Comcast. See his work in Excel and Power Automate, Tableau dashboards and projects in Python and SQL." />
+    <meta name="description" content="At Comcast, Jonathan Capalbo automated daily reports with Power Automate and archived sales records with Excel VBA. See his Python, SQL and Tableau projects." />
     <meta name="theme-color" content="#0b1f33" />
     <meta property="og:title" content="Jonathan Capalbo | Business Analysis &amp; Reporting" />
     <meta property="og:description" content="Jonathan’s work in Excel, Power Automate, Python and Tableau covers sales reporting, bike-sharing demand and Chicago food inspections." />
@@ -50,7 +50,7 @@
           <h1 id="profile-name">Jonathan <span>Capalbo</span></h1>
           <div class="portrait-introduction">
             <p class="portrait-specialty">Business analysis &amp; reporting</p>
-            <p>At Comcast, teammates asked for an easier way to find their numbers. I used Power Automate to <a href="report-distribution.html">filter and send daily sales and schedule adherence reports</a> to my team of 10. I also <a href="sales-activity-tracker.html#workplace-example">fixed Excel formulas</a> that skipped entire days in my monthly sales totals.</p>
+            <p>At Comcast, my teammates wanted to check daily sales without searching several reports. I used Power Automate to <a href="report-distribution.html">send our team of 10 the numbers we needed</a>. I also <a href="sales-activity-tracker.html#workplace-example">fixed missing sales in Excel</a> and wrote VBA macros to archive and restore monthly records.</p>
             <p>I’m available for a permanent, full-time role in business analysis, reporting or operations. I expect to finish my master’s in Business and Information Systems at NJIT in December 2027.</p>
             <div class="resume-actions">
               <a class="resume-download" href="/resume.pdf" download="Jonathan_Capalbo_Resume.pdf">Download résumé (PDF)</a>
@@ -81,6 +81,7 @@
                 <ul>
                   <li><a href="sales-activity-tracker.html#walkthrough">Find two missing days in a five-minute Excel demo</a></li>
                   <li><a href="report-distribution.html#example">Daily reports with Power Automate</a></li>
+                  <li><a href="visit-close.html#join">How a SQL join counted one visit fee twice</a></li>
                   <li><a href="job-search-operations.html#contribution">How I checked for missing job descriptions</a></li>
                   <li><a href="bike-sharing.html#hourly">Bike-sharing demand by hour in Python</a></li>
                   <li><a href="chicago-food-inspections.html#findings">Chicago food inspection trends in Tableau</a></li>
@@ -97,6 +98,7 @@
                 <ul>
                   <li><a href="report-distribution.html#contribution">How I checked my team’s automated reports</a></li>
                   <li><a href="qualification-analysis.html#demo">Check qualifications for New Jersey analyst trainee jobs</a></li>
+                  <li><a href="visit-close.html#checks">Billing rules and 15 acceptance checks</a></li>
                   <li><a href="arcade-ticketing-modernization.html">How I designed an arcade ticketing process</a></li>
                   <li><a href="arcade-ticketing-evidence.html#requirements">Requirements register</a></li>
                   <li><a href="arcade-ticketing-evidence.html#planned-tests">Acceptance test cases</a></li>
@@ -111,6 +113,7 @@
                   <li><a href="servicenow-njit-registrar.html#portal-evidence">ServiceNow portal prototype and search</a></li>
                   <li><a href="servicenow-njit-registrar.html#article-revision">Troubleshooting guide for Banner registration errors</a></li>
                   <li><a href="arcade-ticketing-evidence.html#traceability">How requirements map to planned acceptance tests</a></li>
+                  <li><a href="visit-close.html#recheck">Rechecking a billing file after two corrections</a></li>
                   <li><a href="report-distribution.html#example">Preview a report in Teams or email</a></li>
                 </ul>
                 <ul aria-label="Systems and operations résumés">
@@ -122,6 +125,8 @@
               <section class="role-work" id="project-coordinator" tabindex="-1" aria-labelledby="coordinator-role-title">
                 <h4 id="coordinator-role-title">Project coordinator work samples</h4>
                 <ul>
+                  <li><a href="chicago-food-inspections.html#team-presentation">Coordinating a four-part team presentation</a></li>
+                  <li><a href="bike-sharing.html#models">How we resolved a mismatch between two analyses</a></li>
                   <li><a href="arcade-status-update.html">One-page stakeholder status update</a></li>
                   <li><a href="arcade-ticketing-evidence.html#traceability">Which acceptance tests cover each requirement</a></li>
                 </ul>
@@ -251,7 +256,7 @@
             <div class="gallery-story">
               <p class="gallery-origin">Tableau · Four dashboards</p>
               <h3 id="chicago-feature-title"><a href="chicago-food-inspections.html">Chicago Food Inspections</a></h3>
-              <p>I built four Tableau dashboards using 123,673 city inspection records. The map compares ZIP codes. Larger circles mean more evaluated inspections, and the color shows the percentage that failed.</p>
+              <p>I helped my NJIT team build four Tableau dashboards from 123,673 inspection records. I paired failure rates with inspection counts so readers could spot small samples. On the map, circle size shows volume and color shows the failure rate.</p>
               <p class="gallery-finding">In ZIP code 60614, <strong>23.9%</strong> of evaluated inspections failed, compared with <strong>19.4%</strong> in 60640.</p>
               <div class="gallery-links">
                 <a class="gallery-link" href="chicago-food-inspections.html">Read the Chicago case study</a>
@@ -265,6 +270,10 @@
             <h3 id="more-projects-title">More projects</h3>
             <dl>
               <div>
+                <dt><a href="visit-close.html">Visit Close · Billing reconciliation in Python and SQLite</a></dt>
+                <dd>In a fictional billing review, a test query counted one fee twice. See why the balance came to $700 instead of $250 and how the checks caught the error.</dd>
+              </div>
+              <div>
                 <dt><a href="servicenow-njit-registrar.html">Registrar knowledge portal in ServiceNow</a></dt>
                 <dd>In an NJIT lab, I configured a searchable portal with 42 articles in 12 categories and rewrote a guide to help students resolve registration errors in Banner.</dd>
               </div>
@@ -274,7 +283,7 @@
               </div>
               <div>
                 <dt><a href="sql-movie-rental.html">Movie rental database in Oracle SQL</a></dt>
-                <dd>My SQL view shows which copies are still on loan. With AI assistance, I added a rule to prevent two open rentals for the same copy and wrote a separate query to flag overlapping rentals.</dd>
+                <dd>My NJIT team built a database that shows which copies are still on loan. With AI assistance, I added a rule to prevent two open rentals for the same copy and wrote a separate query to flag overlapping rentals.</dd>
               </div>
               <div>
                 <dt><a href="job-search-operations.html">Tracking my job search with Python</a></dt>
@@ -299,15 +308,16 @@
               <h3>Comcast / Xfinity</h3>
               <p class="career-position">Customer Account Executive</p>
               <p class="career-period"><time datetime="2022-04">April 2022</time> to <time datetime="2026-09">September 2026</time> · Remote</p>
-              <p>I handled about 25 customer interactions a day. To resolve account issues, I checked the customer’s history, reviewed the relevant policies and worked with internal support. I recorded decisions and next steps in CSG, our account system.</p>
-              <p>During service setup, I flagged missing account details, sent customers links to update their information and confirmed the changes with them.</p>
-              <p>For the <a href="report-distribution.html">daily reports I automated</a>, I checked the dates and team filters on screenshots in Teams. I also <a href="sales-activity-tracker.html#workplace-example">tested how Excel counted sales</a> toward my goals.</p>
+              <p>I built <a href="report-distribution.html#contribution">daily reports for my team</a> using Tableau subscriptions and Power Automate. I compared the results with the source reports and added sales figures coworkers asked for. I also presented sales results to coworkers and supervisors in PowerPoint over Teams.</p>
+              <p>When a coworker accidentally reset our Excel tracker, I helped restore the sales records with a <a href="sales-activity-tracker.html#workplace-example">VBA macro I’d written and tested</a>.</p>
+              <p>I reported software problems in ServiceNow, explained how to reproduce them and retested fixes. After a new call guidance tool rolled out, I showed coworkers how to review their call metrics and submit feedback.</p>
+              <p>I also investigated billing disputes. I compared bills with account changes in CSG, documented the issue for the next team and checked equipment credits against my calculations.</p>
             </article>
             <article>
               <h3>Harte Hanks</h3>
               <p class="career-position">Customer Service Representative</p>
               <p class="career-period"><time datetime="2021-02">February 2021</time> to <time datetime="2022-01">January 2022</time> · Remote</p>
-              <p>I answered questions about state unemployment benefits and routed email requests to the right team. I wrote OneNote guides that showed teammates where to look up an answer and who to contact when a case needed more help.</p>
+              <p>I answered questions about state unemployment benefits and documented why a case needed another team’s help. I wrote OneNote guides for coworkers, checked them against official sources and revised the steps when eligibility rules changed.</p>
             </article>
           </div>
         </section>
@@ -316,24 +326,32 @@
           <h2 id="skills-title">Tools and methods</h2>
           <dl class="career-methods">
             <div>
-              <dt>Excel reporting</dt>
-              <dd>In my sample tracker, I used SUMIFS to total units sold and COUNTIF to count days below target. Data validation helps catch entry errors, and conditional formatting highlights the dates that fell short. I’ve also used PivotTables to summarize sales.</dd>
+              <dt>Excel reporting and VBA</dt>
+              <dd>At Comcast, I used VBA to archive sales and reset the tracker each month. In the fictional <a href="sales-activity-tracker.html#walkthrough">Excel demo</a>, SUMIFS limits the total to July. I’ve used lookups in personal projects and PivotTables to analyze 48,384 order items in coursework.</dd>
             </div>
             <div>
-              <dt>SQL and Tableau</dt>
-              <dd>In Oracle SQL, I joined rental and inventory records to see which movie copies were still out. I used Tableau to compare Chicago food inspections by year and ZIP code. I also built a <a href="sales-activity-tracker.html#tableau-review">Tableau dashboard for the Excel tracker</a> with AI assistance and checked the totals against the source records.</dd>
+              <dt>SQL and data reconciliation</dt>
+              <dd>In <a href="visit-close.html">Visit Close</a>, I used SQLite to match visits to sponsor records and total prior charges before joining them to each fee. My NJIT team built a six-table Oracle database with a <a href="sql-movie-rental.html#query-result">SQL view that lists movie copies still on loan</a>.</dd>
+            </div>
+            <div>
+              <dt>Tableau and data validation</dt>
+              <dd>I chose charts and metrics for our <a href="chicago-food-inspections.html#dashboards">Chicago inspection dashboards</a> and checked filtered rates by hand. I also built a <a href="sales-activity-tracker.html#tableau-review">Tableau dashboard for the fictional Excel tracker</a> with AI assistance and checked its totals against the source records.</dd>
             </div>
             <div>
               <dt>Python analysis</dt>
               <dd>I used pandas to check 17,379 hourly <a href="bike-sharing.html#method">bike rental records</a> and scikit-learn to train a Random Forest. I compared eight combinations of settings and tested the model on the most recent 3,476 hours.</dd>
             </div>
             <div>
-              <dt>Business analysis and planning</dt>
-              <dd>For the arcade project, I mapped who would take a report, assign the ticket and verify the fix. I’ve used Microsoft Project to schedule tasks and track dependencies. I also studied Agile, Scrum and Waterfall.</dd>
+              <dt>Business rules and gap analysis</dt>
+              <dd>In <a href="qualification-analysis.html#demo">Role Qualification Analysis</a>, I distinguished missing evidence from unmet requirements. For a fictional arcade, I mapped repair handoffs and linked <a href="arcade-ticketing-evidence.html#traceability">requirements to acceptance tests</a>.</dd>
             </div>
             <div>
-              <dt>Systems and automation</dt>
-              <dd>I used Power Automate and Teams for reporting, OneNote for instructions and Smartsheet for escalations. I configured a ServiceNow knowledge portal and edited its pages with HTML and CSS. I also studied Java.</dd>
+              <dt>Project coordination</dt>
+              <dd>At NJIT, I tracked deadlines and combined <a href="chicago-food-inspections.html#team-presentation">four recorded sections into one presentation</a>. I also reviewed group papers in Google Docs against assignment rubrics. My scheduling coursework covered Microsoft Project, budgets, task dependencies, critical paths and float.</dd>
+            </div>
+            <div>
+              <dt>Systems support and documentation</dt>
+              <dd>At Comcast, I used ServiceNow for tickets and Smartsheet forms for escalations. I worked in Microsoft 365, including Teams and SharePoint. In an NJIT lab, I configured a <a href="servicenow-njit-registrar.html#article-revision">ServiceNow knowledge portal</a> and rewrote the registration guide.</dd>
             </div>
           </dl>
         </section>
@@ -349,11 +367,12 @@
               </div>
               <div>
                 <dt>B.S. Business Administration</dt>
-                <dd>Graduated summa cum laude in August 2024 with a 3.97 GPA. Dean’s List for four semesters.</dd>
+                <dd>Graduated summa cum laude in August 2024 with a 3.97 GPA. Dean’s List every semester.</dd>
               </div>
             </dl>
+            <p>My <strong>graduate coursework</strong> covers systems analysis and design, data analytics, enterprise databases, web development and knowledge management.</p>
             <p><strong>Undergraduate coursework</strong> included Database Systems for Managers, Business Data Analytics, Business Research Methods and Project Management for Managers.</p>
-            <p>I also earned an <strong>associate degree in Computer Science</strong> at Ocean County College.</p>
+            <p>I also earned an <strong>associate degree in Computer Science</strong> at Ocean County College. I studied object-oriented programming and data structures. I use both Java and Python, with most of my recent work in Python.</p>
             <p><strong>ServiceNow training</strong> included Administration Fundamentals and Knowledge Management Fundamentals.</p>
           </div>
         </section>
@@ -365,7 +384,7 @@
           </div>
           <div>
             <h3>Role-specific versions</h3>
-            <p>For business analysis or implementation support, choose the business systems résumé.</p>
+            <p>For business analysis or implementation support, choose the business systems résumé. The reporting version focuses on automation and Excel controls. The data analyst version covers Python, SQL and Tableau, and the coordination version highlights scheduling and team deliverables.</p>
             <ul>
               <li><a href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf" download>Business systems résumé <span>(PDF)</span></a></li>
               <li><a href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf" download>Reporting &amp; operations résumé <span>(PDF)</span></a></li>

@@ -5,3 +5,5 @@
 /downloads/Movie_Rental_Improvements.sql -text
 /downloads/Movie_Rental_Improvements_Validation.sql -text
 /downloads/Fictional_Activities.csv -text
+/downloads/Visit_Close.sql -text
+/downloads/Visit_Close_Checks.csv -text

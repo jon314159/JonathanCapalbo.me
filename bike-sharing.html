@@ -125,7 +125,8 @@
       </section>
       <section class="section" id="models" data-read-label="Team comparison" aria-labelledby="models-title">
         <h2 id="models-title">How our four models compared</h2>
-        <p>I built the Random Forest. My teammates built the other three models. We tested all four on the same 3,476 hours, including 2,174 with more than 130 rentals.</p>
+        <p>I built the Random Forest and my teammates built the other three models. Before we could compare them, we needed to agree on which of the 3,476 test hours counted as busy.</p>
+        <p>A teammate counted 1,698 busy hours. I counted 2,174. I walked through our plan to reserve the last 20% of hours for testing and use the training median of 130 rentals as the cutoff. After my teammate updated the code, I verified that we both counted 2,174 hours with more than 130 rentals.</p>
         <table>
           <caption>Results from Table 9 and the model error counts in our report, <cite>Predicting Hourly Bike Rental Demand</cite>. Bold values mark the best result in each column.</caption>
           <thead>

@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Movie Rental Database | Oracle SQL | Jonathan Capalbo</title>
-    <meta name="description" content="I built an Oracle SQL database to track movie rentals, then added rules to prevent double checkouts and returns dated before checkout." />
+    <meta name="description" content="My NJIT team and I built an Oracle movie rental database. I later added SQL rules with AI assistance to block double checkouts and returns dated before checkout." />
     <meta name="theme-color" content="#0b1f33" />
     <meta property="og:title" content="Movie Rental Database | Oracle SQL | Jonathan Capalbo" />
-    <meta property="og:description" content="My Oracle SQL query found one copy still out on loan. When I tried to rent it out again, the database let me. I added a rule to prevent a second open rental." />
+    <meta property="og:description" content="Our NJIT team’s Oracle SQL view found one copy still on loan. The original database allowed a second checkout. See how a conditional unique index blocks it." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://jonathancapalbo.me/sql-movie-rental.html" />
     <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/sql-movie-rental.png" />
@@ -16,7 +16,7 @@
     <meta property="og:image:alt" content="The sample Oracle query finds copy 94, checked out October 12, 2010 with no recorded return." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Movie Rental Database | Oracle SQL | Jonathan Capalbo" />
-    <meta name="twitter:description" content="I built an Oracle database for a movie rental store, then tested what happened when I tried to rent out a copy that was still on loan." />
+    <meta name="twitter:description" content="Our NJIT team’s Oracle movie rental database passed 43 checks but allowed a double checkout. See how the revised SQL handles copy 94." />
     <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/sql-movie-rental.png" />
     <meta name="twitter:image:alt" content="The sample Oracle query finds copy 94, checked out October 12, 2010 with no recorded return." />
     <link rel="canonical" href="https://jonathancapalbo.me/sql-movie-rental.html" />
@@ -45,7 +45,7 @@
         <div class="case-hero-copy">
           <p class="eyebrow">Oracle SQL</p>
           <h1>Which movie copy is still out?</h1>
-          <p class="case-lede">I designed a movie rental database in an NJIT course and wrote an Oracle SQL view that lists copies still on loan. The database passed 43 checks but allowed two open rentals for the same copy. A separate revision I developed with AI assistance blocks that second checkout.</p>
+          <p class="case-lede">My NJIT team and I built a six-table Oracle database. Our SQL view showed that copy 94 was still on loan, yet the database allowed a second checkout. In a separate portfolio revision, I used AI assistance to add a rule that blocks duplicate checkouts.</p>
           <div class="case-links">
             <a href="downloads/Movie_Rental_Database.sql" download>Download the original SQL project</a>
             <a href="#revision">See the rental rules I added</a>
@@ -62,8 +62,9 @@
           <a href="#query-result">See the query that found this copy</a>
         </figure>
         <details class="case-project-notes">
-          <summary>What I built and tested</summary>
-          <p>The download keeps my original table design and SQL logic. The customer details and casting examples are fictional. On September 12, 2026, I ran the script in SQL*Plus on Oracle AI Database 26ai Free. All 43 checks passed. I tested two new rental rules separately, and all 20 of those checks passed.</p>
+          <summary>Team project and portfolio revision</summary>
+          <p>We split the SQL work among teammates. The download keeps our original table design and SQL logic and uses fictional customer details and casting examples.</p>
+          <p>The September 12, 2026 run in SQL*Plus on Oracle AI Database 26ai Free passed all 43 checks for the original project. A separate run of the two new rental rules passed all 20 checks.</p>
         </details>
       </div>
     </header>
@@ -72,7 +73,7 @@
         <div><p class="eyebrow">Database design</p><h2>One movie, several copies</h2></div>
         <div class="case-intro-copy">
           <p>In the sample data, the store owns two copies of The Godfather. Copy 92 is a DVD and copy 93 is a VHS tape. Both point to the same movie, but each has its own rental history.</p>
-          <p>Each rental links a copy to a customer and records the checkout and return dates. I used foreign keys so Oracle rejects a rental if the copy or customer is missing. A separate table links actors to movies.</p>
+          <p>Each rental links a copy to a customer and records the checkout and return dates. We used foreign keys so Oracle rejects a rental if the copy or customer is missing. A separate table links actors to movies.</p>
         </div>
       </section>
       <section class="section schema-section" id="relationships" aria-labelledby="schema-title" data-read-label="Relationships">
@@ -106,12 +107,12 @@
             <tr><th scope="row">Rental history</th><td>Checkouts and returns for each copy</td><td>4</td></tr>
           </tbody>
         </table>
-        <p class="sql-notes">I used four sequences to generate IDs and added an index on customer last names. I checked that the index was valid. I also created the synonym <code>tu</code> as a shorter name for the view below.</p>
+        <p class="sql-notes">Our schema uses four sequences to generate IDs and an index on customer last names. The synonym <code>tu</code> provides a shorter name for the view below.</p>
       </section>
       <section class="section" id="query-result" aria-labelledby="query-title" data-read-label="Query and result">
         <p class="eyebrow">Query and result</p>
-        <h2 id="query-title">How I found copy 94</h2>
-        <p class="sql-notes">I joined movies, copies and rental history in a read-only view called <code>title_unavail</code>. It lists the title and copy ID for each rental with a blank return date. Only one of the four sample rentals met that condition.</p>
+        <h2 id="query-title">Why the query returned copy 94</h2>
+        <p class="sql-notes">Our read-only view, <code>title_unavail</code>, joins movies, copies and rental history. It lists the title and copy ID for each rental with a blank return date. Only one of the four sample rentals met that condition.</p>
         <pre class="sql-query" data-code-label="Availability view"><code>CREATE OR REPLACE VIEW title_unavail AS
 SELECT m.title, me.media_id
 FROM movies m
@@ -124,18 +125,18 @@ WITH READ ONLY;</code></pre>
           <thead><tr><th scope="col">Title</th><th scope="col">Copy ID</th></tr></thead>
           <tbody><tr><td>The Shawshank Redemption</td><td>94</td></tr></tbody>
         </table>
-        <p class="sql-notes">When I recorded a return for copy 94, the row disappeared from the results for both <code>title_unavail</code> and <code>tu</code>. I rolled back the change and the row reappeared.</p>
+        <p class="sql-notes">When the validation script recorded a return for copy 94, both <code>title_unavail</code> and <code>tu</code> returned zero rows. Rolling back the change brought copy 94 back into the results.</p>
       </section>
       <section class="section" id="validation" aria-labelledby="validation-title" data-read-label="Validation">
         <p class="eyebrow">Database testing</p>
         <h2 id="validation-title">What the original database allowed</h2>
         <div class="sql-notes">
-          <p>I ran the original script in a fresh Oracle schema. All 43 checks passed. I verified the database objects, row counts, constraints, sequences and query results. I also tried writing through the read-only view and confirmed that Oracle blocked the change.</p>
-          <p>Then I tried three more cases to see what the original design would allow.</p>
+          <p>The original script passed all 43 checks in a fresh Oracle schema. The checks covered database objects, row counts, constraints, sequences and query results. Oracle also blocked a write through the read-only view.</p>
+          <p>Three additional tests showed what the original design allowed.</p>
           <ul>
             <li><strong>Return dates.</strong> Oracle accepted a return dated before checkout.</li>
-            <li><strong>Double checkout.</strong> I checked out copy 94 again using a different date. It appeared twice in the list of open rentals.</li>
-            <li><strong>Optional movie ratings.</strong> I could leave the rating blank. If I entered one, it had to be on the list of allowed ratings.</li>
+            <li><strong>Double checkout.</strong> A second checkout on a different date put copy 94 in the list of open rentals twice.</li>
+            <li><strong>Optional movie ratings.</strong> Oracle accepted a blank rating or any rating on the allowed list.</li>
           </ul>
         </div>
         <div class="button-row">
@@ -156,9 +157,9 @@ WITH READ ONLY;</code></pre>
 CREATE UNIQUE INDEX rental_one_open_uq ON rental_history
   (CASE WHEN return_date IS NULL THEN media_id ELSE NULL END);</code></pre>
         <div class="sql-notes">
-          <p><strong>What worked.</strong> I rented out two different copies at once, returned one and rented it again. I also checked that a return could have the same timestamp as checkout and that both names for the view gave the expected results.</p>
-          <p><strong>What Oracle blocked.</strong> I couldn’t enter a return before checkout or change either date to put them out of order. Oracle also rejected attempts to open, reopen or transfer a rental to a copy that was already out.</p>
-          <p>All 20 checks passed in a fresh schema using SQL*Plus on Oracle AI Database 26ai Free, version <code>23.26.3.0.0</code>. Oracle reported no invalid objects. I tested one session at a time and didn’t measure performance.</p>
+          <p><strong>What worked.</strong> The test script rented out two different copies at once, returned one and rented it again. Oracle accepted a return at the same time as checkout. Both names for the view gave the expected results.</p>
+          <p><strong>What Oracle blocked.</strong> Oracle rejected a return before checkout and edits that put the dates out of order. It also rejected attempts to open, reopen or transfer a rental to a copy that was already out.</p>
+          <p>All 20 checks passed in a fresh schema using SQL*Plus on Oracle AI Database 26ai Free, version <code>23.26.3.0.0</code>. Oracle reported no invalid objects. The tests used one session at a time and didn’t measure performance.</p>
           <p><strong>To try the revision,</strong> load the original project in a disposable Oracle schema. Resolve any existing violations, then run the revision once. Oracle commits the schema changes automatically. The tests roll back the sample rows they add, but the constraint and index stay in place.</p>
         </div>
         <div class="button-row">
@@ -179,8 +180,8 @@ ALTER SESSION SET NLS_DATE_LANGUAGE = 'ENGLISH';
         <div class="sql-notes">
           <p>Yes. Copy 94 went out on October 12, 2010, with no recorded return. Suppose someone adds a second rental from October 13 to October 14. The dates are in order and only one rental is open. Both rules pass, yet the records put the same copy in two places at once.</p>
           <p>I wrote a read-only query with AI assistance to flag these overlaps. It compares each rental with later rentals of the same copy, even if both are complete. A return at the exact time of the next checkout is fine. The query skips rentals that start and end at the same instant.</p>
-          <p>You can run the query on the original sample data with or without the revision. The four sample rentals have no overlaps. I added the second rental for copy 94 only in the tests.</p>
-          <p>I tested this query in SQLite with six Python tests. The Oracle results above cover only the original project and the two new rules.</p>
+          <p>You can run the query on the original sample data with or without the revision. The four sample rentals have no overlaps. The second rental for copy 94 appears only in the tests.</p>
+          <p>Six Python tests check this query in SQLite. The Oracle results above cover only the original project and the two new rules.</p>
         </div>
         <div class="button-row">
           <a class="button button-secondary" href="downloads/Movie_Rental_Overlap_Audit.sql" download>Download overlap audit (SQL)</a>

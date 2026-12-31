@@ -2,13 +2,19 @@
 
 At Comcast, I used Power Automate to filter daily sales and schedule adherence reports for my team of 10 and send the results by email or Microsoft Teams. You can [try the filters on a fictional report](https://jonathancapalbo.me/report-distribution.html#example).
 
-I also fixed Excel formulas that skipped entire days of sales. I rebuilt the tracker with fictional data for a [five-minute walkthrough](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough).
+I also fixed Excel formulas that skipped entire days of sales and wrote VBA macros to archive and restore monthly records. I rebuilt the tracker with fictional data for a [five-minute formula walkthrough](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough).
 
 I’m available for a permanent, full-time role in business analysis, reporting or operations. I expect to finish my master’s in Business and Information Systems at NJIT in December 2027. I’m based in Point Pleasant, New Jersey, and open to remote work in the U.S., hybrid roles and relocation.
 
 [Portfolio](https://jonathancapalbo.me/) · [Résumés by role](https://jonathancapalbo.me/#resumes) · [LinkedIn](https://www.linkedin.com/in/jonathan-capalbo-2a00b9140)
 
 ## Explore the projects
+
+### Visit Close
+
+I used Python and SQLite with AI assistance to reconcile 120 fictional visit IDs against sponsor confirmations, contract rates and prior charges. A test query counted a $450 fee twice. Grouping the charges by visit before joining them to the fee brought the balance from $700 to $250.
+
+[Follow the billing review](https://jonathancapalbo.me/visit-close.html) · [Run the SQLite example](downloads/Visit_Close.sql) · [Review all 15 checks](downloads/Visit_Close_Checks.csv)
 
 ### Role Qualification Analysis
 
@@ -28,7 +34,7 @@ I adapted [Mads Lorentzen’s AI Job Search](https://github.com/MadsLorentzen/ai
 
 ### Chicago Food Inspections
 
-I built four Tableau dashboards using City of Chicago inspection records from 2019 through 2025. I worked with Camerun Hannah, Mostafa Moawad and Yovanny Moscoso Huaman. The dashboards let you compare outcomes by facility, risk, inspection type and ZIP code, and follow trends by month or year.
+I helped build four Tableau dashboards with Camerun Hannah, Mostafa Moawad and Yovanny Moscoso Huaman using City of Chicago inspection records from 2019 through 2025. I chose metrics and charts, checked filtered rates by hand and presented the citywide trend.
 
 [Read the case study](https://jonathancapalbo.me/chicago-food-inspections.html) · [Download the four-dashboard Tableau workbook](downloads/Chicago_Food_Inspections.twbx) · [Validation totals](downloads/Chicago_Food_Inspections_Validation.json) · [Four dashboards on Tableau Public](https://public.tableau.com/app/profile/jonathan.capalbo/viz/Chicago_Food_Inspections_17926114522930/3Geography)
 
@@ -72,9 +78,9 @@ The proposed refund policy allows staff to split an approved amount across entri
 
 ### Movie Rental Database
 
-I built an Oracle database that tracks each copy of a movie separately. A read-only SQL view lists the copies still on loan.
+My NJIT team built an Oracle database that tracks each copy of a movie separately. Our read-only SQL view lists the copies still on loan.
 
-The public copy uses fictional customer details. It passed 43 checks, but I could still open two rentals for the same copy at once or enter a return before checkout. I used AI to help write a separate script that blocks both cases. All 20 tests for the revision passed on Oracle AI Database 26ai Free (23.26.3.0.0). I tested one session at a time and didn’t measure performance.
+The public copy uses fictional customer details. It passed 43 checks but still allowed two open rentals for the same copy and returns dated before checkout. I used AI to help write a separate script that blocks both cases. The recorded results show all 20 revision tests passed on Oracle AI Database 26ai Free (23.26.3.0.0). The checks covered one session at a time and did not measure performance.
 
 [Read the SQL case study](https://jonathancapalbo.me/sql-movie-rental.html) · [Oracle scripts and test results](https://github.com/jon314159/oracle-movie-rentals) · [Download the original SQL project](https://jonathancapalbo.me/downloads/Movie_Rental_Database.sql)
 

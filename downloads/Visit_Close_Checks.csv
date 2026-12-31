@@ -1,0 +1,16 @@
+case,requirement,snapshot,visit_id,scenario,decision,reason,release_cents,actual_decision,actual_reason,actual_release_cents,result
+AC01,R3,initial,V1001,Day before amendment,RELEASE,,40000,RELEASE,,40000,PASS
+AC02,R3+R4,initial,V1002,Amendment day and two prior entries,RELEASE,,25000,RELEASE,,25000,PASS
+AC03,R4,initial,V1003,Already fully posted,SETTLED,,0,SETTLED,,0,PASS
+AC04,R2,initial,V1004,Awaiting verification,HOLD,NOT_VERIFIED,0,HOLD,NOT_VERIFIED,0,PASS
+AC05,R1,initial,V1005,Repeated sponsor row,HOLD,DUPLICATE_SPONSOR,0,HOLD,DUPLICATE_SPONSOR,0,PASS
+AC06,R1,initial,V1006,No sponsor row,HOLD,MISSING_SPONSOR,0,HOLD,MISSING_SPONSOR,0,PASS
+AC07,R2,initial,V1007,Conflicting dates,HOLD,MISMATCH,0,HOLD,MISMATCH,0,PASS
+AC08,R1,initial,V1008,Sponsor only,HOLD,MISSING_SITE,0,HOLD,MISSING_SITE,0,PASS
+AC09,R3,initial,V1009,No fee yet in force,HOLD,NO_RATE,0,HOLD,NO_RATE,0,PASS
+AC10,R4,initial,V1010,Prior exceeds entitlement,HOLD,OVERPOSTED,0,HOLD,OVERPOSTED,0,PASS
+AC11,R2,initial,V1011,Cancelled at site,HOLD,NOT_COMPLETE,0,HOLD,NOT_COMPLETE,0,PASS
+AC12,R1,initial,V1012,Repeated site row,HOLD,DUPLICATE_SITE,0,HOLD,DUPLICATE_SITE,0,PASS
+AC13,R1,initial,V1013,Ledger only,HOLD,MISSING_SITE,0,HOLD,MISSING_SITE,0,PASS
+AC14,R5,recheck,V1004,Status corrected,RELEASE,,62500,RELEASE,,62500,PASS
+AC15,R5,recheck,V1006,Confirmation supplied,RELEASE,,48500,RELEASE,,48500,PASS

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visit Close | Billing reconciliation with Python and SQLite | Jonathan Capalbo</title>
+    <meta name="description" content="Trace a double-counted fee in SQLite and see how two sponsor corrections changed a fictional billing proposal for 120 study visits." />
+    <meta name="theme-color" content="#0b1f33" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Visit Close | Billing reconciliation with Python and SQLite" />
+    <meta property="og:description" content="How can a $450 fee leave a $700 balance? Follow the SQL join and check the corrected bill using fictional records." />
+    <meta property="og:url" content="https://jonathancapalbo.me/visit-close.html" />
+    <meta property="og:image" content="https://jonathancapalbo.me/assets/previews/visit-close.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fictional visit V1002 has a $450 fee, two prior charges of $150 and $50, and a $250 balance." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Visit Close | Billing reconciliation with Python and SQLite" />
+    <meta name="twitter:description" content="How can a $450 fee leave a $700 balance? Follow the SQL join and check the corrected bill using fictional records." />
+    <meta name="twitter:image" content="https://jonathancapalbo.me/assets/previews/visit-close.png" />
+    <meta name="twitter:image:alt" content="Fictional visit V1002 has a $450 fee, two prior charges of $150 and $50, and a $250 balance." />
+    <link rel="canonical" href="https://jonathancapalbo.me/visit-close.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/style.css?v=71" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=5" />
+    <link rel="stylesheet" href="assets/css/case-opening.css?v=4" />
+    <link rel="stylesheet" href="assets/css/visit-close.css?v=1" />
+    <script src="assets/js/case-study.js?v=3" defer></script>
+    <script src="/assets/js/analytics.js?v=6" defer></script>
+  </head>
+  <body class="case-study-page visit-page">
+    <a class="skip-link" href="#case-content">Skip to content</a>
+    <header class="case-header" id="top">
+      <div class="nav-shell">
+        <a class="brand" href="index.html" aria-label="Jonathan Capalbo, portfolio home">Jonathan Capalbo</a>
+        <nav aria-label="Case study navigation">
+          <a href="index.html#projects">Work</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#contact">Contact</a>
+          <a class="nav-resume" href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf" aria-label="Reporting &amp; operations résumé (PDF)">Reporting &amp; operations résumé</a>
+        </nav>
+      </div>
+      <div class="case-hero">
+        <div class="case-hero-copy">
+          <p class="eyebrow">Visit Close · Python and SQLite · Fictional data</p>
+          <h1>Which visits can we bill?</h1>
+          <p class="case-lede">A research site has one fee for a visit, but its ledger shows two charges. How much is left to bill? I built this reconciliation with AI assistance to check 120 fictional visit IDs against sponsor confirmations, contract rates and prior charges.</p>
+          <div class="case-links">
+            <a href="#join">Why SQL returned $700</a>
+            <a href="#checks">Review 15 checks</a>
+          </div>
+        </div>
+        <aside class="case-cover-excerpt visit-ledger" aria-labelledby="ledger-title">
+          <h2 id="ledger-title">Visit V1002</h2>
+          <p>September 15, 2026 · Follow-up visit</p>
+          <dl>
+            <div><dt>Contract fee</dt><dd>$450</dd></div>
+            <div><dt>First charge</dt><dd>−$150</dd></div>
+            <div><dt>Second charge</dt><dd>−$50</dd></div>
+            <div><dt>Balance to bill</dt><dd>$250</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </header>
+    <main id="case-content">
+      <section class="section visit-section" id="join" data-read-label="SQL example" aria-labelledby="join-title">
+        <div>
+          <h2 id="join-title">One fee, two ledger entries</h2>
+          <p>The contract rate for this type of visit rose from $400 to $450 on September 15. The new rate applies to V1002, which took place that day.</p>
+          <p>The test query deliberately joins the fee directly to the ledger. Each row picks up the full $450. Subtracting the charges separately leaves $300 on one row and $400 on the other. Adding them produces a <strong>$700 balance</strong>.</p>
+          <p>The fix was to total the charges by visit first. That leaves one row for V1002 and one subtraction.</p>
+        </div>
+        <div>
+          <p class="visit-equation">$450 − ($150 + $50) = <strong>$250</strong></p>
+          <details>
+            <summary>See the SQL that groups the charges</summary>
+            <pre><code>SELECT visit_id,
+       SUM(posted_cents) AS billed_cents
+FROM ledger
+GROUP BY visit_id</code></pre>
+          </details>
+          <p>Run the standalone example in SQLite to compare both queries. The results use cents, so the two balances appear as 70000 and 25000.</p>
+          <a class="case-inline-link" href="downloads/Visit_Close.sql" download>Download the SQLite example</a>
+        </div>
+      </section>
+      <section class="section visit-section" id="recheck" data-read-label="Sponsor corrections" aria-labelledby="recheck-title">
+        <div>
+          <h2 id="recheck-title">Two visits came off hold</h2>
+          <p>In the revised file, the sponsor confirmed a pending visit, V1004, worth $625 and supplied a missing confirmation for V1006, worth $485. The script compared both versions. The other 118 results stayed the same.</p>
+          <p>The revised proposal replaces the first one. The $1,110 difference is part of a simulation. The program sends no invoices.</p>
+        </div>
+        <div class="visit-proposal">
+          <table>
+            <caption>September billing proposal</caption>
+            <thead><tr><th scope="col">Status</th><th scope="col">Initial</th><th scope="col">Revised</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ready to bill</th><td>87</td><td>89</td></tr>
+              <tr><th scope="row">Settled</th><td>23</td><td>23</td></tr>
+              <tr><th scope="row">On hold</th><td>10</td><td>8</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Proposed</th><td>$38,925</td><td>$40,035</td></tr></tfoot>
+          </table>
+          <details>
+            <summary>Why is V1010 still on hold?</summary>
+            <p>The visit took place before the rate change. The ledger shows $450 against a $400 fee. The review flags the $50 difference for Finance to investigate before anyone issues a credit.</p>
+          </details>
+        </div>
+      </section>
+      <section class="section visit-section" id="checks" data-read-label="Acceptance checks" aria-labelledby="checks-title">
+        <div>
+          <h2 id="checks-title">All 15 checks passed</h2>
+          <p>The Python script compares each decision, reason and amount with the expected result. The cases include duplicate records, conflicting dates, a cancellation and the two sponsor corrections.</p>
+        </div>
+        <div>
+          <p>In the results file, compare AC04 with AC14 for V1004. The decision changes from HOLD to RELEASE and the amount rises from zero to 62,500 cents. AC02 covers the split charges for V1002.</p>
+          <a class="case-inline-link" href="downloads/Visit_Close_Checks.csv" download>Download all 15 test results (CSV)</a>
+        </div>
+      </section>
+      <section class="contact-section case-contact">
+        <div class="contact-copy"><h2>Contact Jonathan</h2><p>I’m available for permanent, full-time work. I’m based in Point Pleasant, New Jersey, and open to remote work in the U.S., hybrid roles and relocation.</p></div>
+        <div class="contact-actions">
+          <a class="button contact-primary" href="mailto:jonathancapalbo1@gmail.com">Email Jonathan</a>
+          <div>
+            <a href="downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf">Business systems résumé (PDF)</a>
+            <a href="downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf">Reporting &amp; operations résumé (PDF)</a>
+            <a href="downloads/Jonathan_Capalbo_Data_Analyst_Resume.pdf">Data analyst résumé (PDF)</a>
+            <a href="downloads/Jonathan_Capalbo_Project_Coordination_Resume.pdf">Project coordination résumé (PDF)</a>
+            <a href="https://www.linkedin.com/in/jonathan-capalbo-2a00b9140/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/jon314159" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><p><strong>Jonathan Capalbo</strong><span>Business analysis · Reporting · Operations · Systems</span></p><p>© 2026 Jonathan Capalbo.</p></footer>
+  </body>
+</html>

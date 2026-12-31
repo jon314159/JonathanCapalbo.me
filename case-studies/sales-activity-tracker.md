@@ -2,7 +2,9 @@
 
 ## Why I built the demo
 
-Some sales I’d already logged in Excel were missing from the monthly total. I traced the problem to formulas that skipped entire days and corrected them.
+At Comcast, some sales I’d already logged in Excel were missing from the monthly total. I corrected formulas that skipped entire days and verified the result against my own sum of the daily sales.
+
+I also wrote VBA macros to archive, reset and restore the tracker. When a coworker advanced the month by mistake, I helped them recover the records. The downloadable workbooks below focus on formulas and contain no macros.
 
 I rebuilt the tracker with fictional data. I also made a smaller workbook so you can try the fix without working through all 31 daily tabs.
 

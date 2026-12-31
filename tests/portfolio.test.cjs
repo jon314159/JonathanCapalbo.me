@@ -151,7 +151,7 @@ test('résumé downloads match the role choices and project pages', async t => {
   for (const [name, nav] of [
     ['bike-sharing', 2], ['sql-movie-rental', 2], ['chicago-food-inspections', 1],
     ['report-distribution', 1], ['sales-activity-tracker', 1], ['job-search-operations', 1],
-    ['qualification-analysis', 0],
+    ['qualification-analysis', 0], ['visit-close', 1],
     ['arcade-ticketing-modernization', 0], ['servicenow-njit-registrar', 0], ['arcade-ticketing-evidence', null],
   ]) {
     await page.goto(origin + '/' + name + '.html');
@@ -217,14 +217,14 @@ test('featured work puts Job matching second and cycles through all five tabs by
   assert.ok(await page.getByLabel('Cost per missed busy hour').isVisible());
 });
 
-test('the homepage lists all nine projects and links to the qualification demo without scripts', async t => {
+test('the homepage lists all ten projects and links to the qualification demo without scripts', async t => {
   const page = await visit(t, '', {javaScriptEnabled:false, width:320});
   const destinations = selector => page.locator(selector).evaluateAll(links => links.map(link => link.getAttribute('href')));
   assert.deepEqual(await destinations('.gallery-panel h3 a:visible'),
     ['sales-activity-tracker.html', 'qualification-analysis.html', 'report-distribution.html',
       'bike-sharing.html', 'chicago-food-inspections.html']);
   assert.deepEqual(await destinations('.gallery-list a:visible'),
-    ['servicenow-njit-registrar.html', 'arcade-ticketing-modernization.html', 'sql-movie-rental.html',
+    ['visit-close.html', 'servicenow-njit-registrar.html', 'arcade-ticketing-modernization.html', 'sql-movie-rental.html',
       'job-search-operations.html']);
   await page.evaluate(() => document.documentElement.style.fontSize = '200%');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -232,6 +232,52 @@ test('the homepage lists all nine projects and links to the qualification demo w
   assert.equal(page.url(), origin + '/qualification-analysis.html#demo');
   assert.ok(await page.locator('#demo').isVisible());
   assert.match(await page.locator('.case-lede').innerText(), /distinguishes missing evidence from unmet job requirements/);
+});
+
+test('reporting visitors can inspect both ledger entries and follow the corrected proposal', async t => {
+  const page = await visit(t, '', {width:390});
+  await page.locator('.role-links a[href="#reporting-analyst"]').click();
+  await page.locator('#reporting-analyst').getByRole('link', {name:/SQL join/}).press('Enter');
+  await page.waitForURL('**/visit-close.html?role=reporting-analyst#join');
+  assert.deepEqual(await page.locator('.visit-ledger dd').allTextContents(), ['$450', '−$150', '−$50', '$250']);
+  await page.locator('#join summary').press('Enter');
+  assert.match(await page.locator('#join pre:visible').innerText(), /SUM\(posted_cents\)[\s\S]*GROUP BY visit_id/);
+  const menu = page.locator('.case-contents');
+  await menu.locator('summary').press('Enter');
+  await menu.getByRole('link', {name:'Sponsor corrections'}).press('Enter');
+  assert.ok(await page.locator('#recheck h2').evaluate(h => h === document.activeElement));
+  assert.deepEqual(await page.locator('#recheck tr').evaluateAll(rows =>
+    rows.map(row => [...row.cells].map(cell => cell.textContent))), [
+    ['Status', 'Initial', 'Revised'], ['Ready to bill', '87', '89'], ['Settled', '23', '23'],
+    ['On hold', '10', '8'], ['Proposed', '$38,925', '$40,035'],
+  ]);
+  await page.locator('#recheck summary').press('Space');
+  assert.match(await page.locator('#recheck details p:visible').innerText(), /\$50 difference/);
+  await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  for (const width of [320, 390, 820, 1366]) {
+    await page.setViewportSize({width, height:810});
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), width + 'px');
+    assert.ok(await page.locator('#recheck td, #recheck th, #join pre').evaluateAll(
+      elements => elements.every(el => el.scrollWidth <= el.clientWidth + 1)));
+    assert.ok(await page.locator('#recheck caption').evaluate(caption =>
+      caption.clientWidth >= caption.closest('table').clientWidth - 2));
+    assert.ok(await page.locator('#recheck td').evaluateAll(cells => cells.every(cell => {
+      const amount = document.createRange();
+      amount.selectNodeContents(cell);
+      return amount.getClientRects().length === 1;
+    })), 'Keep each billing figure on one line at ' + width + 'px');
+  }
+});
+
+test('the billing example and the acceptance results download unchanged without scripts', async t => {
+  const files = ['Visit_Close.sql', 'Visit_Close_Checks.csv'];
+  const page = await downloadPage(t, 'visit-close.html', files.map(name => '/downloads/' + name));
+  for (const name of files) {
+    const link = page.locator('a[download][href="downloads/' + name + '"]');
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    assert.equal(download.suggestedFilename(), name);
+    assert.deepEqual(fs.readFileSync(await download.path()), fs.readFileSync(path.join(root, 'downloads', name)));
+  }
 });
 
 test('enlarged role links keep projects and résumé downloads separate', async t => {

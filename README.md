@@ -2,13 +2,24 @@
 
 At Comcast, I used Power Automate to filter daily sales and schedule adherence reports for my team of 10 and send the results by email or Microsoft Teams. You can [try the filters on a fictional report](https://jonathancapalbo.me/report-distribution.html#example).
 
-I also fixed Excel formulas that skipped entire days of sales and wrote VBA macros to archive and restore monthly records. I rebuilt the tracker with fictional data for a [five-minute formula walkthrough](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough).
+I also fixed Excel formulas that skipped entire days of sales and wrote VBA macros to archive and restore monthly records. When a coworker reset the tracker by mistake, I helped [recover the sales records](https://jonathancapalbo.me/sales-activity-tracker.html#workplace-example). I rebuilt the tracker with fictional data for a [five-minute formula walkthrough](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough). Both downloadable Excel examples are macro-free.
 
 I’m available for a permanent, full-time role in business analysis, reporting or operations. I expect to finish my master’s in Business and Information Systems at NJIT in December 2027. I’m based in Point Pleasant, New Jersey, and open to remote work in the U.S., hybrid roles and relocation.
 
-[Portfolio](https://jonathancapalbo.me/) · [Résumés by role](https://jonathancapalbo.me/#resumes) · [LinkedIn](https://www.linkedin.com/in/jonathan-capalbo-2a00b9140)
+[Portfolio](https://jonathancapalbo.me/) · [Skills and methods](https://jonathancapalbo.me/#skills) · [Résumés by role](https://jonathancapalbo.me/#resumes) · [LinkedIn](https://www.linkedin.com/in/jonathan-capalbo-2a00b9140)
+
+## Work samples by role
+
+- [Business analysis](https://jonathancapalbo.me/#business-analyst) · Follow a requirement from a process map to a proposed acceptance test, or see how I handled missing evidence in a gap analysis.
+- [Reporting and data](https://jonathancapalbo.me/#reporting-analyst) · Reconcile a billing proposal in SQLite, check a Tableau rate or compare Python models.
+- [Systems and implementation support](https://jonathancapalbo.me/#systems-operations) · Trace a failed report delivery or follow a registration error through a ServiceNow knowledge article.
+- [Project coordination](https://jonathancapalbo.me/#project-coordinator) · See how my NJIT teams reconciled two counts of busy hours and delivered a four-part presentation.
 
 ## Explore the projects
+
+### Daily reports in Teams and email
+
+I checked the date, filters and figures in the Power Automate output against the source Tableau report. When deliveries stopped, I compared two emails and found that the report’s subject line had changed. I updated the flow and [verified the fix with test emails](https://jonathancapalbo.me/report-distribution.html#contribution).
 
 ### Visit Close
 
@@ -34,7 +45,7 @@ I adapted [Mads Lorentzen’s AI Job Search](https://github.com/MadsLorentzen/ai
 
 ### Chicago Food Inspections
 
-I helped build four Tableau dashboards with Camerun Hannah, Mostafa Moawad and Yovanny Moscoso Huaman using City of Chicago inspection records from 2019 through 2025. I chose metrics and charts, checked filtered rates by hand and presented the citywide trend.
+I helped build four Tableau dashboards with Camerun Hannah, Mostafa Moawad and Yovanny Moscoso Huaman using 123,673 Chicago inspection records from 2019 through 2025. I chose metrics and charts, checked filtered rates by hand and presented the citywide trend. I also [combined our four recordings](https://jonathancapalbo.me/chicago-food-inspections.html#team-presentation), checked the audio and transitions and submitted the presentation on time.
 
 [Read the case study](https://jonathancapalbo.me/chicago-food-inspections.html) · [Download the four-dashboard Tableau workbook](downloads/Chicago_Food_Inspections.twbx) · [Validation totals](downloads/Chicago_Food_Inspections_Validation.json) · [Four dashboards on Tableau Public](https://public.tableau.com/app/profile/jonathan.capalbo/viz/Chicago_Food_Inspections_17926114522930/3Geography)
 
@@ -44,7 +55,9 @@ Among [routine visits to high-risk restaurants](https://jonathancapalbo.me/chica
 
 ### Bike-Sharing Demand Analysis
 
-I trained a Random Forest in Python to identify high-demand hours for Capital Bikeshare in Washington, D.C. Using calendar data and observed weather, it achieved 91.4% accuracy on 3,476 later hours. It missed 204 busy hours and raised 95 false alarms. The case study lets you compare the costs of both errors across our team’s four models.
+For my NJIT team’s Capital Bikeshare project, I used pandas to check 17,379 hourly records and scikit-learn to train a Random Forest in Python. A teammate and I initially counted different numbers of busy hours. We [checked the time split and cutoff](https://jonathancapalbo.me/bike-sharing.html#models) and agreed on 2,174 busy hours in the test period.
+
+The model used calendar data and observed weather to classify the last 3,476 hours with 91.4% accuracy. It missed 204 busy hours and raised 95 false alarms. The [cost calculator](https://jonathancapalbo.me/bike-sharing.html#costs) lets you compare both errors across our team’s four models.
 
 [Compare results by hour](https://jonathancapalbo.me/bike-sharing.html#hourly) · [Model and test results](https://github.com/jon314159/bike-sharing-demand) · [Python script](downloads/bike_sharing_random_forest.py) · [Package versions](downloads/bike_requirements.txt) · [UCI Bike Sharing dataset](https://doi.org/10.24432/C5W894)
 
@@ -64,7 +77,9 @@ The browser view uses React and ReactDOM 18.3.1, served from `assets/vendor/reac
 
 ### ServiceNow Registrar Portal
 
-I configured a searchable ServiceNow portal prototype in an NJIT lab and organized 42 articles into 12 categories. I rewrote the registration guide to explain common Banner errors, including who to contact about a hold.
+At Comcast, I used ServiceNow to report software issues, document how to reproduce them and track fixes. I repeated the original steps to check whether the problem was resolved.
+
+In a separate NJIT lab, I configured a searchable ServiceNow portal prototype and organized 42 articles into 12 categories. I [rewrote the registration guide](https://jonathancapalbo.me/servicenow-njit-registrar.html#article-revision) to explain common Banner errors, including who to contact about a hold.
 
 [Read the case study](https://jonathancapalbo.me/servicenow-njit-registrar.html)
 

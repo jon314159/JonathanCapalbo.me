@@ -152,6 +152,9 @@
   "training": "<b>ServiceNow training</b> | Administration Fundamentals and Knowledge Management Fundamentals",
   "variants": {
     "business-analysis": {
+      "emphasis": [
+        "Built Power Automate flows"
+      ],
       "output": "downloads/Jonathan_Capalbo_Business_Analyst_Resume.pdf",
       "layout": "experience-first",
       "headline": "Business Systems Analysis | Implementation &amp; Application Support",
@@ -170,6 +173,9 @@
       ]
     },
     "reporting-operations": {
+      "emphasis": [
+        "Built an Excel sales tracker and wrote VBA macros"
+      ],
       "output": "downloads/Jonathan_Capalbo_Reporting_Operations_Resume.pdf",
       "layout": "experience-first",
       "headline": "Reporting &amp; Operations Analysis | Excel, Tableau &amp; SQL",
@@ -188,6 +194,9 @@
       ]
     },
     "data-analyst": {
+      "emphasis": [
+        "Automated daily sales and schedule adherence reports"
+      ],
       "output": "downloads/Jonathan_Capalbo_Data_Analyst_Resume.pdf",
       "layout": "experience-first",
       "headline": "Data Analysis | Python, SQL, Tableau &amp; Excel",
@@ -208,6 +217,9 @@
       ]
     },
     "project-coordination": {
+      "emphasis": [
+        "Tracked ServiceNow tickets"
+      ],
       "output": "downloads/Jonathan_Capalbo_Project_Coordination_Resume.pdf",
       "layout": "experience-first",
       "project_order": [
@@ -226,6 +238,9 @@
       "portfolio_fragment": "project-coordinator"
     },
     "recruiter-profile": {
+      "emphasis": [
+        "Built Power Automate flows"
+      ],
       "output": "resume.pdf",
       "layout": "experience-first",
       "headline": "Business Analysis &amp; Reporting Automation | Excel, SQL, Tableau &amp; Power Automate",

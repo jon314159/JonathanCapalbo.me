@@ -75,9 +75,13 @@
     }
   }
 
-  function updateRole() {
+  function currentPanel() {
     const hash = location.hash.slice(1);
-    const panel = source === 'home' && roles.has(hash) ? hash : '';
+    return source === 'home' && roles.has(hash) ? hash : '';
+  }
+
+  function updateRole() {
+    const panel = currentPanel();
     const activeRole = source === 'home' ? panel : (roles.has(incomingRole) ? incomingRole : '');
 
     for (const { link, action, title, target } of taggedLinks) {
@@ -108,6 +112,10 @@
   script.setAttribute('data-goatcounter', 'https://jonathancapalbo.goatcounter.com/count');
   script.addEventListener('load', sendPendingViews);
   if (source === 'home') {
+    // The panel can accept a click or Enter before hashchange fires.
+    document.addEventListener('click', () => {
+      if (currentPanel() !== lastPanel) updateRole();
+    }, true);
     window.addEventListener('hashchange', updateRole);
     document.addEventListener('visibilitychange', updateRole);
   }

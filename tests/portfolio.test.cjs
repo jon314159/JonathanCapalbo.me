@@ -234,6 +234,16 @@ test('the homepage lists all ten projects and links to the qualification demo wi
   assert.match(await page.locator('.case-lede').innerText(), /distinguishes missing evidence from unmet job requirements/);
 });
 
+test('opening a project immediately after selecting a role preserves its role and section', async t => {
+  const page = await visit(t, '');
+  await page.evaluate(() => {
+    location.hash = 'reporting-analyst';
+    document.querySelector('#reporting-analyst a[href*="visit-close.html"]').click();
+  });
+  await page.waitForURL('**/visit-close.html*');
+  assert.equal(page.url(), origin + '/visit-close.html?role=reporting-analyst#join');
+});
+
 test('reporting visitors can inspect both ledger entries and follow the corrected proposal', async t => {
   const page = await visit(t, '', {width:390});
   await page.locator('.role-links a[href="#reporting-analyst"]').click();

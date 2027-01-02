@@ -1,4 +1,4 @@
-/* Separate AI-assisted portfolio extension, September 2026.
+/* Separate portfolio extension, September 2026.
    Run once after Movie_Rental_Database.sql in a disposable Oracle schema.
    The academic submission is unchanged. Oracle DDL commits implicitly.
    Existing violations must be resolved before applying these rules.

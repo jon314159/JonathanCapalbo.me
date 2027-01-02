@@ -23,13 +23,13 @@ I checked the date, filters and figures in the Power Automate output against the
 
 ### Visit Close
 
-I used Python and SQLite with AI assistance to reconcile 120 fictional visit IDs against sponsor confirmations, contract rates and prior charges. A test query counted a $450 fee twice. Grouping the charges by visit before joining them to the fee brought the balance from $700 to $250.
+I used Python and SQLite to reconcile 120 fictional visit IDs against sponsor confirmations, contract rates and prior charges. A test query counted a $450 fee twice. Grouping the charges by visit before joining them to the fee brought the balance from $700 to $250.
 
 [Follow the billing review](https://jonathancapalbo.me/visit-close.html) · [Run the SQLite example](downloads/Visit_Close.sql) · [Review all 15 checks](downloads/Visit_Close_Checks.csv)
 
 ### Role Qualification Analysis
 
-I built an offline tool in Python and SQLite with AI assistance. I compared 20 fictional applicants with 165 U.S. postings, then repeated the 3,300 comparisons with 81 simulated answers. Shortlist entries rose from 23 to 35. Seven applicants gained entries. Ten answers supplied missing evidence for minimum requirements. Two clarified duties for applicants who already met the minimums.
+I used an offline Python and SQLite tool to compare 20 fictional applicants with 165 U.S. postings, then repeated the 3,300 comparisons with 81 simulated answers. Shortlist entries rose from 23 to 35. Seven applicants gained entries. Ten answers supplied missing evidence for minimum requirements. Two clarified duties for applicants who already met the minimums.
 
 Only one applicant went from an empty shortlist to having an option. I prepared the replies with the requirements in view. The results show how the rules handled new evidence. I didn’t measure screening accuracy or hiring outcomes.
 
@@ -39,7 +39,7 @@ In a [separate test of job title filters](https://jonathancapalbo.me/qualificati
 
 ### Tracking My Job Search with Python
 
-I adapted [Mads Lorentzen’s AI Job Search](https://github.com/MadsLorentzen/ai-job-search) to track listings and applications. In an offline comparison of 83 saved results, the revised code recovered 11 job descriptions and flagged three others for review. The usable count rose from 19 to 27.
+I adapted [Mads Lorentzen’s job search tool](https://github.com/MadsLorentzen/ai-job-search) to track listings and applications. In an offline comparison of 83 saved results, the revised code recovered 11 job descriptions and flagged three others for review. The usable count rose from 19 to 27.
 
 [Read the search audit](https://jonathancapalbo.me/job-search-operations.html#contribution)
 
@@ -67,7 +67,7 @@ The full Excel tracker links 31 daily logs to a dashboard. In the fictional July
 
 I [compared the two groups of days](https://jonathancapalbo.me/sales-activity-tracker.html#daily-comparison). Days below target averaged fewer interactions, but a similar percentage ended in a sale. The [workbook notes](case-studies/sales-activity-tracker.md) explain how to change months, rename products and correct flagged entries.
 
-I used AI to help build a Tableau dashboard and a React version for the browser. Both let you change the daily target and see which of the 465 fictional records make up each count.
+The Tableau dashboard and React browser version let you change the daily target and see which of the 465 fictional records make up each count.
 
 [Walk through the five-minute formula fix](https://jonathancapalbo.me/sales-activity-tracker.html#walkthrough) · [Download the formula demo](downloads/July_Formula_Demo.xlsx) · [Download the full Excel tracker](downloads/Fictional_Sales_Activity_Tracker.xlsx)
 
@@ -95,7 +95,7 @@ The proposed refund policy allows staff to split an approved amount across entri
 
 My NJIT team built an Oracle database that tracks each copy of a movie separately. Our read-only SQL view lists the copies still on loan.
 
-The public copy uses fictional customer details. It passed 43 checks but still allowed two open rentals for the same copy and returns dated before checkout. I used AI to help write a separate script that blocks both cases. The recorded results show all 20 revision tests passed on Oracle AI Database 26ai Free (23.26.3.0.0). The checks covered one session at a time and did not measure performance.
+The public copy uses fictional customer details. It passed 43 checks but still allowed two open rentals for the same copy and returns dated before checkout. A separate script blocks both cases. The recorded results show all 20 revision tests passed on Oracle AI Database 26ai Free (23.26.3.0.0). The checks covered one session at a time and did not measure performance.
 
 [Read the SQL case study](https://jonathancapalbo.me/sql-movie-rental.html) · [Oracle scripts and test results](https://github.com/jon314159/oracle-movie-rentals) · [Download the original SQL project](https://jonathancapalbo.me/downloads/Movie_Rental_Database.sql)
 

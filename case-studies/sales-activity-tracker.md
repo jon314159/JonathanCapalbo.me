@@ -16,7 +16,7 @@ Copy B9 into B8. The `SUMIFS` formula counts sales on or after July 1 and before
 
 ## Comparing the same records in Tableau and React
 
-I used AI to help build a Tableau workbook and a React browser version of the demo. I tested their filters and checked both against the 465 fictional records in Excel.
+I tested the filters in the Tableau workbook and the React browser version of the demo. I checked both against the 465 fictional records in Excel.
 
 - [Packaged Tableau workbook](../downloads/Activity_Outcomes_Daily_Target_Review.twbx), with its fictional CSV included
 - [Native Tableau export](../assets/images/tableau-activity-review.png)

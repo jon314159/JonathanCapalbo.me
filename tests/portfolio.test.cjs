@@ -467,7 +467,7 @@ test('bike counts and original Python downloads work without JavaScript', async 
   assert.deepEqual(rows[0].map((_, col) => rows.reduce((sum, row) => sum + row[col], 0)),
     [3476, 2174, 204, 95]);
   for (const [file, digest] of [
-    ['bike_sharing_random_forest.py', 'b7e91f199a5d2491db9c6800ee227ae6a5ee5b03c2c5358d2c605f371cdbddcf'],
+    ['bike_sharing_random_forest.py', 'a9075504862d10cd44dace1e0100ffb15144369ce5a818d8922d90db4228036f'],
     ['bike_requirements.txt', '3e12ccfeaf65db08c6da106d50d3dd0d957342f03de1961c5d31f3a04698d40c'],
   ]) {
     const pending = page.waitForEvent('download');

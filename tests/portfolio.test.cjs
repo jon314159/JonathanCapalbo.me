@@ -855,6 +855,37 @@ test('mobile day selection and empty-state recovery keep the results in view', a
   assert.match(await page.getByTestId('record-count').innerText(), /^22 matching/);
 });
 
+test('case-study references have unobstructed tap targets on small screens', async t => {
+  for (const [file, names] of [
+    ['bike-sharing.html', ['Bike Sharing', 'CC BY 4.0']],
+    ['arcade-status-update.html', ['reporting requirement (REQ-09)', 'planned test (UAT-13)', 'acceptance criterion AC-09']],
+    ['sql-movie-rental.html', ['one open rental', 'conditional unique index']],
+    ['chicago-food-inspections.html', ['Python check', 'Open the four dashboards on Tableau Public']],
+  ]) {
+    const page = await visit(t, file);
+    for (const width of [320, 390, 1366]) {
+      await page.setViewportSize({width, height:840});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), file + ' at ' + width);
+      for (const name of names) {
+        const link = page.getByRole('link', {name, exact:true});
+        assert.ok(await link.isVisible(), name);
+        const targets = await link.evaluate(a => {
+          a.scrollIntoView({block:'center'});
+          return Array.from(a.getClientRects(), box => {
+            const x = box.left + box.width / 2;
+            const clear = [box.top + 2, box.bottom - 2].every(y => a.contains(document.elementFromPoint(x, y)));
+            return {width:box.width, height:box.height, clear};
+          });
+        });
+        for (const box of targets) {
+          assert.ok(box.clear, name + ' obstructed at ' + width);
+          if (width <= 390) assert.ok(box.width >= 44 && box.height >= 44, name + ' too small at ' + width);
+        }
+      }
+    }
+  }
+});
+
 test('workflow steps fit at 200% text and project navigation has full-size targets', async t => {
   const page = await visit(t, 'arcade-ticketing-modernization.html', {width:390});
   const links = page.locator('.nav-shell a:visible');
@@ -1084,6 +1115,14 @@ test('all three candidate examples work without scripts at double text size', as
     assert.ok(await panel.locator('h4 .answered').isVisible());
   }
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test('the posting criteria identify the closed education notice without linking to the expired job', async t => {
+  const page = await visit(t, 'qualification-analysis.html#demo', {javaScriptEnabled:false});
+  await page.getByText('How I interpreted the three postings', {exact:true}).click();
+  const notice = page.locator('dd:visible').filter({hasText:'DOE-041-26'});
+  assert.match(await notice.innerText(), /DOE-041-26.*closed/i);
+  assert.equal(await notice.getByRole('link').count(), 0);
 });
 
 test('the study separates minimum requirements from evidence of job duties', async t => {

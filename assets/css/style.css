@@ -1112,6 +1112,20 @@ main > .section + .section { padding-top: 0; }
   gap: clamp(16px, 2vw, 28px);
 }
 .report-distribution-page #example .section-heading { margin-bottom: 0; }
+@media screen and (max-width: 820px) {
+  :is(.case-study-page, .status-sheet) p > a,
+  .project-notes li > a,
+  .report-notes .case-inline-link {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+    margin-block: 2px;
+    overflow-wrap: anywhere;
+  }
+}
 @media (min-width: 1440px) {
   :root { --content-width: 1560px; --page-gutter: 48px; }
 }

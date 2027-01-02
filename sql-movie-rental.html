@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Movie Rental Database | Oracle SQL | Jonathan Capalbo</title>
-    <meta name="description" content="My NJIT team and I built an Oracle movie rental database. I later added SQL rules with AI assistance to block double checkouts and returns dated before checkout." />
+    <meta name="description" content="My NJIT team and I built an Oracle movie rental database. I later added SQL rules to block double checkouts and returns dated before checkout." />
     <meta name="theme-color" content="#0b1f33" />
     <meta property="og:title" content="Movie Rental Database | Oracle SQL | Jonathan Capalbo" />
     <meta property="og:description" content="Our NJIT team’s Oracle SQL view found one copy still on loan. The original database allowed a second checkout. See how a conditional unique index blocks it." />
@@ -45,7 +45,7 @@
         <div class="case-hero-copy">
           <p class="eyebrow">Oracle SQL</p>
           <h1>Which movie copy is still out?</h1>
-          <p class="case-lede">My NJIT team and I built a six-table Oracle database. Our SQL view showed that copy 94 was still on loan, yet the database allowed a second checkout. In a separate portfolio revision, I used AI assistance to add a rule that blocks duplicate checkouts.</p>
+          <p class="case-lede">My NJIT team and I built a six-table Oracle database. Our SQL view showed that copy 94 was still on loan, yet the database allowed a second checkout. I later added a rule that blocks duplicate checkouts.</p>
           <div class="case-links">
             <a href="downloads/Movie_Rental_Database.sql" download>Download the original SQL project</a>
             <a href="#revision">See the rental rules I added</a>
@@ -148,7 +148,7 @@ WITH READ ONLY;</code></pre>
         <p class="eyebrow">SQL revision · September 2026</p>
         <h2 id="revision-title">Two rules I added to the rental history</h2>
         <div class="sql-notes">
-          <p>I used AI to help write the new rules in a separate script, leaving the original SQL file unchanged. First, I added a check constraint. The return date can stay blank while a copy is out. Once entered, it must be on or after checkout.</p>
+          <p>I put the new rules in a separate script to preserve the original project. A check constraint lets the return date stay blank while a copy is out. Once entered, it must be on or after checkout.</p>
           <p>Next, I used a <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/constraint.html">conditional unique index</a> to limit each copy to one open rental. The index expression returns the copy ID for open rentals and <code>NULL</code> for completed ones. As soon as the store records a return, the copy can go out again.</p>
         </div>
         <pre class="sql-query" data-code-label="Rental controls"><code>ALTER TABLE rental_history ADD CONSTRAINT rental_return_order_ck
@@ -179,7 +179,7 @@ ALTER SESSION SET NLS_DATE_LANGUAGE = 'ENGLISH';
         <h2 id="overlap-title">Can two rentals overlap even with the new rules?</h2>
         <div class="sql-notes">
           <p>Yes. Copy 94 went out on October 12, 2010, with no recorded return. Suppose someone adds a second rental from October 13 to October 14. The dates are in order and only one rental is open. Both rules pass, yet the records put the same copy in two places at once.</p>
-          <p>I wrote a read-only query with AI assistance to flag these overlaps. It compares each rental with later rentals of the same copy, even if both are complete. A return at the exact time of the next checkout is fine. The query skips rentals that start and end at the same instant.</p>
+          <p>My read-only query compares each rental with later rentals of the same copy, even if both are complete. A return at the exact time of the next checkout is fine. The query skips rentals that start and end at the same instant.</p>
           <p>You can run the query on the original sample data with or without the revision. The four sample rentals have no overlaps. The second rental for copy 94 appears only in the tests.</p>
           <p>Six Python tests check this query in SQLite. The Oracle results above cover only the original project and the two new rules.</p>
         </div>

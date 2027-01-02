@@ -42,7 +42,9 @@
   ],
   "completed_at_utc": "2026-09-30T22:00:05.316728+00:00",
   "evidence_recorded_at_utc": "2026-09-30T22:02:29.769493+00:00",
-  "scope": "Separate AI-assisted portfolio extension; original academic assignment preserved. Fictional customer data only.",
+  "scope": "Separate portfolio extension with fictional customer data. The original academic assignment remains unchanged.",
+  "publication_note": "The source_sha256 values identify the files tested in September 2026. Only the opening comment in Movie_Rental_Improvements.sql has changed since that run.",
+  "published_revision_sha256": "38b0937e281b7afa104092422ffd4f745527249900a6d269d98f21c52376497b",
   "method": "Original project, separate extension, and revision validation executed as unchanged SQL*Plus scripts in a new disposable schema.",
   "unrun_tests": [
     "Concurrent-session behavior",

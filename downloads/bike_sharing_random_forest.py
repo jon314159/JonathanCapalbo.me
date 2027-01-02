@@ -140,6 +140,25 @@ def calculate_metrics(actual, predicted) -> dict:
     }
 
 
+def print_peak_hours(data: pd.DataFrame) -> None:
+    print("\nHourly averages across all observed dates")
+    workdays = data.loc[data["workingday"] == 1].groupby("hr")["cnt"].mean()
+    days_off = data.loc[data["workingday"] == 0].groupby("hr")["cnt"].mean()
+    for label, means in [
+        ("Workday morning", workdays.loc[:11]),
+        ("Workday afternoon and evening", workdays.loc[12:]),
+        ("Weekend and holiday", days_off),
+    ]:
+        if not means.empty:
+            hour = means.idxmax()
+            print(f"{label} peak at {int(hour):02d}:00 averaged {means[hour]:.0f} rentals")
+
+
+def busy_hour_hits(hours, actual, predicted, hour: int) -> tuple[int, int]:
+    busy = (hours.eq(hour) & actual.eq(1)).to_numpy()
+    return int(np.count_nonzero(predicted[busy] == 1)), int(busy.sum())
+
+
 def print_terminal_results(metrics: dict, metadata: dict) -> None:
     """Print both models' scores and the tuned model's confusion matrix."""
     print("\n=== RANDOM FOREST RESULTS ===")
@@ -153,6 +172,7 @@ def print_terminal_results(metrics: dict, metadata: dict) -> None:
             f" | Recall: {row['recall_high']:.4f} | F1: {row['f1_high']:.4f}"
         )
     parameters = metadata["best_parameters"]
+    print(f"Mean validation F2 for the selected settings: {metadata['validation_f2']:.4f}")
     depth = parameters["max_depth"] if parameters["max_depth"] is not None else "unlimited"
     print(
         f"Tuned settings: {parameters['n_estimators']} trees | max depth: {depth}"
@@ -173,6 +193,8 @@ def print_terminal_results(metrics: dict, metadata: dict) -> None:
     print(f"Correct low: {matrix[0, 0]:,} | False alarms: {matrix[0, 1]:,}")
     print(f"Missed high: {matrix[1, 0]:,} | Correct high: {matrix[1, 1]:,}")
     print(f"\nTest accuracy: {tuned['accuracy']:.2%} | High-demand recall: {tuned['recall_high']:.2%}")
+    hits, total = metadata["five_pm_hits"]
+    print(f"At 5 p.m. the tuned model identified {hits} of {total} busy test hours.")
     print("Precision, recall, and F1 above refer to the high-demand class.")
 
 
@@ -220,19 +242,21 @@ def main() -> None:
     print("Selecting settings using training-period validation only...", flush=True)
     search.fit(x_train, y_train)
 
-    metrics = {}
-    for name, model in [
-        ("Random forest baseline", baseline),
-        ("Tuned random forest", search.best_estimator_),
-    ]:
-        # predict() keeps exact 50/50 ties in the low-demand class.
-        metrics[name] = calculate_metrics(y_test, model.predict(x_test))
+    # predict() keeps exact 50/50 ties in the low-demand class.
+    tuned_predictions = search.predict(x_test)
+    metrics = {
+        "Random forest baseline": calculate_metrics(y_test, baseline.predict(x_test)),
+        "Tuned random forest": calculate_metrics(y_test, tuned_predictions),
+    }
+    print_peak_hours(data)
     print_terminal_results(
         metrics,
         {
             "train_records": len(train),
             "test_records": len(test),
             "demand_cutoff": cutoff,
+            "validation_f2": search.best_score_,
+            "five_pm_hits": busy_hour_hits(test["hr"], y_test, tuned_predictions, 17),
             "best_parameters": {
                 key.removeprefix("model__"): value for key, value in search.best_params_.items()
             },
